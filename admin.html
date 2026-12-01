@@ -539,7 +539,7 @@ table.qt-items td.narrow input{text-align:right}
 <section id="view-customers" class="page" hidden>
 <div class="page-header">
 <div><div class="page-title">문의 목록</div><div class="page-subtitle">🆕 신규 미응답 → 🔴 지금 손봐야 → 🟡 진행 중(확인·상담중·견적발송 순) → 🟢 계약·매출 → ⬜ 종결</div></div>
-<div><button class="list-btn" id="btn-new-inquiry" type="button" style="background:#c0392b;color:#fff;border-color:#c0392b;margin-right:6px;">+ 신규 문의 접수</button><button class="list-btn" id="btn-more-toggle" type="button" title="관리자 메뉴" style="margin-right:6px;">⋯</button><button class="list-btn" id="btn-add-customer" type="button" hidden style="background:#185fa5;color:#fff;border-color:#185fa5;margin-right:6px;">+ 기존 고객 이관</button><button class="list-btn">엑셀 내보내기</button></div>
+<div><button class="list-btn" id="btn-new-inquiry" type="button" style="background:#c0392b;color:#fff;border-color:#c0392b;margin-right:6px;">+ 신규 문의 접수</button><button class="list-btn" id="btn-quick-inquiry" type="button" title="전화·카톡으로 받은 문의를 5칸으로 바로 등록" style="background:#fff;color:#c0392b;border-color:#c0392b;margin-right:6px;">⚡ 빠른 접수(전화·카톡)</button><button class="list-btn" id="btn-more-toggle" type="button" title="관리자 메뉴" style="margin-right:6px;">⋯</button><button class="list-btn" id="btn-add-customer" type="button" hidden style="background:#185fa5;color:#fff;border-color:#185fa5;margin-right:6px;">+ 기존 고객 이관</button><button class="list-btn">엑셀 내보내기</button></div>
 </div>
 <div class="cust-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px 0;"><button type="button" class="cust-tab active" data-band="" style="padding:7px 13px;border:1px solid #d7dee7;border-radius:999px;background:#e8edf3;color:#44546a;font-size:12.5px;font-weight:600;cursor:pointer;">전체 <span class="cust-tab-n" data-band-n="" style="opacity:.65;font-weight:500;"></span></button><button type="button" class="cust-tab" data-band="0" style="padding:7px 13px;border:1px solid #d7dee7;border-radius:999px;background:#e7f0ff;color:#1a4b8f;font-size:12.5px;font-weight:600;cursor:pointer;">🆕 신규 미응답 <span class="cust-tab-n" data-band-n="0" style="opacity:.65;font-weight:500;"></span></button><button type="button" class="cust-tab" data-band="A" style="padding:7px 13px;border:1px solid #d7dee7;border-radius:999px;background:#fdedec;color:#a5352a;font-size:12.5px;font-weight:600;cursor:pointer;">🔴 지금 손봐야 <span class="cust-tab-n" data-band-n="A" style="opacity:.65;font-weight:500;"></span></button><button type="button" class="cust-tab" data-band="B" style="padding:7px 13px;border:1px solid #d7dee7;border-radius:999px;background:#fdf6e3;color:#8a5a00;font-size:12.5px;font-weight:600;cursor:pointer;">🟡 진행 중 <span class="cust-tab-n" data-band-n="B" style="opacity:.65;font-weight:500;"></span></button><button type="button" class="cust-tab" data-band="C" style="padding:7px 13px;border:1px solid #d7dee7;border-radius:999px;background:#e9f6f0;color:#14503a;font-size:12.5px;font-weight:600;cursor:pointer;">🟢 계약·매출 <span class="cust-tab-n" data-band-n="C" style="opacity:.65;font-weight:500;"></span></button><button type="button" class="cust-tab" data-band="D" style="padding:7px 13px;border:1px solid #d7dee7;border-radius:999px;background:#f1f3f5;color:#5a6a7d;font-size:12.5px;font-weight:600;cursor:pointer;">⬜ 종결 <span class="cust-tab-n" data-band-n="D" style="opacity:.65;font-weight:500;"></span></button></div>
 <div class="list-toolbar">
@@ -1783,6 +1783,70 @@ function openNewInquiryModal(pre){
       console.error('[create_inquiry]',err);
       toast('접수 실패: '+(err.message||err),'error');
       btn.disabled=false;btn.textContent='접수';
+    }
+  };
+}
+
+/* ★빠른 접수 모달 (2026-12-01 SYS 2번-D · 대표 「A~E 전부」) — 전화·카톡으로 받은 문의를 5칸으로 바로 등록
+   필수 3칸(이름·회사 / 연락처 / 경로) · 상태 「상담중」 + 마지막 연락 시각 = 지금 (이미 통화·카톡 중인 건)
+   rpc_inquiry_quick_add(텔레그램 「문의 …」 한 줄 등록과 같은 함수) · 같은 연락처 7일 안 접수가 있으면 그 번호를 보여 주고 멈춘다 */
+function openQuickInquiryModal(){
+  if(document.getElementById('qim-overlay'))return;
+  const L=(t,req)=>'<label style="display:block;font-size:12.5px;font-weight:600;color:#44546a;margin-bottom:5px;">'+t+(req?' <span style="color:#c0392b;">*</span>':'')+'</label>';
+  const IS='width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #cfd8e3;border-radius:8px;font-size:13.5px;';
+  const ov=document.createElement('div');
+  ov.id='qim-overlay';
+  ov.style.cssText='position:fixed;inset:0;background:rgba(20,30,45,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;';
+  ov.innerHTML=''
+    +'<div style="background:#fff;border-radius:14px;max-width:460px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.25);">'
+    +'<div style="padding:18px 22px;border-bottom:1px solid #e6ebf2;display:flex;justify-content:space-between;align-items:center;">'
+    +'<div><div style="font-size:16px;font-weight:700;color:#1a2332;">⚡ 빠른 접수 (전화·카톡)</div>'
+    +'<div style="font-size:12px;color:#8a97a8;margin-top:3px;">통화·카톡 중에 5칸만 · 상태는 「상담중」으로 저장 · 나머지는 상세에서 채우세요</div></div>'
+    +'<button type="button" id="qim-x" style="border:none;background:none;font-size:20px;cursor:pointer;color:#8a97a8;">×</button></div>'
+    +'<div style="padding:20px 22px;display:grid;gap:13px;">'
+    +'<div id="qim-dupe" style="display:none;"></div>'
+    +'<div>'+L('이름 · 회사(단체)',1)+'<input id="qim-name" type="text" placeholder="예: 애월숲 김팀장" style="'+IS+'"></div>'
+    +'<div>'+L('연락처',1)+'<input id="qim-tel" type="tel" placeholder="010-0000-0000" style="'+IS+'"></div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;">'
+    +'<div>'+L('경로',1)+'<select id="qim-route" style="'+IS+'background:#fff;"><option value="전화">전화</option><option value="카카오톡">카카오톡</option></select></div>'
+    +'<div>'+L('사업부')+'<select id="qim-bu" style="'+IS+'background:#fff;"><option value="미확인">모름 · 나중에</option><option value="국내여행">국내여행</option><option value="행사이벤트">행사이벤트</option><option value="온라인마케팅">온라인마케팅</option><option value="마케팅교육">마케팅교육</option></select></div>'
+    +'</div>'
+    +'<div>'+L('한 줄 메모')+'<input id="qim-memo" type="text" maxlength="500" placeholder="예: 송년회 40명 12월 둘째주 · 견적 요청" style="'+IS+'"></div>'
+    +'</div>'
+    +'<div style="padding:14px 22px;border-top:1px solid #e6ebf2;display:flex;gap:8px;justify-content:flex-end;">'
+    +'<button type="button" id="qim-cancel" style="padding:9px 18px;border:1px solid #cfd8e3;background:#fff;border-radius:8px;cursor:pointer;">취소</button>'
+    +'<button type="button" id="qim-save" style="padding:9px 20px;border:none;background:#c0392b;color:#fff;border-radius:8px;cursor:pointer;font-weight:600;">접수</button>'
+    +'</div></div>';
+  document.body.appendChild(ov);
+  const close=()=>ov.remove();
+  ov.addEventListener('click',e=>{if(e.target===ov)close();});
+  document.getElementById('qim-x').onclick=close;
+  document.getElementById('qim-cancel').onclick=close;
+  document.getElementById('qim-name').focus();
+  let force=false;
+  ['qim-tel','qim-name'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',()=>{if(force){force=false;document.getElementById('qim-save').textContent='접수';document.getElementById('qim-dupe').style.display='none';}});});
+  document.getElementById('qim-save').onclick=async()=>{
+    const g=id=>(document.getElementById(id).value||'').trim();
+    const name=g('qim-name'),tel=g('qim-tel');
+    if(!name){toast('이름(회사)을 입력하세요','error');return;}
+    if(tel.replace(/\D/g,'').length<9){toast('연락처를 확인하세요','error');return;}
+    const btn=document.getElementById('qim-save');btn.disabled=true;btn.textContent='접수 중…';
+    try{
+      const {data,error}=await withTimeout(sb.rpc('rpc_inquiry_quick_add',{'p_경로':g('qim-route')||'전화','p_이름':name,'p_연락처':tel,'p_사업부':g('qim-bu')||'미확인','p_메모':g('qim-memo')||null,'p_입력':'관리자빠른접수','p_강제':force}),8000,'quick_inquiry');
+      if(error)throw error;
+      if(data&&data['중복']){
+        const box=document.getElementById('qim-dupe');
+        box.style.cssText='display:block;padding:11px 13px;border-radius:9px;border:1px solid #e6b0aa;background:#fdedec;font-size:12.5px;line-height:1.65;color:#7b241c;';
+        box.innerHTML='<b>⚠ 같은 연락처가 '+(data['접수']||'')+'에 이미 접수돼 있습니다</b><br>'+(data['접수번호']||'')+' · '+(data['회사명']||'')+'<br>같은 건이면 취소하고 그 건을 여세요. 다른 건이면 아래 버튼을 한 번 더 누르세요.';
+        force=true;btn.disabled=false;btn.textContent='그래도 새로 접수';return;
+      }
+      toast('접수 완료: '+((data&&data['접수번호'])||'')+' · '+((data&&data['사업부'])||'')+' · 상담중','success');
+      close();
+      state.listPage=1;loadCustomers();
+    }catch(err){
+      console.error('[quick_inquiry]',err);
+      toast('접수 실패: '+(err.message||err),'error');
+      btn.disabled=false;btn.textContent=force?'그래도 새로 접수':'접수';
     }
   };
 }
@@ -4163,6 +4227,8 @@ function bindFilters(){
   });
   const btnNewInq=$('#btn-new-inquiry');
   if(btnNewInq)btnNewInq.addEventListener('click',openNewInquiryModal);
+  const btnQuickInq=$('#btn-quick-inquiry');
+  if(btnQuickInq)btnQuickInq.addEventListener('click',openQuickInquiryModal);
   const btnAddCust=$('#btn-add-customer');
   if(btnAddCust)btnAddCust.addEventListener('click',openAddCustomerModal);
   /* 2026-08-26 탭 5종 — 서버(_band)에서 거른다. 화면단 필터는 페이지당 20건이라 오답이 된다 */

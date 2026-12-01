@@ -10840,7 +10840,7 @@ async function wsDashSummary(){
     var hot=(x.문의||0)>0;
     h+='<tr><td style="padding:5px 4px;border-bottom:1px solid #f0f3f9">'+(x.채널||'')+(x.표본부족?' <span style="font-size:10.5px;color:#c08a00;border:1px solid #e8d7a8;border-radius:4px;padding:0 4px">표본부족</span>':'')+'</td><td style="text-align:right;color:#7a869c;border-bottom:1px solid #f0f3f9">'+(x.세션||0)+'</td><td style="text-align:right;font-weight:700;color:'+(hot?'#2B62C4':'#98a3b8')+';border-bottom:1px solid #f0f3f9">'+(x.문의||0)+'</td><td style="text-align:right;font-weight:700;border-bottom:1px solid #f0f3f9">'+(x.전환율_pct!=null?x.전환율_pct+'%':'-')+'</td></tr>';
    });
-   if(_hid.length){ var _hs=0; _hid.forEach(function(x){_hs+=(x.세션||0);}); h+='<tr><td colspan="4" style="padding:6px 4px;color:#98a3b8;font-size:11.5px">' +'· 표본부족 '+_hid.length+'개 채널 (세션 합 '+_hs+' · 문의 0) — ' +_hid.map(function(x){return x.채널;}).join(', ')+'</td></tr>'; } h+='</table><div style="font-size:11px;color:#98a3b8;margin-top:6px">'+since+' 이후 (방문로그 수집 시작일) · 문의 3건 미만은 표본부족 — 적은 표본으로 채널을 늘리거나 줄이지 않습니다</div>';
+   if(_hid.length){ var _hs=0; _hid.forEach(function(x){_hs+=(x.세션||0);}); h+='<tr><td colspan="4" style="padding:6px 4px;color:#98a3b8;font-size:11.5px">' +'· 표본부족 '+_hid.length+'개 채널 (세션 합 '+_hs+' · 문의 0) — ' +_hid.map(function(x){return x.채널;}).join(', ')+'</td></tr>'; } h+='</table><div style="font-size:11px;color:#98a3b8;margin-top:6px">'+since+' 이후 (최근 30일 · 문의는 방문 기록 출처 우선, 없으면 고객 선택) · 문의 3건 미만은 표본부족 — 적은 표본으로 채널을 늘리거나 줄이지 않습니다</div>';
    el.innerHTML=h; inflowTable._done=true;
   }catch(e){}
  }

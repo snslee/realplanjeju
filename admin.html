@@ -10826,6 +10826,7 @@ async function wsDashSummary(){
 /* RP-INFLOW v1: 대시보드 유입→문의 전환표 (sql/065 v_inflow_funnel · 내부접속/구홈페이지 제외 · 표본부족 배지) */
 (function(){
  async function inflowTable(){
+  return; /* 2026-12-01 SYS: 정본 = RP-STATS v2(dashInflow·rpc_web_stats_v2 30일). 옛 누적표(v_inflow_funnel)가 같은 칸을 덮어쓰던 경합 제거 */
   if(inflowTable._done) return;
   try{
    var el=document.getElementById('inflow-body'); if(!el) return; if(!window.sb){ if((inflowTable._n=(inflowTable._n||0)+1)<60){ setTimeout(inflowTable,250); } else { el.textContent='연결 대기 중입니다. 새로고침해 주세요.'; } return; }

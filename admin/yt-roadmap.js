@@ -1,3 +1,4 @@
+/* v1.2.0 · 2026-12-01 동영상 방 · 대표 승인(23:43 「필수하고 권장 진행」) — ⑧ 성과 진단·개선 탭에 ⑦ 새 편 벤치 해부 칸(mk_youtube_anatomy · 공통 구조 · 해부 연결표) · 롤백 = 커밋 41d7928 판 */
 /* v1.1.0 · 2026-11-26 동영상 방 · 대표 승인(11:33 「승인」 · 11:31 「직접 진행 허용」) — 4칸 칸에 편태그.판정초안 표시(초안 A~D · 기준선 편 · 유형 기준선 대기) · 확정 「판정」 칸은 그대로 · 롤백 = 커밋 4d1c82a 판 */
 /* 리얼플랜여행 성장 로드맵 데이터 칸 v1.0.1 · 2026-10-28 동영상 방 · 대표 「니가 직접 권장 진행해」
    marketing.html RP-GROWTH 의 ytCard 가 #gr-yt-l1 칸을 만들고 ytFill() 이 이 파일의 window.__rpYtFill 을 부른다.
@@ -75,7 +76,7 @@ setTimeout(retryFill,1500);
 
 (function(){
 'use strict';
-if(window.__rpYtInsight)return;window.__rpYtInsight='v1.2.2';
+if(window.__rpYtInsight)return;window.__rpYtInsight='v1.3.0';
 function $(i){return document.getElementById(i);}
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function N(v){return v==null||v===''?'—':Number(v).toLocaleString('ko-KR');}
@@ -122,9 +123,10 @@ async function load(force){
       q('v_yt_segment_board','*',function(r){return r.order('슬롯번호').order('순번');}),
       q('v_yt_subscribed'),
       q('mk_youtube_comments','*',function(r){return r.eq('채널주인',false).is('부모id',null).order('작성시각',{ascending:false}).limit(200);}),
-      q('mk_youtube_prescriptions','*',function(r){return r.order('생성일',{ascending:false}).limit(400);})
+      q('mk_youtube_prescriptions','*',function(r){return r.order('생성일',{ascending:false}).limit(400);}),
+      q('mk_youtube_anatomy','id,슬롯번호,묶음,유형,구분,영상id,채널,제목,조회,항목,중간값,하위25,상위75,편수,쓰는자리,우리값,적합성,승인,결과,도구판,생성일',function(r){return r.order('슬롯번호',{ascending:false}).order('id');})
     ]);
-    S.h=R[0];S.f=R[1];S.t=R[2];S.k=R[3];S.g=R[4];S.u=R[5];S.c=R[6];S.p=R[7];S.loaded=true;
+    S.h=R[0];S.f=R[1];S.t=R[2];S.k=R[3];S.g=R[4];S.u=R[5];S.c=R[6];S.p=R[7];S.a=R[8];S.loaded=true;
   }catch(e){S.fail=(e&&e.message)||String(e);}
   S.busy=false;render();
 }
@@ -207,12 +209,26 @@ function secWant(){
     +(Object.keys(ub).length?'':'<div class="note">구독 여부는 12/01부터 매일 수시 수집에 들어감 · 다음 수집(12:55·13:05) 뒤 채워짐</div>')+err(S.u,'구독 여부')+'</div>';
   return h+'</div>';
 }
+function secAnat(){
+  var A=(S.a&&S.a.rows)||[],G={},ord=[];
+  A.forEach(function(r){var k=r['슬롯번호']+'|'+r['묶음'];if(!G[k]){G[k]={s:r['슬롯번호'],m:r['묶음'],t:r['유형'],v:[],c:[],l:[],d:r['도구판']};ord.push(k);}G[k][r['구분']==='영상'?'v':r['구분']==='공통구조'?'c':'l'].push(r);});
+  var NM={'길이초':'전체 길이(초)','컷길이중간초':'컷 길이 중간(초)','분당컷':'분당 컷','3초미만컷%':'3초 미만 컷 %','얼굴있음%':'얼굴 나온 장면 %','큰얼굴%':'큰 얼굴 %','말%':'말 나오는 %','첫장소시작초':'첫 장소 시작(초)','장소당초':'장소 하나당(초)','말자막화면%':'말자막 화면 %','감탄분당':'감탄 글자 분당','큰글자분당':'큰 글자 분당'};
+  var h='<div class="yi-box"><h4><span class="yi-lab">⑦</span>새 편 벤치 해부<small>새 편 D1(촬영 전) · 같은 주제 잘된 영상 5~10편 · 숫자 = 중간값(가운데 50%) · 5편 중 3편 이상 같은 것만 공통 구조 · 지침 제5조</small></h4>';
+  if(!ord.length)h+='<div class="note">아직 기록된 해부가 없습니다.</div>';
+  ord.forEach(function(k){var g=G[k];
+    h+='<div style="margin:6px 0 10px"><b style="font-size:.8rem">'+E(g.s)+'</b> <span style="font-size:.72rem;color:#64748b">'+E(g.m)+' · 유형 '+E(g.t)+' · 영상 '+g.v.length+'편 · 도구 '+E(g.d||'')+(g.v.length<5?' · <span class="dn">5편 미만 = 판단 불가</span>':'')+'</span>';
+    h+='<div class="two"><div><table><tr><th>칸</th><th>중간값</th><th>가운데 50%</th><th>편</th></tr>'+g.c.map(function(r){var n=r['항목'];return '<tr><td>'+E(NM[n]||n.replace('10분당_','10분당 말: '))+'</td><td>'+F(r['중간값'])+'</td><td>'+F(r['하위25'])+'~'+F(r['상위75'])+'</td><td>'+N(r['편수'])+'</td></tr>';}).join('')+'</table></div>';
+    h+='<div><b style="font-size:.74rem">해부 연결표</b> <span style="font-size:.66rem;color:#64748b">(공통 구조 → 그 편에 쓰는 자리)</span><table><tr><th>쓰는 자리</th><th>공통 구조</th><th>우리 값</th><th>승인</th><th>28일 결과</th></tr>'
+      +(g.l.length?g.l.map(function(r){return '<tr><td>'+E(r['쓰는자리'])+'</td><td>'+E(r['항목'])+'</td><td>'+E(r['우리값']||'')+'</td><td>'+E(r['승인']||'대기')+'</td><td>'+E(r['결과']||'—')+'</td></tr>';}).join(''):'<tr><td colspan="5" class="note">연결표는 D1 승인 때 채움</td></tr>')+'</table>'
+      +'<div class="note">영상: '+g.v.map(function(r){return E(r['채널'])+' '+N(r['조회'])+'회';}).join(' · ')+'</div></div></div></div>';});
+  return h+err(S.a,'해부')+'</div>';
+}
 function render(){
   var b=$('yi-body');if(!b)return;
   if(S.fail){b.innerHTML='<div class="dn">읽지 못했습니다: '+E(S.fail)+'</div>';return;}
   if(!S.loaded){b.innerHTML='불러오는 중…';return;}
   b.innerHTML='<div style="text-align:right;margin-bottom:6px"><button id="yi-re" style="font-size:.7rem;padding:2px 8px;border:1px solid #cbd5e1;border-radius:5px;background:#fff;cursor:pointer">새로 읽기</button></div>'
-    +secHealth()+secPres()+secFunnel()+secTraffic()+secSeg()+secWant();
+    +secHealth()+secPres()+secFunnel()+secTraffic()+secSeg()+secWant()+secAnat();
   var re=$('yi-re');if(re)re.onclick=function(){S.loaded=false;load(true);};var mo=$('yi-more');if(mo)mo.onclick=function(){S.more=!S.more;render();};
   Array.prototype.forEach.call(b.querySelectorAll('.card button'),function(x){x.onclick=async function(){
     x.disabled=true;var r=await sb.from('mk_youtube_prescriptions').update({'상태':x.getAttribute('data-s'),'수정일':new Date().toISOString()}).eq('id',x.getAttribute('data-id'));

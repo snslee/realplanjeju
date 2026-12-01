@@ -65,7 +65,7 @@ window.__rpYtFill=ytFill;
 ytFill();
 })();
 
-/* v1.2.1 · 2026-12-01 처방 보드 접기(칸마다 5장 · 신호별 개수) · v1.2.0 · 2026-12-01 동영상 방 · 대표 「진행」 — ⑧ 성과 진단·개선 탭 신설(데이터 신호등 · 처방 카드 보드 · 편별 깔때기 · 유입 경로 · 구간 유지 지도 · 시청자가 원하는 것) + 로드맵 칸 「불러오는 중」 멈춤 재시도 · 원천 = v_yt_data_health · v_yt_ep_funnel · v_yt_ep_traffic · v_yt_ep_search_terms · v_yt_segment_board · v_yt_subscribed · mk_youtube_comments · mk_youtube_prescriptions · 롤백 = 이 커밋 앞 판 */
+/* v1.2.2 · 2026-12-01 깔때기 유형별 묶음 · 빠진 구간에서 엔딩 제외 · v1.2.1 · 2026-12-01 처방 보드 접기(칸마다 5장 · 신호별 개수) · v1.2.0 · 2026-12-01 동영상 방 · 대표 「진행」 — ⑧ 성과 진단·개선 탭 신설(데이터 신호등 · 처방 카드 보드 · 편별 깔때기 · 유입 경로 · 구간 유지 지도 · 시청자가 원하는 것) + 로드맵 칸 「불러오는 중」 멈춤 재시도 · 원천 = v_yt_data_health · v_yt_ep_funnel · v_yt_ep_traffic · v_yt_ep_search_terms · v_yt_segment_board · v_yt_subscribed · mk_youtube_comments · mk_youtube_prescriptions · 롤백 = 이 커밋 앞 판 */
 (function(){
 'use strict';
 var tries=0;
@@ -75,7 +75,7 @@ setTimeout(retryFill,1500);
 
 (function(){
 'use strict';
-if(window.__rpYtInsight)return;window.__rpYtInsight='v1.2.1';
+if(window.__rpYtInsight)return;window.__rpYtInsight='v1.2.2';
 function $(i){return document.getElementById(i);}
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function N(v){return v==null||v===''?'—':Number(v).toLocaleString('ko-KR');}
@@ -156,7 +156,7 @@ function secPres(){
   return h+'</div>'+err(S.p,'처방 카드')+'</div>';
 }
 function secFunnel(){
-  var F2=S.f.rows,h='<div class="yi-box"><h4><span class="yi-lab">③</span>편별 깔때기 · 7일 값<small>막대 = 같은 편집 유형 첫 4편(기준선) 대비 배수 · 검은 선 = 1배 · 초록 1.2배 이상 · 빨강 0.8배 이하</small></h4>';
+  var F2=S.f.rows.slice().sort(function(a,b){var o={'장소형':0,'토크형':1,'광고형':2};return ((o[a['유형']]||9)-(o[b['유형']]||9))||String(a['발행일']).localeCompare(String(b['발행일']));}),h='<div class="yi-box"><h4><span class="yi-lab">③</span>편별 깔때기 · 7일 값<small>막대 = 같은 편집 유형 첫 4편(기준선) 대비 배수 · 검은 선 = 1배 · 초록 1.2배 이상 · 빨강 0.8배 이하</small></h4>';
   h+='<table><tr><th>편</th><th>노출수</th><th>노출 클릭률</th><th>첫 30초 유지</th><th>평균 시청 지속</th><th>조회</th><th>문의 · 홈A 방문</th><th>4칸 초안</th></tr>';
   var ty=null;
   F2.forEach(function(r){
@@ -188,7 +188,7 @@ function secSeg(){
       h+='<i title="'+E(x['장소']||x['구간종류'])+' · '+(v==null?'측정 전':v.toFixed(2))+'" style="width:'+w.toFixed(2)+'%;background:'+colr(v)+'">'+(w>6?E(String(x['장소']||x['구간종류']).slice(0,8))+'<br>':'')+(v==null?'':v.toFixed(2))+mk+'</i>';});
     h+='</div></div>';});
   var best=G.filter(function(x){return x['상대유지']!=null;}).slice().sort(function(a,b){return b['상대유지']-a['상대유지'];});
-  var worst=G.filter(function(x){return x['상대유지']!=null&&x['순번']>1;}).slice().sort(function(a,b){return a['상대유지']-b['상대유지'];});
+  var worst=G.filter(function(x){return x['상대유지']!=null&&x['순번']>1&&x['구간종류']!=='종료화면';}).slice().sort(function(a,b){return a['상대유지']-b['상대유지'];});
   function li(x){return '<tr><td>'+E(x['슬롯번호'])+'</td><td>'+E(x['장소']||x['구간종류'])+'</td><td>'+Number(x['상대유지']).toFixed(2)+'</td></tr>';}
   h+='<div class="two" style="margin-top:8px"><div><b class="up" style="font-size:.74rem">가장 좋았던 구간 TOP 8</b> → 촬영 목록 필수 컷·훅 후보<table>'+best.slice(0,8).map(li).join('')+'</table></div><div><b class="dn" style="font-size:.74rem">가장 빠진 구간 TOP 8</b> → 구성·컷 처방<table>'+worst.slice(0,8).map(li).join('')+'</table></div></div>';
   return h+err(S.g,'구간')+'</div>';
@@ -199,7 +199,7 @@ function secWant(){
   var C=S.c.rows,cc={};C.forEach(function(r){cc[r['분류']]=(cc[r['분류']]||0)+1;});
   var U=S.u.rows,ub={};U.forEach(function(r){(ub[r['슬롯번호']]=ub[r['슬롯번호']]||{})[r['구분']]=r;});
   var h='<div class="yi-box"><h4><span class="yi-lab">⑥</span>시청자가 원하는 것<small>궁금해하는 것 = 조회로 · 필요한 것 = 문의로</small></h4><div class="two">';
-  h+='<div><b style="font-size:.74rem">우리 영상으로 들어온 검색어 TOP 12</b><table>'+top.map(function(k){return '<tr><td>'+E(k)+'</td><td style="text-align:right">'+N(agg[k])+'</td></tr>';}).join('')+'</table>'+err(S.k,'검색어')+'</div>';
+  h+='<div><b style="font-size:.74rem">우리 영상으로 들어온 검색어 TOP 12</b> <span style="font-size:.66rem;color:#64748b">(롱폼+쇼츠 합)</span><table>'+top.map(function(k){return '<tr><td>'+E(k)+'</td><td style="text-align:right">'+N(agg[k])+'</td></tr>';}).join('')+'</table>'+err(S.k,'검색어')+'</div>';
   h+='<div><b style="font-size:.74rem">우리 채널 댓글</b> <span style="font-size:.68rem;color:#64748b">'+['질문','요청','칭찬','아쉬움','기타'].map(function(k){return k+' '+(cc[k]||0);}).join(' · ')+'</span><table>'
     +C.filter(function(r){return r['분류']==='질문'||r['분류']==='요청'||r['분류']==='아쉬움';}).slice(0,10).map(function(r){return '<tr><td style="width:40px">'+E(r['슬롯번호'])+'</td><td style="width:44px">'+E(r['분류'])+'</td><td>'+E(String(r['원문']||'').slice(0,80))+'</td></tr>';}).join('')+'</table>'+err(S.c,'댓글')+'</div>';
   h+='</div><div style="margin-top:8px"><b style="font-size:.74rem">구독자 vs 비구독자 (조회 · 평균 시청률)</b><table><tr><th>편</th><th>구독자</th><th>비구독자</th></tr>'

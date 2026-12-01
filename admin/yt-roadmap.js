@@ -64,3 +64,161 @@ async function ytFill(){
 window.__rpYtFill=ytFill;
 ytFill();
 })();
+
+/* v1.2.0 · 2026-12-01 동영상 방 · 대표 「진행」 — ⑧ 성과 진단·개선 탭 신설(데이터 신호등 · 처방 카드 보드 · 편별 깔때기 · 유입 경로 · 구간 유지 지도 · 시청자가 원하는 것) + 로드맵 칸 「불러오는 중」 멈춤 재시도 · 원천 = v_yt_data_health · v_yt_ep_funnel · v_yt_ep_traffic · v_yt_ep_search_terms · v_yt_segment_board · v_yt_subscribed · mk_youtube_comments · mk_youtube_prescriptions · 롤백 = 이 커밋 앞 판 */
+(function(){
+'use strict';
+var tries=0;
+function retryFill(){ if(document.getElementById('gr-yt-l1')&&typeof sb!=='undefined'&&window.__rpYtFill){var el=document.getElementById('gr-yt-l1');if(/불러오는 중/.test(el.textContent||''))window.__rpYtFill();return;} if(++tries<40)setTimeout(retryFill,1000); }
+setTimeout(retryFill,1500);
+})();
+
+(function(){
+'use strict';
+if(window.__rpYtInsight)return;window.__rpYtInsight='v1.2.0';
+function $(i){return document.getElementById(i);}
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function N(v){return v==null||v===''?'—':Number(v).toLocaleString('ko-KR');}
+function F(v,d){return v==null||v===''?'—':Number(v).toFixed(d==null?1:d);}
+var S={loaded:false,busy:false};
+var CSS='#trv2-p8 .yi-box{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:12px}'
++'#trv2-p8 h4{font-size:.9rem;font-weight:700;margin:0 0 8px}#trv2-p8 h4 small{font-weight:400;color:#64748b;font-size:.7rem;margin-left:6px}'
++'#trv2-p8 .yi-lab{display:inline-block;background:#1d4ed8;color:#fff;border-radius:4px;padding:0 6px;font-size:.68rem;margin-right:6px}'
++'#trv2-p8 .yi-sig{display:flex;flex-wrap:wrap;gap:6px}#trv2-p8 .yi-sig div{border-radius:8px;padding:6px 10px;font-size:.74rem;min-width:150px}'
++'#trv2-p8 .ok{background:#ecfdf5;border:1px solid #a7f3d0}#trv2-p8 .bad{background:#fef2f2;border:1px solid #fecaca}#trv2-p8 .wr{background:#fffbeb;border:1px solid #fde68a}'
++'#trv2-p8 table{width:100%;border-collapse:collapse;font-size:.74rem}#trv2-p8 th{text-align:left;color:#64748b;border-bottom:2px solid #e5e7eb;padding:4px}#trv2-p8 td{padding:4px;border-bottom:1px solid #f1f5f9;vertical-align:middle}'
++'#trv2-p8 .bar{position:relative;height:6px;background:#f1f5f9;border-radius:4px;width:110px;margin:2px 0}#trv2-p8 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}#trv2-p8 .bar b{position:absolute;top:-3px;bottom:-3px;left:33.3%;width:2px;background:#334155}'
++'#trv2-p8 .up{color:#059669}#trv2-p8 .dn{color:#dc2626}#trv2-p8 .eq{color:#64748b}'
++'#trv2-p8 .stack{display:flex;height:16px;border-radius:4px;overflow:hidden;flex:1}#trv2-p8 .stack i{font-style:normal;color:#fff;font-size:.62rem;text-align:center;line-height:16px}'
++'#trv2-p8 .hb{display:flex;height:34px;border-radius:5px;overflow:hidden;flex:1}#trv2-p8 .hb i{font-style:normal;border-right:1px solid #fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.6rem;line-height:1.2;color:#111;overflow:hidden}'
++'#trv2-p8 .kan{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#trv2-p8 .kc h5{font-size:.72rem;margin:0 0 6px;color:#475569}'
++'#trv2-p8 .card{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #7c3aed;border-radius:6px;padding:6px;margin-bottom:6px;font-size:.7rem;line-height:1.4}'
++'#trv2-p8 .card button{font-size:.64rem;margin:3px 3px 0 0;padding:1px 6px;border:1px solid #cbd5e1;border-radius:4px;background:#f8fafc;cursor:pointer}'
++'#trv2-p8 .note{font-size:.68rem;color:#64748b;margin-top:6px;line-height:1.5}#trv2-p8 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}'
++'@media(max-width:900px){#trv2-p8 .two,#trv2-p8 .kan{grid-template-columns:1fr}}';
+function ensure(){
+  var tabs=$('trv2-tabs');if(!tabs)return false;
+  if(!$('trv2-p8')){
+    var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+    var b=document.createElement('button');b.setAttribute('data-p','p8');b.textContent='⑧ 성과 진단·개선';
+    b.onclick=function(){if(window.trv2Tab)window.trv2Tab('p8');load(false);};tabs.appendChild(b);
+    var p=document.createElement('div');p.id='trv2-p8';p.className='trv2-sub';
+    p.innerHTML='<div style="margin:4px 0 8px"><h3 style="font-size:1rem;font-weight:700">⑧ 성과 진단·개선 <span style="font-size:.72rem;color:#94a3b8;font-weight:500">· 진단 → 처방 → 적용 → 검증 → 채택 · 매일 13:50 자동 갱신</span></h3></div><div id="yi-body">불러오는 중…</div>';
+    var last=$('trv2-p7')||$('trv2-p6');if(last&&last.parentNode)last.parentNode.insertBefore(p,last.nextSibling);else tabs.parentNode.appendChild(p);
+  }
+  return true;
+}
+async function q(t,sel,f){var r=sb.from(t).select(sel||'*');if(f)r=f(r);var x=await r;return x.error?{err:x.error.message,rows:[]}:{rows:x.data||[]};}
+async function load(force){
+  if(!ensure()||typeof sb==='undefined')return;
+  if(S.busy||(S.loaded&&!force)){render();return;}
+  S.busy=true;
+  try{
+    var R=await Promise.all([
+      q('v_yt_data_health'),
+      q('v_yt_ep_funnel','*',function(r){return r.order('발행일',{ascending:true});}),
+      q('v_yt_ep_traffic'),
+      q('v_yt_ep_search_terms'),
+      q('v_yt_segment_board','*',function(r){return r.order('슬롯번호').order('순번');}),
+      q('v_yt_subscribed'),
+      q('mk_youtube_comments','*',function(r){return r.eq('채널주인',false).is('부모id',null).order('작성시각',{ascending:false}).limit(200);}),
+      q('mk_youtube_prescriptions','*',function(r){return r.order('생성일',{ascending:false}).limit(400);})
+    ]);
+    S.h=R[0];S.f=R[1];S.t=R[2];S.k=R[3];S.g=R[4];S.u=R[5];S.c=R[6];S.p=R[7];S.loaded=true;
+  }catch(e){S.fail=(e&&e.message)||String(e);}
+  S.busy=false;render();
+}
+function err(x,n){return x&&x.err?'<div class="note dn">'+E(n)+' 읽기 실패: '+E(x.err)+'</div>':'';}
+function cls(r){return r==null?'eq':r>=1.2?'up':r<=0.8?'dn':'eq';}
+function cell(v,base,ratio,fmt){var w=ratio==null?0:Math.min(ratio,3)/3*100,c=cls(ratio);var col=c==='up'?'#10b981':c==='dn'?'#ef4444':'#94a3b8';
+  return '<td><b>'+(v==null?'—':fmt(v))+'</b><div class="bar"><i style="width:'+w.toFixed(0)+'%;background:'+col+'"></i><b></b></div><span class="'+c+'" style="font-size:.66rem">'+(ratio==null?'':ratio.toFixed(1)+'배')+'</span></td>';}
+function secHealth(){
+  var rows=S.h.rows,now=Date.now();
+  var h='<div class="yi-box"><h4><span class="yi-lab">①</span>데이터 신호등<small>마지막 성공 시각 · 빨강이면 아래 판단을 믿지 않음</small></h4><div class="yi-sig">';
+  rows.forEach(function(r){var t=r['마지막']?Date.parse(r['마지막']):null,age=t?(now-t)/864e5:null,lim=+r['기준일']||2;
+    var c=t==null?'bad':age<=lim?'ok':age<=lim*2?'wr':'bad';
+    h+='<div class="'+c+'"><b>'+E(r['항목'])+'</b><br>'+(t?new Date(t+9*3600e3).toISOString().slice(5,16).replace('T',' ').replace('-','/'):'기록 없음')+'</div>';});
+  return h+'</div>'+err(S.h,'데이터 상태')+'</div>';
+}
+var STEPS=['진단','처방','적용','검증','채택','폐기'];
+function secPres(){
+  var P=S.p.rows,by={};STEPS.forEach(function(s){by[s]=[];});P.forEach(function(r){(by[r['상태']]||by['진단']).push(r);});
+  var h='<div class="yi-box"><h4><span class="yi-lab">②</span>처방 카드 보드<small>카드 1장 = 진단 1개 · 버튼으로 단계 이동 · 같은 방향 3편이면 채택</small></h4><div class="kan">';
+  STEPS.forEach(function(s,i){
+    h+='<div class="kc"><h5>'+(i+1)+' '+s+' ('+by[s].length+')</h5>';
+    by[s].slice(0,30).forEach(function(r){var g=r['근거']||{};var ev=Object.keys(g).slice(0,4).map(function(k){var v=g[k];return E(k)+' '+E(typeof v==='object'?JSON.stringify(v):v);}).join(' · ');
+      h+='<div class="card"><b>'+E(r['신호'])+'</b> · '+E(r['대상편']||'')+'<br><span style="color:#7c3aed">'+E(r['고칠단계'])+'</span><br>'+E(r['처방'])+'<div style="color:#64748b;margin-top:2px">'+ev+'</div>';
+      if(i<4)h+='<button data-id="'+r.id+'" data-s="'+STEPS[i+1]+'">→ '+STEPS[i+1]+'</button>';
+      if(s!=='폐기')h+='<button data-id="'+r.id+'" data-s="폐기">폐기</button>';
+      h+='</div>';});
+    if(by[s].length>30)h+='<div class="note">외 '+(by[s].length-30)+'장</div>';
+    h+='</div>';});
+  return h+'</div>'+err(S.p,'처방 카드')+'</div>';
+}
+function secFunnel(){
+  var F2=S.f.rows,h='<div class="yi-box"><h4><span class="yi-lab">③</span>편별 깔때기 · 7일 값<small>막대 = 같은 편집 유형 첫 4편(기준선) 대비 배수 · 검은 선 = 1배 · 초록 1.2배 이상 · 빨강 0.8배 이하</small></h4>';
+  h+='<table><tr><th>편</th><th>노출수</th><th>노출 클릭률</th><th>첫 30초 유지</th><th>평균 시청 지속</th><th>조회</th><th>문의 · 홈A 방문</th><th>4칸 초안</th></tr>';
+  var ty=null;
+  F2.forEach(function(r){
+    if(r['유형']!==ty){ty=r['유형'];h+='<tr><td colspan="8" style="background:#f8fafc;font-weight:600">'+E(ty)+' · 기준선 노출 '+N(r['기준_노출'])+' · 클릭률 '+F(r['기준_클릭률'])+'% · 30초 '+F(r['기준_첫30초'],0)+'% · 지속 '+F(r['기준_지속'],0)+'% · 조회 '+N(r['기준_조회'])+'</td></tr>';}
+    var pct=function(v){return Number(v).toFixed(1)+'%';},n=function(v){return N(v);};
+    h+='<tr><td><b>'+E(r['슬롯번호'])+'</b>'+(r['기준선편']?' <span style="font-size:.62rem;background:#e5e7eb;border-radius:3px;padding:0 3px">기준선</span>':'')+'<br><span style="color:#94a3b8;font-size:.64rem">'+E(String(r['발행일']||'').slice(5))+'</span></td>';
+    if(r['조회7']==null&&r['노출7']==null){h+='<td colspan="5" style="color:#94a3b8">7일 값 대기</td>';}
+    else{h+=cell(r['노출7'],r['기준_노출'],r['배수_노출'],n)+cell(r['클릭률7'],r['기준_클릭률'],r['배수_클릭률'],pct)+cell(r['첫30초7'],r['기준_첫30초'],r['배수_첫30초'],pct)+cell(r['지속7'],r['기준_지속'],r['배수_지속'],pct)+cell(r['조회7'],r['기준_조회'],r['배수_조회'],n);}
+    h+='<td>'+N(r['문의'])+' · '+N(r['홈a방문'])+'</td><td>'+E(r['판정']||r['판정초안']||'—')+'</td></tr>';});
+  return h+'</table><div class="note">문의 = 문의 출처 표(유튜브 유입) · 홈A 방문 = utm_medium=yt_travel 링크 방문(답글로 보낸 링크) · 둘 다 0이면 문의 축이 아직 비어 있음</div>'+err(S.f,'깔때기')+'</div>';
+}
+function secTraffic(){
+  var T=S.t.rows,by={},ord=[];T.forEach(function(r){if(!by[r['슬롯번호']]){by[r['슬롯번호']]={};ord.push(r['슬롯번호']);}by[r['슬롯번호']][r['경로']]=(by[r['슬롯번호']][r['경로']]||0)+(+r['비율']||0);});
+  ord.sort();var K=[['탐색(홈·구독)','#64748b'],['유튜브 검색','#2563eb'],['추천 동영상','#f59e0b']];
+  var h='<div class="yi-box"><h4><span class="yi-lab">④</span>유입 경로<small>조회 비율 · 검색이 큰 편 = 검색어 편 · 추천이 큰 편 = 비슷한 영상 옆에 뜸</small></h4>';
+  h+='<div style="font-size:.66rem;margin-bottom:4px">'+K.map(function(k){return '<span style="display:inline-block;width:9px;height:9px;background:'+k[1]+';margin:0 3px 0 8px"></span>'+k[0];}).join('')+'<span style="display:inline-block;width:9px;height:9px;background:#cbd5e1;margin:0 3px 0 8px"></span>기타</div>';
+  ord.forEach(function(s){var o=by[s],rest=100;h+='<div style="display:flex;align-items:center;gap:6px;margin:3px 0"><span style="width:34px;font-size:.7rem;font-weight:600">'+E(s)+'</span><div class="stack">';
+    K.forEach(function(k){var v=o[k[0]]||0;rest-=v;h+='<i style="width:'+v+'%;background:'+k[1]+'">'+(v>=8?Math.round(v)+'%':'')+'</i>';});
+    h+='<i style="width:'+Math.max(0,rest)+'%;background:#cbd5e1;color:#334155">'+(rest>=8?Math.round(rest)+'%':'')+'</i></div></div>';});
+  return h+err(S.t,'유입 경로')+'</div>';
+}
+function colr(v){return v==null?'#f1f5f9':v>=.6?'#059669':v>=.5?'#34d399':v>=.4?'#cbd5e1':v>=.33?'#fca5a5':'#dc2626';}
+function secSeg(){
+  var G=S.g.rows,by={},ord=[];G.forEach(function(r){if(!by[r['슬롯번호']]){by[r['슬롯번호']]=[];ord.push(r['슬롯번호']);}by[r['슬롯번호']].push(r);});
+  var h='<div class="yi-box"><h4><span class="yi-lab">⑤</span>구간별 시청 유지 지도<small>색 = 상대 유지(같은 길이 유튜브 영상 대비) · ★최고 ↻다시 본 구간 ↓이탈 · 구간 = 설명란 챕터·잠금 구간표</small></h4>';
+  ord.forEach(function(s){var a=by[s],tot=Math.max.apply(null,a.map(function(x){return +x['끝_초']||0;}))||1;
+    h+='<div style="display:flex;align-items:center;gap:6px;margin:4px 0"><span style="width:70px;font-size:.68rem;font-weight:600">'+E(s)+' '+E(a[0]['유형']||'')+'</span><div class="hb">';
+    a.forEach(function(x){var w=((+x['끝_초'])-(+x['시작_초']))/tot*100,v=x['상대유지']==null?null:+x['상대유지'],mk={'최고':'★','다시봄':'↻','이탈':'↓'}[x['주요순간']]||'';
+      h+='<i title="'+E(x['장소']||x['구간종류'])+' · '+(v==null?'측정 전':v.toFixed(2))+'" style="width:'+w.toFixed(2)+'%;background:'+colr(v)+'">'+(w>6?E(String(x['장소']||x['구간종류']).slice(0,8))+'<br>':'')+(v==null?'':v.toFixed(2))+mk+'</i>';});
+    h+='</div></div>';});
+  var best=G.filter(function(x){return x['상대유지']!=null;}).slice().sort(function(a,b){return b['상대유지']-a['상대유지'];});
+  var worst=G.filter(function(x){return x['상대유지']!=null&&x['순번']>1;}).slice().sort(function(a,b){return a['상대유지']-b['상대유지'];});
+  function li(x){return '<tr><td>'+E(x['슬롯번호'])+'</td><td>'+E(x['장소']||x['구간종류'])+'</td><td>'+Number(x['상대유지']).toFixed(2)+'</td></tr>';}
+  h+='<div class="two" style="margin-top:8px"><div><b class="up" style="font-size:.74rem">가장 좋았던 구간 TOP 8</b> → 촬영 목록 필수 컷·훅 후보<table>'+best.slice(0,8).map(li).join('')+'</table></div><div><b class="dn" style="font-size:.74rem">가장 빠진 구간 TOP 8</b> → 구성·컷 처방<table>'+worst.slice(0,8).map(li).join('')+'</table></div></div>';
+  return h+err(S.g,'구간')+'</div>';
+}
+function secWant(){
+  var K=S.k.rows,agg={};K.forEach(function(r){agg[r['검색어']]=(agg[r['검색어']]||0)+(+r['조회']||0);});
+  var top=Object.keys(agg).sort(function(a,b){return agg[b]-agg[a];}).slice(0,12);
+  var C=S.c.rows,cc={};C.forEach(function(r){cc[r['분류']]=(cc[r['분류']]||0)+1;});
+  var U=S.u.rows,ub={};U.forEach(function(r){(ub[r['슬롯번호']]=ub[r['슬롯번호']]||{})[r['구분']]=r;});
+  var h='<div class="yi-box"><h4><span class="yi-lab">⑥</span>시청자가 원하는 것<small>궁금해하는 것 = 조회로 · 필요한 것 = 문의로</small></h4><div class="two">';
+  h+='<div><b style="font-size:.74rem">우리 영상으로 들어온 검색어 TOP 12</b><table>'+top.map(function(k){return '<tr><td>'+E(k)+'</td><td style="text-align:right">'+N(agg[k])+'</td></tr>';}).join('')+'</table>'+err(S.k,'검색어')+'</div>';
+  h+='<div><b style="font-size:.74rem">우리 채널 댓글</b> <span style="font-size:.68rem;color:#64748b">'+['질문','요청','칭찬','아쉬움','기타'].map(function(k){return k+' '+(cc[k]||0);}).join(' · ')+'</span><table>'
+    +C.filter(function(r){return r['분류']==='질문'||r['분류']==='요청'||r['분류']==='아쉬움';}).slice(0,10).map(function(r){return '<tr><td style="width:40px">'+E(r['슬롯번호'])+'</td><td style="width:44px">'+E(r['분류'])+'</td><td>'+E(String(r['원문']||'').slice(0,80))+'</td></tr>';}).join('')+'</table>'+err(S.c,'댓글')+'</div>';
+  h+='</div><div style="margin-top:8px"><b style="font-size:.74rem">구독자 vs 비구독자 (조회 · 평균 시청률)</b><table><tr><th>편</th><th>구독자</th><th>비구독자</th></tr>'
+    +Object.keys(ub).sort().map(function(s){var a=ub[s]['구독자'],b=ub[s]['비구독자'];function t(x){return x?N(x['조회'])+'회 · '+F(x['평균시청률'])+'%':'—';}return '<tr><td>'+E(s)+'</td><td>'+t(a)+'</td><td>'+t(b)+'</td></tr>';}).join('')+'</table>'
+    +(Object.keys(ub).length?'':'<div class="note">구독 여부는 12/01부터 매일 수시 수집에 들어감 · 다음 수집(12:55·13:05) 뒤 채워짐</div>')+err(S.u,'구독 여부')+'</div>';
+  return h+'</div>';
+}
+function render(){
+  var b=$('yi-body');if(!b)return;
+  if(S.fail){b.innerHTML='<div class="dn">읽지 못했습니다: '+E(S.fail)+'</div>';return;}
+  if(!S.loaded){b.innerHTML='불러오는 중…';return;}
+  b.innerHTML='<div style="text-align:right;margin-bottom:6px"><button id="yi-re" style="font-size:.7rem;padding:2px 8px;border:1px solid #cbd5e1;border-radius:5px;background:#fff;cursor:pointer">새로 읽기</button></div>'
+    +secHealth()+secPres()+secFunnel()+secTraffic()+secSeg()+secWant();
+  var re=$('yi-re');if(re)re.onclick=function(){S.loaded=false;load(true);};
+  Array.prototype.forEach.call(b.querySelectorAll('.card button'),function(x){x.onclick=async function(){
+    x.disabled=true;var r=await sb.from('mk_youtube_prescriptions').update({'상태':x.getAttribute('data-s'),'수정일':new Date().toISOString()}).eq('id',x.getAttribute('data-id'));
+    if(r.error){x.textContent='실패: '+r.error.message;x.disabled=false;return;}
+    S.p.rows.forEach(function(p){if(p.id===x.getAttribute('data-id'))p['상태']=x.getAttribute('data-s');});render();};});
+}
+window.__rpYtInsightOpen=function(){if(ensure()){if(window.trv2Tab)window.trv2Tab('p8');load(false);}};
+var n=0;(function wait(){if(ensure())return;if(++n<60)setTimeout(wait,1000);})();
+})();

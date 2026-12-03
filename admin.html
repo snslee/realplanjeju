@@ -1833,7 +1833,7 @@ function openQuickInquiryModal(){
     if(tel.replace(/\D/g,'').length<9){toast('연락처를 확인하세요','error');return;}
     const btn=document.getElementById('qim-save');btn.disabled=true;btn.textContent='접수 중…';
     try{
-      const {data,error}=await withTimeout(sb.rpc('rpc_inquiry_quick_add',{'p_경로':g('qim-route')||'전화','p_이름':name,'p_연락처':tel,'p_사업부':g('qim-bu')||'미확인','p_메모':g('qim-memo')||null,'p_입력':'관리자빠른접수','p_강제':force}),8000,'quick_inquiry');
+      const {data,error}=await withTimeout(sb.rpc('rpc_inquiry_quick_add',{'p_경로':g('qim-route')||'전화','p_이름':name,'p_연락처':tel,'p_사업부':g('qim-bu')||'미확인','p_메모':g('qim-memo')||null,'p_입력':'관리자빠른접수','p_강제':force,'p_희망일':(g('qim-hd')||g('qim-hm')||null)}),8000,'quick_inquiry');
       if(error)throw error;
       if(data&&data['중복']){
         const box=document.getElementById('qim-dupe');

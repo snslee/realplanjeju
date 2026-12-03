@@ -2456,6 +2456,7 @@ function renderOverview(r){
           '<div class="dg-row"><span class="dg-label">회사 / 단체명</span><span class="dg-value">'+v(r['회사명'])+'</span></div>'+
           '<div class="dg-row"><span class="dg-label">담당자명</span><span class="dg-value">'+v(r['담당자명'])+'</span></div>'+
           '<div class="dg-row"><span class="dg-label">연락처</span><span class="dg-value">'+tel+'</span></div>'+
+          '<div class="dg-row"><span class="dg-label">회사 대표전화</span><span class="dg-value">'+(r['회사연락처']?'<a href="tel:'+escapeHtml(r['회사연락처'])+'">'+escapeHtml(r['회사연락처'])+'</a>':'<span class="dg-empty">—</span>')+'</span></div>'+
           '<div class="dg-row"><span class="dg-label">이메일</span><span class="dg-value">'+mail+'</span></div>'+
         '</div>'+
         '<div class="cc-extra-wrap" style="margin-top:8px;border-top:1px dashed #d6dce5;padding-top:8px">'+

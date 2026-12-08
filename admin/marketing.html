@@ -6275,10 +6275,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      ② 공정판 = 공정기록 완료일 · 관문 결재(✔ 승인 / ! 기록 없음) · 롱폼 아래 쇼츠 줄(부모슬롯id)
      ③ 편 카드 = 기획·제작·포장·성과 + 배운 것 → 다음 편 · 백업 키 숨김 · 경로는 파일명만 · 벤치 이유는 한 줄
      ④ 성과·판정 = 롱폼·쇼츠 따로 · 쇼츠 기준선 0/4
-     ⑤ 외부 검증 = 롱폼 벤치 / 쇼츠 벤치 / 플랫폼 공식 근거 / 채널 풀 */
+     ⑤ 외부 검증 = 롱폼 벤치 / 쇼츠 벤치 / SNS 유사 / 규칙·사실 확인(공식) / 채널 풀
+     v1.50.0 · 2026-12-08 동영상 방 · 대표 승인(14:52 「승인」) — 지침 v7.4 외부 검증 3칸(유튜브 유사·SNS 유사·검색량) + 내부 1칸 · 조사 ①~⑧ */
   var LY={'틀':['#f1f5f9','#334155','#cbd5e1'],'진행중':['#fff7ed','#b45309','#fdba74'],'채택':['#f0fdf4','#166534','#86efac']};
   var VJ={'부합':['#f0fdf4','#166534','#bbf7d0'],'부분 부합':['#ecfeff','#0e7490','#a5f3fc'],'불일치':['#fef2f2','#b91c1c','#fecaca'],'미조사':['#f8fafc','#64748b','#e2e8f0']};
-  var VK=[['알고리즘','알고리즘'],['고객수요','고객 수요'],['잘된영상','잘된 영상'],['우리성과','우리 성과']];
+  var VK=[['유튜브유사','외부 유튜브 유사'],['SNS유사','외부 SNS 유사'],['검색량','외부 검색량'],['내부','내부 우리 편']]; /* v7.4 · 2026-12-08 외부 3칸 + 내부 1칸 */
   function cc(c,t,title){return '<span class="trv-chip" style="background:'+c[0]+';color:'+c[1]+';border-color:'+c[2]+';margin:0 3px 3px 0"'+(title?' title="'+E(title)+'"':'')+'>'+E(t)+'</span>';}
   function vchips(v){v=v||{};return VK.map(function(k){var o=v[k[0]]||{},p=o['판정']||'—';
     var c=VJ[p]||(/기준선/.test(p)?['#eff6ff','#1d4ed8','#bfdbfe']:['#f8fafc','#94a3b8','#e2e8f0']);
@@ -6308,18 +6309,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
   /* v1.42.0 — 지침 v2.2 7단계 · 조사 출처 7종 · 적합성 5가지 · 고객 판단 (mk_youtube_slots.조사·적합성·고객판단) */
-  var SRC=[['공식','① 플랫폼 공식'],['검색수요','② 검색 수요(네이버·구글)'],['고객질문','③ 고객 질문'],['AI모델','④ AI 모델별'],['공공통계','⑤ 공공·통계'],['잘된영상','⑥ 잘된 사례'],['우리데이터','⑦ 우리 데이터']];
+  var SRC=[['유튜브유사','① 유튜브 유사'],['SNS유사','② SNS 유사'],['검색량','③ 검색량(네이버·구글)'],['고객질문','④ 고객 질문'],['AI모델','⑤ AI 답변'],['공식','⑥ 플랫폼 공식'],['공공통계','⑦ 공공·통계'],['우리데이터','⑧ 우리 데이터']]; /* v7.4 · ①②③ = 외부 검증 */
   var FIT=[['목적','목적'],['고객','고객'],['재료','재료·역량'],['금지선','금지선'],['정체성','정체성']];
   function srcDone(o){var t=String(o&&o['상태']||'');return !!t&&!/미조사|기록 없음/.test(t);}
   function steps(s){
     var r=s['조사']||{},f=s['적합성']||{},c=s['고객판단']||{},M=S.more;
-    var n2=SRC.filter(function(k){return srcDone(r[k[0]]);}).length;
+    var n2=SRC.slice(0,3).filter(function(k){return srcDone(r[k[0]]);}).length;
     var nb=M&&ok(M.pick)?M.pick.filter(function(x){return x['슬롯id']===s.id;}).length:null;
     var n4=FIT.filter(function(k){return /통과/.test(String(f[k[0]]||''));}).length;
     var nm=M&&ok(M.met)?M.met.filter(function(x){return x['슬롯id']===s.id;}).length:null;
     return [
       {n:1,t:'주제 정하기',ok:!!s['핵심키워드'],d:s['핵심키워드']||'—'},
-      {n:2,t:'외부 전수조사',ok:n2===7,d:n2+'/7 출처'},
+      {n:2,t:'외부 전수조사',ok:n2===3,d:n2+'/3 외부 검증'},
       {n:3,t:'잘된 사례',ok:nb>0,d:nb==null?'—':nb+'편'},
       {n:4,t:'적합성 5가지',ok:n4===5,d:n4+'/5 통과'+(f['메모']?' · '+f['메모']:'')},
       {n:5,t:'고객 판단',ok:!!(c['궁금']||c['필요']),d:c['노림']?'노림 '+c['노림']:'—'},
@@ -6551,7 +6552,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* ⑤ 외부 검증 */
   function renderStr(){
     var el=gid('trv2-str');if(!el)return;var M=S.more,x=S.xt||'long';
-    var tabs=[['long','롱폼 벤치'],['short','쇼츠 벤치'],['official','플랫폼 공식 근거'],['pool','채널 풀']];
+    var tabs=[['long','롱폼 벤치'],['short','쇼츠 벤치'],['sns','SNS 유사'],['official','규칙·사실 확인(공식)'],['pool','채널 풀']];
     var h='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">'+tabs.map(function(t){return '<button onclick="trv2Xt(\''+t[0]+'\')" style="border:1px solid '+(x===t[0]?'#2563eb':'#e2e8f0')+';color:'+(x===t[0]?'#2563eb':'#475569')+';background:#fff;border-radius:6px;padding:3px 12px;font-size:.76rem;font-weight:700;cursor:pointer">'+t[1]+'</button>';}).join('')+'</div>';
     function rule(j){var r=trv().filter(function(z){return z['절번호']===j&&z['상태']!=='폐기';})[0];return r?'<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;font-size:.74rem;margin-bottom:8px"><b>'+E(j)+' '+E(r['항목'])+'</b> '+(r['층']?cc(LY[r['층']]||LY['틀'],r['층']):'')+' · '+E(r['내용'])+'</div>':'';}
     if(!M){el.innerHTML=h+'<div style="font-size:.76rem;color:#64748b">불러오는 중…</div>';return;}
@@ -6572,10 +6573,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           +sv.map(function(v){var t=v['주제표시']||[],good=t.indexOf('조건 충족')>=0;
             return '<tr'+(good?'':' style="opacity:.7"')+'><td><a href="https://youtube.com/shorts/'+E(v['영상id'])+'" target="_blank" rel="noopener" style="color:#2563eb">'+E(String(v['제목']||v['영상id']).slice(0,40))+'</a></td><td>'+E(String(v['발행일']||'').slice(0,7))+'</td><td style="text-align:right">'+(v['길이_초']!=null?E(v['길이_초'])+'초':'—')+'</td><td style="text-align:right">'+(v['조회수']!=null?N(v['조회수']):'—')+'</td><td style="text-align:right">'+(v['채널평소배수']!=null?E(v['채널평소배수'])+'배':'—')+'</td><td style="text-align:right">'+(v['좋아요율_pct']!=null?E(v['좋아요율_pct'])+'%':'—')+'</td><td>'
               +t.map(function(z){return cc(z==='조건 충족'?['#f0fdf4','#166534','#bbf7d0']:(/밖/.test(z)?['#f8fafc','#94a3b8','#e2e8f0']:['#eff6ff','#1d4ed8','#bfdbfe']),z);}).join('')+'</td></tr>';}).join('')+'</tbody></table></div>';}
+    }else if(x==='sns'){
+      h+=why('SNS 유사 콘텐츠(외부 검증 ②) — 편 조사 폴더 R번호_SNS유사콘텐츠.tsv · 수집 설계 전');
     }else if(x==='official'){
-      var A=trv().filter(function(z){return z['상태']!=='폐기'&&(z['근거등급']==='A'||z['근거등급']==='B'||(z['검증']&&z['검증']['알고리즘']&&/부합/.test(z['검증']['알고리즘']['판정']||'')));}).sort(jsort);
+      var A=trv().filter(function(z){return z['상태']!=='폐기'&&(z['근거등급']==='A'||z['근거등급']==='B'||(z['검증']&&z['검증']['공식확인']&&/부합/.test(z['검증']['공식확인']['판정']||'')));}).sort(jsort);
       h+='<div style="font-size:.72rem;color:#64748b;margin-bottom:6px">규칙 근거는 A(플랫폼 공식)·B(공식 인물 발언을 신뢰 매체가 인용)만 · C는 시험 항목 · 다음 재조사 2026-12</div>';
-      h+=A.length?'<div style="overflow:auto"><table class="trv-tbl"><thead><tr><th style="width:52px">절</th><th style="width:120px">항목</th><th>내용</th><th style="width:60px">층</th><th>알고리즘 근거</th></tr></thead><tbody>'+A.map(function(z){var al=z['검증']&&z['검증']['알고리즘']||{};
+      h+=A.length?'<div style="overflow:auto"><table class="trv-tbl"><thead><tr><th style="width:52px">절</th><th style="width:120px">항목</th><th>내용</th><th style="width:60px">층</th><th>공식 확인 근거</th></tr></thead><tbody>'+A.map(function(z){var al=z['검증']&&z['검증']['공식확인']||{};
         return '<tr><td style="font-weight:700">'+E(z['절번호']||'')+'</td><td><b>'+E(z['항목'])+'</b> '+(z['근거등급']?chip(z['근거등급']):'')+'</td><td>'+E(z['내용'])+'</td><td>'+(z['층']?cc(LY[z['층']]||LY['틀'],z['층']):'—')+'</td><td style="font-size:.72rem">'+E(al['근거']||z['근거']||'')+'</td></tr>';}).join('')+'</tbody></table></div>':why('공식 근거 조항 없음');
     }else{
       if(!ok(M.bench))h+=errBox('채널 풀(mk_youtube_benchmarks)',M.bench.err);

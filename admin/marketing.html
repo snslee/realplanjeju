@@ -2960,7 +2960,7 @@ function fmtBody(t){
   return mdRender(t);
 }
 /* 마크다운 → HTML (표·소제목·단락·URL) — 표가 raw로 안 보이게 렌더 */
-function mdRender(md){
+function mdRender(md,opt){
   var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
   var inline=function(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');};
   var lines=String(md).split(/\r?\n/);
@@ -2980,7 +2980,7 @@ function mdRender(md){
       html+=tb+'</tbody></table>';continue;
     }
     var hm=ln.match(/^(#{1,6})\s+(.*)$/);
-    if(hm){html+='<h3 style="font-size:1.05rem;font-weight:700;margin:18px 0 8px;color:#0f172a">'+inline(hm[2])+'</h3>';i++;continue;}
+    if(hm){var hLv=(opt&&opt.levels)?Math.min(Math.max(hm[1].length,2),4):3;html+='<h'+hLv+' style="font-size:1.05rem;font-weight:700;margin:18px 0 8px;color:#0f172a">'+inline(hm[2])+'</h'+hLv+'>';i++;continue;}
     if(/^https?:\/\/\S+$/.test(ln.trim())){var u=ln.trim();html+='<p style="margin:0 0 14px"><a href="'+u+'" style="color:#2563eb;word-break:break-all">'+u+'</a></p>';i++;continue;}
     var para=[ln];i++;
     while(i<lines.length&&!/^\s*$/.test(lines[i])&&!isRow(lines[i])&&!/^#{1,6}\s/.test(lines[i])&&!/^https?:\/\/\S+$/.test(lines[i].trim())){para.push(lines[i]);i++;}
@@ -3148,7 +3148,7 @@ async function copyDraftPart(k,btn){
   if(!t){showToast('복사할 내용이 없습니다');return;}
   const done=()=>{const o=btn?btn.textContent:'';if(btn){btn.textContent='✅ 복사됨!';setTimeout(()=>btn.textContent=o,1500);}showToast('복사 완료 ('+t.length+'자)');};
   if(k==='img'){ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>fallbackCopy(t,done));} else fallbackCopy(t,done); return; }
-  const html=mdRender(t);
+  const html=mdRender(t,k==='tis'?{levels:true}:null);
   try{
     if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
       await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})]);

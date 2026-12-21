@@ -2383,7 +2383,20 @@ function rwAfterDraftChange(){
   try{ if(typeof loadRwBoard==='function') loadRwBoard(); }catch(e){}
   try{ if(typeof renderRwWrite==='function' && window.RW && RW.sel) renderRwWrite(); }catch(e){}
 }
-async function approveDraft(id){const{error}=await sb.from('mk_blog_drafts').update({상태:'approved',승인일:new Date().toISOString()}).eq('id',id);if(error){showToast('승인 실패');return;}showToast('✅ 승인 완료');loadDrafts();rwAfterDraftChange();}
+/* ★2026-12-21 — 배정 실사진이 「삽입완료」로 표시되지 않은 채 승인되면 한 번 묻는다. */
+async function _photoWaitOk(id){
+  try{
+    const d=await sb.from('mk_blog_drafts').select('슬롯_id').eq('id',id).maybeSingle();
+    if(d.error)throw d.error;
+    if(!d.data||!d.data.슬롯_id)return true;
+    const p=await sb.from('mk_photo_assets').select('배정_위치,자산종류').eq('배정_슬롯_id',d.data.슬롯_id).eq('사용여부','후보선정').not('배정_채널','is',null);
+    if(p.error)throw p.error;
+    const w=(p.data||[]).filter(function(x){return ['사진','콜라주'].indexOf(x.자산종류||'사진')>=0;});
+    if(!w.length)return true;
+    return confirm('삽입 안 된 실사진이 '+w.length+'장 있습니다.\n\n'+w.map(function(x){return '· '+(x.배정_위치||'본문');}).join('\n')+'\n\n그래도 승인할까요?\n(발행할 때 이 사진을 꼭 넣어 주세요)');
+  }catch(e){console.error('photo wait',e);return confirm('배정 실사진이 남아 있는지 확인하지 못했습니다. 그래도 승인할까요?');}
+}
+async function approveDraft(id){if(!(await _photoWaitOk(id)))return;const{error}=await sb.from('mk_blog_drafts').update({상태:'approved',승인일:new Date().toISOString()}).eq('id',id);if(error){showToast('승인 실패');return;}showToast('✅ 승인 완료');loadDrafts();rwAfterDraftChange();}
 function openReject(id){rejectTargetId=id;document.getElementById('reject-reason').value='';document.getElementById('reject-modal').classList.add('open');}
 function closeModal(){document.getElementById('reject-modal').classList.remove('open');rejectTargetId=null;}
 async function confirmReject(){const reason=document.getElementById('reject-reason').value.trim();if(!reason){showToast('반려 사유를 입력하세요');return;}const{error}=await sb.from('mk_blog_drafts').update({상태:'rejected',거절_사유:reason}).eq('id',rejectTargetId);if(error){showToast('반려 실패');return;}closeModal();showToast('❌ 반려 처리됨');loadDrafts();rwAfterDraftChange();}
@@ -3002,7 +3015,10 @@ async function openDraftReader(id){
   const isDraft=data.상태==='draft';
   window.__openDraftId=id;
   var _slot=data.슬롯_id||null,_pub=data.발행_url||'';
-  var _phs=[];(window._asgRows||[]).forEach(function(r,gi){if((_slot&&r.배정_슬롯_id===_slot)||(_pub&&r.배정_글url&&r.배정_글url===_pub)){_phs.push({r:r,gi:gi});}});
+  var _phRows=await _asgForDraft(_slot,_pub);
+  if(window.__openDraftId!==id)return;
+  if(!_phRows){showToast('⚠️ 배정 사진을 새로 읽지 못했습니다 — 먼저 불러온 목록으로 보여 드립니다');_phRows=(_asgRows||[]).filter(function(r){return (_slot&&r.배정_슬롯_id===_slot)||(_pub&&r.배정_글url&&r.배정_글url===_pub);});}
+  var _phs=_phRows.map(function(r){return {r:r,gi:"'"+r.id+"'"};});
   var _RP={'사진':1,'콜라주':1};
   var _phR=_phs.filter(function(p){return _RP[p.r.자산종류||'사진']===1;});
   var _phM=_phs.filter(function(p){return _RP[p.r.자산종류||'사진']!==1;});
@@ -3251,12 +3267,35 @@ function renderPhotoAssets(){
 (function(){try{document.querySelectorAll('.pf-src').forEach(function(b){var p=b.parentNode;if(p&&p.parentNode)p.parentNode.removeChild(p);});}catch(e){}})();
 _pfSrc='로컬';
 var _asgRows=[],_asgLoaded=false;
+var _ASG_SEL='id,로컬경로,모자이크_경로,모자이크_판정,콜라주_원본_ids,파일명,사업부,사용여부,초상권플래그,배정_채널,배정_글url,배정_위치,배정_캡션,배정일,배정_경로,배정_슬롯_id,자산종류,저작권유형,출처,용도구분,유사군_id,슬롯:mk_blog_slots(발행일,슬롯유형,핵심키워드,최종제목,네이버제목,티스토리제목)';
+/* 초안 화면 버튼은 줄 번호가 아니라 사진 id로 찾는다 — 목록이 다시 불려 순서가 바뀌어도 다른 사진이 처리되지 않는다. */
+var _asgById={};
+function _asgRow(i){if(typeof i!=='string')return _asgRows[i];return _asgRows.find(function(x){return x.id===i;})||_asgById[i];}
+/* 글 하나의 배정 사진은 전체 목록과 상관없이 그 글 것만 따로 읽는다. 실패하면 null. */
+async function _asgForDraft(slot,url){
+  var out=[],seen={};
+  for(var k of [['배정_슬롯_id',slot],['배정_글url',url]]){
+    if(!k[1])continue;
+    var r=await sb.from('mk_photo_assets').select(_ASG_SEL).not('배정_채널','is',null).eq(k[0],k[1]).order('id');
+    if(r.error){console.error('asg draft',r.error);return null;}
+    (r.data||[]).forEach(function(x){if(!seen[x.id]){seen[x.id]=1;_asgById[x.id]=x;out.push(x);}});
+  }
+  return out;
+}
 function _asgEsc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 async function loadAssignBoard(force){
   if(!_asgLoaded||force){
-    var r=await sb.from('mk_photo_assets').select('id,로컬경로,모자이크_경로,모자이크_판정,콜라주_원본_ids,파일명,사업부,사용여부,초상권플래그,배정_채널,배정_글url,배정_위치,배정_캡션,배정일,배정_경로,배정_슬롯_id,자산종류,저작권유형,출처,용도구분,유사군_id,슬롯:mk_blog_slots(발행일,슬롯유형,핵심키워드,최종제목,네이버제목,티스토리제목)').not('배정_채널','is',null).order('배정_채널');
-    if(r.error){console.error('asg load',r.error);return;}
-    _asgRows=r.data||[];_asgLoaded=true;
+    /* ★2026-12-21 — API는 한 번에 1,000행까지만 준다. 배정 사진이 1,157장이 되면서 뒤 채널(블C티스토리)이 잘려
+       초안에 실사진 칸이 안 떴다. 1,000행씩 끝까지 읽고, 페이지 사이 순서가 흔들리지 않게 id로 한 번 더 정렬한다. */
+    var _all=[],_f=0;
+    for(;;){
+      var r=await sb.from('mk_photo_assets').select(_ASG_SEL).not('배정_채널','is',null).order('배정_채널').order('id').range(_f,_f+999);
+      if(r.error){console.error('asg load',r.error);return;}
+      _all=_all.concat(r.data||[]);
+      if(!r.data||r.data.length<1000)break;
+      _f+=1000;
+    }
+    _asgRows=_all;_asgLoaded=true;
   }
   try{var _cc=await sb.from(`mk_channel_cards`).select(`채널,사업부,주제,사진_파일명,사진_경로,사진_캡션,사진_초상권플래그,발송_시각`).eq(`상태`,`발송`).not(`사진_파일명`,`is`,null).order(`발송_시각`,{ascending:false}).limit(40);window._chCards=_cc.data||[];}catch(e){window._chCards=[];}
   window._photoCntBySlot={};(_asgRows||[]).forEach(function(x){if(x.배정_슬롯_id)window._photoCntBySlot[x.배정_슬롯_id]=(window._photoCntBySlot[x.배정_슬롯_id]||0)+1;});
@@ -3274,10 +3313,10 @@ function _needsMosaic(r){return !!r&&_FACEKIND.indexOf(String(r.자산종류||''
 function _isRawOrigin(r){if(!_needsMosaic(r)||(r&&r.모자이크_경로))return false;if(String(r.자산종류||'').indexOf('콜라주')>=0)return !(r.콜라주_원본_ids&&r.콜라주_원본_ids.length);return true;}
 function _rawMsg(r){return String((r&&r.자산종류)||'').indexOf('콜라주')>=0?'⚠️ 콜라주 재료 추적 없음':'⚠️ 모자이크 사본 없음 — 원본';}
 function _asgName(r){var p=_pubPath(r);var f=p?p.split('\\').pop():'';return f?f:String(r.파일명||'');}
-function asgPathCopy(i){var r=_asgRows[i];if(!r)return;var p=_pubPath(r);if(!p)return;try{navigator.clipboard.writeText(p);}catch(e){}location.href='rpfolder:'+encodeURIComponent(p);if(window.showToast)showToast(_isRawOrigin(r)?(_rawMsg(r)+' — 그대로 올리지 마십시오'):'모자이크 통과본 위치를 엽니다 (경로도 복사됨)');}
+function asgPathCopy(i){var r=_asgRow(i);if(!r)return;var p=_pubPath(r);if(!p)return;try{navigator.clipboard.writeText(p);}catch(e){}location.href='rpfolder:'+encodeURIComponent(p);if(window.showToast)showToast(_isRawOrigin(r)?(_rawMsg(r)+' — 그대로 올리지 마십시오'):'모자이크 통과본 위치를 엽니다 (경로도 복사됨)');}
 function asgDirCopy(ch){var r=_asgRows.filter(function(x){return x.배정_채널===ch&&_pubPath(x);})[0];if(!r)return;var p=_pubPath(r);var d=p.slice(0,p.lastIndexOf('\\')+1);try{navigator.clipboard.writeText(d);}catch(e){}location.href='rpfolder:'+encodeURIComponent(d);if(window.showToast)showToast('탐색기에서 폴더를 엽니다 (경로도 복사됨)');}
-function asgCopy(i){var r=_asgRows[i];if(!r)return;navigator.clipboard.writeText(r.배정_캡션||'').then(function(){if(window.showToast)showToast('캡션 복사됨');});}
-async function asgDone(i){var r=_asgRows[i];if(!r)return;if(!confirm('['+r.파일명+'] 삽입 완료 처리할까요?'))return;var u=await sb.from('mk_photo_assets').update({'사용여부':'사용됨'}).eq('id',r.id);if(u.error){alert('실패: '+u.error.message);return;}r.사용여부='사용됨';renderAssignBoard();renderDraftPhotoPanel();if(window.__openDraftId)openDraftReader(window.__openDraftId);}
+function asgCopy(i){var r=_asgRow(i);if(!r)return;navigator.clipboard.writeText(r.배정_캡션||'').then(function(){if(window.showToast)showToast('캡션 복사됨');});}
+async function asgDone(i){var r=_asgRow(i);if(!r)return;if(!confirm('['+r.파일명+'] 삽입 완료 처리할까요?'))return;var u=await sb.from('mk_photo_assets').update({'사용여부':'사용됨'}).eq('id',r.id);if(u.error){alert('실패: '+u.error.message);return;}r.사용여부='사용됨';renderAssignBoard();renderDraftPhotoPanel();if(window.__openDraftId)openDraftReader(window.__openDraftId);}
 function asgView(v){window._asgView=v;renderAssignBoard();}
 window._vcRows=window._vcRows||[];window._rgRows=window._rgRows||[];window._rgDo=null;window._rgSgg=null;
 function _cpB(t){var d=/변경금지/.test(t||''),w=/확인필요/.test(t||'');return '<span style="font-size:.62rem;font-weight:800;padding:1px 7px;border-radius:6px;background:'+(d?'#fef2f2':(w?'#fffbeb':'#f0fdf4'))+';color:'+(d?'#b91c1c':(w?'#b45309':'#166534'))+'">'+(d?'변경금지':(w?'확인필요':'변경가능'))+'</span>';}

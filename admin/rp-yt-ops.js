@@ -1,9 +1,9 @@
-/* rp-yt-ops.js v1.0 · 2026-12-22 SYS · 마케팅 운영 › 유튜브 운영 › 리얼플랜여행 › ④ 성과·판정 아래 「데이터 판정」 칸
+/* rp-yt-ops.js v1.1 · 2026-12-22 SYS · v1.1 판정 자동 확정(fn_yt_auto_judge · 매일 10:23) 표시 · 대표는 「바꾸기」만 · 마케팅 운영 › 유튜브 운영 › 리얼플랜여행 › ④ 성과·판정 아래 「데이터 판정」 칸
    판정 대기 · 교체 판단표 · 편별 진단 카드 · 교체 이력·A/B 대장
    원천 = rpc_yt_ops_plus · rpc_yt_ep_diag · rpc_yt_judge_confirm · rpc_yt_change_log_save
    롤백 = marketing.html 의 이 스크립트 한 줄 제거 */
 (function(){
-  if(window.RP_YT_OPS)return;window.RP_YT_OPS='1.0';
+  if(window.RP_YT_OPS)return;window.RP_YT_OPS='1.1';
   var RULE={ctrLow:2.5,impMin:10000,impSmall:5000,ctrGood:5,h30Min:50,searchShare:30};
   var SRC={SUBSCRIBER:'탐색(홈·구독 피드)',YT_SEARCH:'유튜브 검색',RELATED_VIDEO:'추천 영상',ADVERTISING:'광고',SHORTS:'쇼츠 피드',EXT_URL:'외부 링크',NO_LINK_OTHER:'기타',PLAYLIST:'재생목록',YT_CHANNEL:'채널 페이지',YT_OTHER_PAGE:'유튜브 기타',NOTIFICATION:'알림',END_SCREEN:'종료 화면',HASHTAGS:'해시태그',SHORTS_CONTENT_LINKS:'쇼츠 연결 링크'};
   var QD={A:'키울 것',B:'문의 연결 보완',C:'제목·썸네일 보완',D:'주제 교체'};
@@ -54,23 +54,23 @@
     var h='<h4 class="trv2-h">데이터 판정 <span class="tt" style="font-size:.72rem;font-weight:500;color:#94a3b8">· 28일 값 기준 · '+E(D.asof)+' 조회</span></h4>';
     if(msg)h+='<div class="ytp-m" style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0">'+E(msg)+'</div>';
     h+='<div class="ytp-k">'
-      +'<div class="ytp-c"><small>판정 대기</small><b class="'+(wl+ws?'r':'g')+'">'+(wl+ws)+'편</b><br><span>롱폼 '+wl+' · 쇼츠 '+ws+'</span></div>'
+      +'<div class="ytp-c"><small>자동 판정 대기</small><b class="'+(wl+ws?'r':'g')+'">'+(wl+ws)+'편</b><br><span>'+(wl+ws?'롱폼 '+wl+' · 쇼츠 '+ws+' · 내일 10:23 자동 확정':'28일이 찬 편은 모두 확정됨')+'</span></div>'
       +'<div class="ytp-c"><small>롱폼 기준선 (최근 10편 중앙값)</small><b>'+N(med('롱폼'))+'회</b><br><span>첫 4편 고정값 '+N(L.length?L[0].base:null)+'회</span></div>'
       +'<div class="ytp-c"><small>쇼츠 광고 조회 비율</small><b class="y">'+P(pct(sa,sv))+'</b><br><span>판정은 광고를 뺀 자연 조회로</span></div>'
       +'<div class="ytp-c"><small>30초 유지 50% 이상 (롱폼)</small><b>'+h30ok+' / '+h30n+'편</b><br><span>유튜브 기준 「좋은 도입」</span></div>'
       +'<div class="ytp-c"><small>제목·썸네일 교체 후보</small><b class="'+(cand.length?'r':'g')+'">'+cand.length+'편</b><br><span>'+(cand.map(function(e){return E(e.no);}).join(' · ')||'없음')+'</span></div></div>';
     /* 1 판정 대기 */
     var list=eps(fmt),m=med(fmt);
-    h+='<h4 class="trv2-h">① 판정 — 제안값을 보고 확정</h4><div class="ytp-t"><button data-f="롱폼" class="'+(fmt==='롱폼'?'on':'')+'">롱폼 '+L.length+'</button><button data-f="쇼츠" class="'+(fmt==='쇼츠'?'on':'')+'">쇼츠 '+S.length+'</button></div>';
-    h+='<div class="ytp-w"><table><thead><tr><th class="l">편 · 발행</th><th>28일 조회</th>'+(fmt==='쇼츠'?'<th>자연 조회(추정)</th>':'')+'<th>최근 10편 대비</th><th>첫 4편 대비</th><th>클릭률</th><th>30초 유지</th><th>평균 시청률</th><th class="l">제안</th><th class="l">대표 확정</th></tr></thead><tbody>';
+    h+='<h4 class="trv2-h">① 판정 — 28일 값이 차면 데이터로 자동 확정</h4><div class="ytp-t"><button data-f="롱폼" class="'+(fmt==='롱폼'?'on':'')+'">롱폼 '+L.length+'</button><button data-f="쇼츠" class="'+(fmt==='쇼츠'?'on':'')+'">쇼츠 '+S.length+'</button></div>';
+    h+='<div class="ytp-w"><table><thead><tr><th class="l">편 · 발행</th><th>28일 조회</th>'+(fmt==='쇼츠'?'<th>자연 조회(추정)</th>':'')+'<th>최근 10편 대비</th><th>첫 4편 대비</th><th>클릭률</th><th>30초 유지</th><th>평균 시청률</th><th class="l">제안</th><th class="l">판정</th></tr></thead><tbody>';
     list.forEach(function(e){
       var x=m?e.organic/m:null,xb=e.base?e.v/e.base:null,xc=x==null?'':x>=1.5?'g':x<0.7?'r':'y';
       var sug=e.sug||'',sl=/^[ABCD] /.test(sug)?sug.charAt(0):'';
       var act;
-      if(e.judge)act='<b>'+E(e.judge)+' '+E(QD[e.judge]||'')+'</b> <span class="m">'+E(String(e.jdate||'').slice(5))+'</span> <button class="bt2" data-undo="'+E(e.sid)+'">취소</button>';
-      else if(!sl)act='<span class="m">—</span>';
-      else if(editing===e.sid)act='<select id="ytp-j">'+['A','B','C','D'].map(function(k){return '<option value="'+k+'"'+(k===sl?' selected':'')+'>'+k+' '+QD[k]+'</option>';}).join('')+'</select> <button class="bt" data-save="'+E(e.sid)+'">저장</button> <button class="bt2" data-cancel="1">닫기</button>';
-      else act='<button class="bt" data-edit="'+E(e.sid)+'">확정</button>';
+      if(!sl&&!e.judge)act='<span class="m">—</span>';
+      else if(editing===e.sid)act='<select id="ytp-j">'+['A','B','C','D'].map(function(k){return '<option value="'+k+'"'+(k===(e.judge||sl)?' selected':'')+'>'+k+' '+QD[k]+'</option>';}).join('')+'</select> <button class="bt" data-save="'+E(e.sid)+'">저장</button> <button class="bt2" data-cancel="1">닫기</button>';
+      else if(e.judge)act='<b>'+E(e.judge)+' '+E(QD[e.judge]||'')+'</b> <span class="m">'+E(String(e.jdate||'').slice(5))+' · '+(e.auto?'자동':'대표 변경')+'</span> <button class="bt2" data-edit="'+E(e.sid)+'">바꾸기</button>';
+      else act='<span class="m">내일 자동 확정</span> <button class="bt2" data-edit="'+E(e.sid)+'">지금 정하기</button>';
       h+='<tr><td class="l"><span class="ep" data-no="'+E(e.no)+'">'+E(e.no)+'</span> <span class="tt">'+E(String(e.pub||'').slice(5))+' · '+E(String(e.title||'').slice(0,24))+'</span></td><td>'+N(e.v)+'</td>'
         +(fmt==='쇼츠'?'<td>'+N(e.organic)+(e.ad?' <span class="m">(광고 '+N(e.ad)+')</span>':'')+'</td>':'')
         +'<td class="'+xc+'">'+(e.ad_ep?'<span class="m">광고편</span>':x==null?'—':x.toFixed(1)+'배')+'</td><td>'+(xb==null?'—':xb.toFixed(1)+'배')+'</td>'
@@ -79,7 +79,7 @@
       if(editing===e.sid)h+='<tr><td class="l" colspan="'+(fmt==='쇼츠'?10:9)+'"><input id="ytp-nx" class="w" placeholder="다음 편에 바꿀 것 (비워 두면 기존 값 유지)" value=""></td></tr>';
       else if(e.nx)h+='<tr><td class="l wr" colspan="'+(fmt==='쇼츠'?10:9)+'" style="color:#475569;border-top:0;padding-top:0">다음 편: '+E(e.nx)+'</td></tr>';
     });
-    h+='</tbody></table></div><p class="ytp-n">배수 초록 = 최근 10편 중앙값의 1.5배 이상 · 빨강 = 0.7배 미만 · 제안(A~D)은 지금 규칙(첫 4편 평균 대비)으로 계산한 값이고 최근 10편 대비는 나란히 보는 참고값입니다 · 자연 조회 = 28일 조회 × (1 − 유입 경로의 광고 비율) · 편 번호를 누르면 진단 카드가 열립니다</p>';
+    h+='</tbody></table></div><p class="ytp-n">배수 초록 = 최근 10편 중앙값의 1.5배 이상 · 빨강 = 0.7배 미만 · 판정(A~D)은 지금 규칙(첫 4편 평균 대비)으로 매일 10:23에 자동 확정되고 「다음 편」 줄도 데이터에서 자동으로 적습니다 · 대표가 바꾸면 「대표 변경」으로 남습니다 · 최근 10편 대비는 나란히 보는 참고값입니다 · 자연 조회 = 28일 조회 × (1 − 유입 경로의 광고 비율) · 편 번호를 누르면 진단 카드가 열립니다</p>';
     /* 진단 카드 */
     if(openNo)h+=diagHtml();
     /* 2 교체 판단표 */
@@ -96,7 +96,7 @@
         +'<td><input type="date" data-k="start" value="'+E(l['시작일']||'')+'"></td><td><input type="date" data-k="end" value="'+E(l['종료일']||'')+'"></td>'
         +'<td>'+(l.pre!=null?P(l.pre):l['시작일']?'—':'<span class="m">최근 14일 '+P(l.last14)+'</span>')+'</td><td>'+(l.post!=null?P(l.post):'<span class="m">—</span>')+'</td>'
         +'<td class="l"><input data-k="result" class="w" style="min-width:160px" value="'+E(l['결과']||'')+'" placeholder="이긴 안 · 배운 것"></td><td><button class="bt" data-logsave="'+id+'">저장</button></td></tr>';});
-    if(!(D.log||[]).length)h+='<tr><td class="l m" colspan="10">기록 없음 — ② 표에서 「대장에 올리기」를 누르면 후보로 들어옵니다.</td></tr>';
+    if(!(D.log||[]).length)h+='<tr><td class="l m" colspan="10">기록 없음 — 교체 후보가 나오면 자동으로 올라옵니다.</td></tr>';
     h+='</tbody></table></div><p class="ytp-n">A/B 테스트 시작은 유튜브 스튜디오에서 합니다(제목·썸네일 최대 3안 · 2주 안에 결과 · 쇼츠는 지원 안 됨). 여기에는 시작일·끝난 날·결과만 적습니다 · 클릭률은 시작일 앞 14일과 끝난 날(없으면 시작일) 뒤 14일의 일별 노출 가중 평균입니다 · 처방 대장: 진단 '+N((D.pres||{})['진단'])+' · 적용 '+N((D.pres||{})['적용'])+' · 폐기 '+N((D.pres||{})['폐기'])+'</p>';
     b.innerHTML=h;
   }
@@ -107,7 +107,7 @@
     if(d.error)return h+'<p class="ytp-n" style="color:#b91c1c">⛔ '+E(d.error)+'</p></div>';
     var tmax=Math.max.apply(null,d.traffic.map(function(x){return x.p||0;}).concat([1])),kmax=Math.max.apply(null,d.terms.map(function(x){return x.v||0;}).concat([1])),amax=Math.max.apply(null,d.age.map(function(x){return x.p||0;}).concat([1]));
     h+='<div class="ytp-g"><div><h4 class="trv2-h">어디서 들어왔나</h4>'+(d.traffic.length?'<div class="ytp-w"><table><tbody>'+d.traffic.slice(0,7).map(function(x){return '<tr><td class="l">'+E(SRC[x.src]||x.src)+'</td><td class="l">'+bar(x.p,tmax,x.src==='ADVERTISING'?'#f59e0b':'#3b82f6')+'</td><td>'+N(x.v)+'</td><td>'+P(x.p)+'</td></tr>';}).join('')+'</tbody></table></div>':'<p class="ytp-n">유입 경로 측정 없음</p>')
-      +'<h4 class="trv2-h">누가 봤나</h4>'+(d.age.length?'<div class="ytp-w"><table><tbody>'+d.age.map(function(x){return '<tr><td class="l">'+E(x.k)+'세</td><td class="l">'+bar(x.p,amax,'#f59e0b')+'</td><td>'+P(x.p)+'</td></tr>';}).join('')+'</tbody></table></div>':'<p class="ytp-n">연령 측정 없음</p>')
+      +'<h4 class="trv2-h">누가 봤나</h4>'+(d.age.length?'<div class="ytp-w"><table><tbody>'+d.age.map(function(x){return '<tr><td class="l">'+E(/-$/.test(x.k)?x.k.replace('-','')+'세 이상':x.k+'세')+'</td><td class="l">'+bar(x.p,amax,'#f59e0b')+'</td><td>'+P(x.p)+'</td></tr>';}).join('')+'</tbody></table></div>':'<p class="ytp-n">연령 측정 없음</p>')
       +(d.subs.length?'<p class="ytp-n">'+d.subs.map(function(x){return E(x.k)+' '+N(x.v)+'회';}).join(' · ')+'</p>':'')+'</div>';
     h+='<div><h4 class="trv2-h">무슨 말로 찾았나</h4>'+(d.terms.length?'<div class="ytp-w"><table><tbody>'+d.terms.map(function(x){return '<tr><td class="l">'+E(x.k)+'</td><td class="l">'+bar(x.v,kmax,'#8b5cf6')+'</td><td>'+N(x.v)+'</td></tr>';}).join('')+'</tbody></table></div>':'<p class="ytp-n">검색어 측정 없음</p>')
       +'<h4 class="trv2-h">쌓인 처방 (최근 3개)</h4>'+(d.pres.length?'<div class="ytp-w"><table><tbody>'+d.pres.map(function(x){return '<tr><td class="l wr"><b>'+E(x.sig)+'</b><br><span class="tt">'+E(x.rx)+' · '+E(x.step)+'</span></td></tr>';}).join('')+'</tbody></table></div>':'<p class="ytp-n">진단 상태 처방 없음</p>')+'</div>';
@@ -138,7 +138,7 @@
     if((v=t.getAttribute('data-save'))){var j=document.getElementById('ytp-j'),nx=document.getElementById('ytp-nx');t.disabled=true;
       var r=await sb.rpc('rpc_yt_judge_confirm',{p_slot_id:v,p_judge:j?j.value:null,p_next:nx?nx.value:null});
       if(r.error){msg='';ERR=null;t.disabled=false;t.textContent='실패: '+r.error.message;return;}
-      editing=null;msg=r.data['슬롯번호']+' 판정 '+r.data['판정']+' 확정 — 위 「4칸 판정」 표는 새로 고치면 반영됩니다.';load(true);return;}
+      editing=null;msg=r.data['슬롯번호']+' 판정 '+r.data['판정']+'(으)로 바꿨습니다 — 위 「4칸 판정」 표는 새로 고치면 반영됩니다.';load(true);return;}
     if((v=t.getAttribute('data-undo'))){t.disabled=true;var r2=await sb.rpc('rpc_yt_judge_confirm',{p_slot_id:v,p_judge:'',p_next:null});
       if(r2.error){t.disabled=false;t.textContent='실패: '+r2.error.message;return;}msg=r2.data['슬롯번호']+' 판정을 취소했습니다.';load(true);return;}
     if((v=t.getAttribute('data-add'))){t.disabled=true;var e=(D.eps||[]).filter(function(x){return x.no===v;})[0]||{};

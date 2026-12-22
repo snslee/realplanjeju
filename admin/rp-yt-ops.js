@@ -1,12 +1,12 @@
-/* rp-yt-ops.js v1.1 · 2026-12-22 SYS · v1.1 판정 자동 확정(fn_yt_auto_judge · 매일 10:23) 표시 · 대표는 「바꾸기」만 · 마케팅 운영 › 유튜브 운영 › 리얼플랜여행 › ④ 성과·판정 아래 「데이터 판정」 칸
+/* rp-yt-ops.js v1.2 · v1.2 판정 규칙 v2(자연 조회 × 만족 · 직전 10편 중앙값) + ③ 편 카드 「다음 편에 반영할 것」 · 2026-12-22 SYS · v1.1 판정 자동 확정(fn_yt_auto_judge · 매일 10:23) 표시 · 대표는 「바꾸기」만 · 마케팅 운영 › 유튜브 운영 › 리얼플랜여행 › ④ 성과·판정 아래 「데이터 판정」 칸
    판정 대기 · 교체 판단표 · 편별 진단 카드 · 교체 이력·A/B 대장
    원천 = rpc_yt_ops_plus · rpc_yt_ep_diag · rpc_yt_judge_confirm · rpc_yt_change_log_save
    롤백 = marketing.html 의 이 스크립트 한 줄 제거 */
 (function(){
-  if(window.RP_YT_OPS)return;window.RP_YT_OPS='1.1';
+  if(window.RP_YT_OPS)return;window.RP_YT_OPS='1.2';
   var RULE={ctrLow:2.5,impMin:10000,impSmall:5000,ctrGood:5,h30Min:50,searchShare:30};
   var SRC={SUBSCRIBER:'탐색(홈·구독 피드)',YT_SEARCH:'유튜브 검색',RELATED_VIDEO:'추천 영상',ADVERTISING:'광고',SHORTS:'쇼츠 피드',EXT_URL:'외부 링크',NO_LINK_OTHER:'기타',PLAYLIST:'재생목록',YT_CHANNEL:'채널 페이지',YT_OTHER_PAGE:'유튜브 기타',NOTIFICATION:'알림',END_SCREEN:'종료 화면',HASHTAGS:'해시태그',SHORTS_CONTENT_LINKS:'쇼츠 연결 링크'};
-  var QD={A:'키울 것',B:'문의 연결 보완',C:'제목·썸네일 보완',D:'주제 교체'};
+  var QD={A:'키울 것',B:'유지 보완',C:'제목·썸네일 보완',D:'주제 교체'};
   var D=null,ERR=null,busy=false,fmt='롱폼',openNo=null,DG={},editing=null,msg='';
   function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function N(v){return v==null?'—':Number(v).toLocaleString('ko-KR');}
@@ -34,7 +34,7 @@
       b.addEventListener('click',onClick);}return b;}
   function eps(f){return (D.eps||[]).filter(function(e){return e.fmt===f;});}
   function med(f){return D.med&&D.med[f]?D.med[f].m:null;}
-  function waiting(e){return !e.judge&&!e.ad_ep&&/^[ABCD] /.test(e.sug||'');}
+  function waiting(e){return !e.judge&&/^[ABCD]$/.test(e.k2||'');}
   function replaceJudge(e){
     var se=pct(e.se,e.tot)||0;
     if(e.ctr==null||e.imp==null)return ['n','측정 부족','클릭률 또는 노출 값이 아직 없습니다',null];
@@ -55,17 +55,17 @@
     if(msg)h+='<div class="ytp-m" style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0">'+E(msg)+'</div>';
     h+='<div class="ytp-k">'
       +'<div class="ytp-c"><small>자동 판정 대기</small><b class="'+(wl+ws?'r':'g')+'">'+(wl+ws)+'편</b><br><span>'+(wl+ws?'롱폼 '+wl+' · 쇼츠 '+ws+' · 내일 10:23 자동 확정':'28일이 찬 편은 모두 확정됨')+'</span></div>'
-      +'<div class="ytp-c"><small>롱폼 기준선 (최근 10편 중앙값)</small><b>'+N(med('롱폼'))+'회</b><br><span>첫 4편 고정값 '+N(L.length?L[0].base:null)+'회</span></div>'
+      +'<div class="ytp-c"><small>롱폼 기준선 (최근 10편 중앙값)</small><b>'+N(med('롱폼'))+'회</b><br><span>판정은 편마다 직전 10편 중앙값 대비</span></div>'
       +'<div class="ytp-c"><small>쇼츠 광고 조회 비율</small><b class="y">'+P(pct(sa,sv))+'</b><br><span>판정은 광고를 뺀 자연 조회로</span></div>'
       +'<div class="ytp-c"><small>30초 유지 50% 이상 (롱폼)</small><b>'+h30ok+' / '+h30n+'편</b><br><span>유튜브 기준 「좋은 도입」</span></div>'
       +'<div class="ytp-c"><small>제목·썸네일 교체 후보</small><b class="'+(cand.length?'r':'g')+'">'+cand.length+'편</b><br><span>'+(cand.map(function(e){return E(e.no);}).join(' · ')||'없음')+'</span></div></div>';
     /* 1 판정 대기 */
     var list=eps(fmt),m=med(fmt);
     h+='<h4 class="trv2-h">① 판정 — 28일 값이 차면 데이터로 자동 확정</h4><div class="ytp-t"><button data-f="롱폼" class="'+(fmt==='롱폼'?'on':'')+'">롱폼 '+L.length+'</button><button data-f="쇼츠" class="'+(fmt==='쇼츠'?'on':'')+'">쇼츠 '+S.length+'</button></div>';
-    h+='<div class="ytp-w"><table><thead><tr><th class="l">편 · 발행</th><th>28일 조회</th>'+(fmt==='쇼츠'?'<th>자연 조회(추정)</th>':'')+'<th>최근 10편 대비</th><th>첫 4편 대비</th><th>클릭률</th><th>30초 유지</th><th>평균 시청률</th><th class="l">제안</th><th class="l">판정</th></tr></thead><tbody>';
+    h+='<div class="ytp-w"><table><thead><tr><th class="l">편 · 발행</th><th>28일 조회</th>'+(fmt==='쇼츠'?'<th>자연 조회(추정)</th>':'')+'<th>조회 (직전 10편 대비)</th><th>만족 (기준)</th><th>클릭률</th><th>30초 유지</th><th>평균 시청률</th><th class="l">제안</th><th class="l">판정</th></tr></thead><tbody>';
     list.forEach(function(e){
-      var x=m?e.organic/m:null,xb=e.base?e.v/e.base:null,xc=x==null?'':x>=1.5?'g':x<0.7?'r':'y';
-      var sug=e.sug||'',sl=/^[ABCD] /.test(sug)?sug.charAt(0):'';
+      var x=e.x2,xc=x==null?'':x>=1?'g':'r',sc=(e.sat==null||e.ms==null)?'':e.sat>=e.ms?'g':'r',sf=function(v){return v==null?'—':(e.fmt==='롱폼'?Number(v).toFixed(2):Number(v).toFixed(1)+'%');};
+      var sug=e.k2||'',sl=/^[ABCD]$/.test(sug)?sug:'';
       var act;
       if(!sl&&!e.judge)act='<span class="m">—</span>';
       else if(editing===e.sid)act='<select id="ytp-j">'+['A','B','C','D'].map(function(k){return '<option value="'+k+'"'+(k===(e.judge||sl)?' selected':'')+'>'+k+' '+QD[k]+'</option>';}).join('')+'</select> <button class="bt" data-save="'+E(e.sid)+'">저장</button> <button class="bt2" data-cancel="1">닫기</button>';
@@ -73,13 +73,13 @@
       else act='<span class="m">내일 자동 확정</span> <button class="bt2" data-edit="'+E(e.sid)+'">지금 정하기</button>';
       h+='<tr><td class="l"><span class="ep" data-no="'+E(e.no)+'">'+E(e.no)+'</span> <span class="tt">'+E(String(e.pub||'').slice(5))+' · '+E(String(e.title||'').slice(0,24))+'</span></td><td>'+N(e.v)+'</td>'
         +(fmt==='쇼츠'?'<td>'+N(e.organic)+(e.ad?' <span class="m">(광고 '+N(e.ad)+')</span>':'')+'</td>':'')
-        +'<td class="'+xc+'">'+(e.ad_ep?'<span class="m">광고편</span>':x==null?'—':x.toFixed(1)+'배')+'</td><td>'+(xb==null?'—':xb.toFixed(1)+'배')+'</td>'
+        +'<td class="'+xc+'">'+(e.ad_ep?'<span class="m">광고편</span>':x==null?'—':Number(x).toFixed(1)+'배')+'</td><td class="'+sc+'">'+sf(e.sat)+' <span class="m">('+sf(e.ms)+')</span></td>'
         +'<td class="'+(e.ctr!=null&&e.ctr<RULE.ctrLow?'r':'')+'">'+P(e.ctr)+'</td><td class="'+(e.h30!=null&&e.h30<RULE.h30Min?'r':'')+'">'+P(e.h30)+'</td><td>'+P(e.avd)+'</td>'
-        +'<td class="l">'+(sl?chip(sug,sl==='A'?'g':sl==='D'?'r':'y'):'<span class="m">'+E(sug)+'</span>')+'</td><td class="l">'+act+'</td></tr>';
+        +'<td class="l">'+(sl?chip(sl+' '+QD[sl],sl==='A'?'g':sl==='D'?'r':sl==='C'?'b':'y'):'<span class="m">'+E(sug||'—')+'</span>')+'</td><td class="l">'+act+'</td></tr>';
       if(editing===e.sid)h+='<tr><td class="l" colspan="'+(fmt==='쇼츠'?10:9)+'"><input id="ytp-nx" class="w" placeholder="다음 편에 바꿀 것 (비워 두면 기존 값 유지)" value=""></td></tr>';
       else if(e.nx)h+='<tr><td class="l wr" colspan="'+(fmt==='쇼츠'?10:9)+'" style="color:#475569;border-top:0;padding-top:0">다음 편: '+E(e.nx)+'</td></tr>';
     });
-    h+='</tbody></table></div><p class="ytp-n">배수 초록 = 최근 10편 중앙값의 1.5배 이상 · 빨강 = 0.7배 미만 · 판정(A~D)은 지금 규칙(첫 4편 평균 대비)으로 매일 10:23에 자동 확정되고 「다음 편」 줄도 데이터에서 자동으로 적습니다 · 대표가 바꾸면 「대표 변경」으로 남습니다 · 최근 10편 대비는 나란히 보는 참고값입니다 · 자연 조회 = 28일 조회 × (1 − 유입 경로의 광고 비율) · 편 번호를 누르면 진단 카드가 열립니다</p>';
+    h+='</tbody></table></div><p class="ytp-n">판정 규칙 v2: 가로 = 광고 뺀 자연 조회 ÷ 직전 10편 중앙값(1.0배 이상이면 ↑) · 세로 = 만족(롱폼 = 상대 유지: 비슷한 길이 유튜브 영상 대비, 쇼츠 = 평균 시청률)이 직전 10편 중앙값 이상이면 ↑ · A 조회↑만족↑ · B 조회↑만족↓ · C 조회↓만족↑ · D 조회↓만족↓ · 직전 편이 4편 미만이면 기준 부족 · 매일 10:23에 자동 확정되고 「다음 편」 줄도 데이터에서 자동으로 적습니다 · 대표가 바꾸면 「대표 변경」으로 남습니다 · 자연 조회 = 28일 조회 × (1 − 유입 경로의 광고 비율) · 편 번호를 누르면 진단 카드가 열립니다</p>';
     /* 진단 카드 */
     if(openNo)h+=diagHtml();
     /* 2 교체 판단표 */
@@ -119,10 +119,24 @@
     }else h+='<p class="ytp-n">구간 유지 측정 없음</p>';
     return h+'</div></div></div>';
   }
+  function nextBox(){
+    var p=document.getElementById('trv2-p3');if(!p||!D||!D.next)return;css();var b=document.getElementById('ytp-next');
+    if(!b){b=document.createElement('div');b.id='ytp-next';b.className='trv-box';b.style.cssText='padding:12px;margin-top:12px';p.appendChild(b);}
+    var nx=D.next,mo=(new Date().getMonth()+1)%12+1,hasMonth=(nx.terms||[]).some(function(t){return /\d+월/.test(t.k);});
+    function li(a){return (a||[]).map(function(x){return '<b>'+E(x.nm)+'</b> <span style="color:#94a3b8">'+E(x.no)+' · '+Number(x.rel).toFixed(2)+'</span>';}).join(' · ')||'—';}
+    var h='<h4 style="font-size:.9rem;font-weight:700;margin:0 0 4px;color:#1e293b">다음 편에 반영할 것 <span style="font-size:.72rem;font-weight:500;color:#94a3b8">· 최근 롱폼 8편 데이터에서 자동 · '+E(D.asof)+'</span></h4>'
+      +'<div style="font-size:.78rem;line-height:1.7;color:#334155">'
+      +'<div>① <b style="color:#166534">앞쪽에 둘 장면</b> (가장 잘 본 구간) — '+li(nx.best)+'</div>'
+      +'<div>② <b style="color:#b91c1c">줄이거나 뺄 장면</b> (가장 약한 구간) — '+li(nx.weak)+'</div>'
+      +'<div>③ <b style="color:#1d4ed8">제목 맨 앞 후보</b> (우리 유입 검색어) — '+((nx.terms||[]).slice(0,3).map(function(t){return '「'+E(t.k)+'」 '+N(t.v)+'회';}).join(' · ')||'—')+(hasMonth?' → 다음 달 편은 <b>「'+mo+'월 제주도 여행」</b> 꼴':'')+'</div></div>';
+    if((nx.recent||[]).length){h+='<div style="margin-top:8px;border-top:1px solid #e2e8f0;padding-top:8px;font-size:.74rem;color:#475569;line-height:1.6"><b>최근 판정 편의 「바꿀 것」</b>'
+      +nx.recent.map(function(r){return '<div><b>'+E(r.no)+'</b> '+E(r.j)+' '+E(QD[r.j]||'')+' — '+E(r.nx||'(없음)')+'</div>';}).join('')+'</div>';}
+    b.innerHTML=h+'<p style="font-size:.7rem;color:#94a3b8;margin:8px 0 0">상대 유지 = 비슷한 길이의 유튜브 영상과 견준 값 · 자세한 판정은 ④ 성과·판정 › 데이터 판정</p>';
+  }
   async function load(keep){
     var b=box();if(!b||typeof sb==='undefined'||busy)return;busy=true;if(!keep){D=null;ERR=null;render();}
     try{var r=await sb.rpc('rpc_yt_ops_plus');if(r.error)ERR=r.error.message;else{D=r.data;ERR=null;}}catch(x){ERR=String(x&&x.message||x);}
-    busy=false;render();
+    busy=false;render();nextBox();
   }
   async function loadDiag(no){openNo=no;render();var el=document.getElementById('ytp-diag');if(el)el.scrollIntoView({block:'nearest'});
     if(DG[no]&&!DG[no].error)return;

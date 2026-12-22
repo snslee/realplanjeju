@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>리얼플랜제주 마케팅 운영 v1.70.1</title><style>.rp-off{display:none!important}</style>
+<title>리얼플랜제주 마케팅 운영 v1.71.0</title><style>.rp-off{display:none!important}</style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.48.1/dist/umd/supabase.js"></script>
@@ -5400,7 +5400,7 @@ document.addEventListener('change',function(e){
 'use strict';
 if(window.__rpMenuV2)return;
 window.__rpMenuV2='v1.35.1';
-var VER='v1.70.1'; /* v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
+var VER='v1.71.0'; /* v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
 function $(id){return document.getElementById(id);}
 function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function warn(tag,e){try{console.warn('[menu-v2]',tag,e&&e.message?e.message:e);}catch(_){}}
@@ -7859,6 +7859,183 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- RP-SNS-GROWTH end -->
+<!-- RP-SNS-V3 start · v1.0 · 2026-12-22 SNS 운영 화면 개편 — 맨 위 5탭(한눈에 · 콘텐츠 판정 · 벤치마크 · 편성·게시 · 규칙) · 기준선 대비 배수 판정 · 분류 3칸(틀·표지·첫 문장) 비교 · 연재 현황 · 벤치 상위 게시물 (회사 총괄 시스템 방 · 대표 승인 2026-12-22 19:46 시안 4장 · 20:02 창구 안 A) -->
+<style id="rp-sv3-css">
+#tsns.sv3-t1>*:not(.sv3-keep),#tsns.sv3-t2>*:not(.sv3-keep),#tsns.sv3-t3>*:not(.sv3-keep){display:none!important}
+#tsns.sv3-t5>*:not(.sv3-keep):not(details){display:none!important}
+#sv3{margin:0 0 18px;color:#1f2937;font-size:15px;line-height:1.5}
+#sv3 .sv3-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px;border-bottom:1px solid #e5e7eb;padding-bottom:12px}
+#sv3 .sv3-tab{padding:8px 18px;border-radius:999px;font-size:15px;color:#4b5563;background:#fff;border:1px solid #e5e7eb;cursor:pointer}
+#sv3 .sv3-tab.on{background:#2563eb;color:#fff;border-color:#2563eb;font-weight:700}
+#sv3 .sv3-sec{font-size:17px;font-weight:700;margin:22px 0 10px}#sv3 .sv3-sec small{font-weight:400;color:#6b7280;font-size:13px;margin-left:8px}
+#sv3 .sv3-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;min-width:0}
+#sv3 .sv3-grid{display:grid;gap:12px}#sv3 .g5{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}#sv3 .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#sv3 .g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+#sv3 .sv3-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid #eef0f3}#sv3 .sv3-row:first-child{border-top:0}
+#sv3 .bd{font-size:13px;padding:3px 10px;border-radius:6px;white-space:nowrap;font-weight:700;display:inline-block;text-align:center}
+#sv3 .red{background:#fde8e8;color:#b42318}#sv3 .amb{background:#fef3c7;color:#92400e}#sv3 .grn{background:#dcfce7;color:#166534}#sv3 .blu{background:#dbeafe;color:#1e40af}#sv3 .gry{background:#eef0f3;color:#4b5563}
+#sv3 .big{font-size:27px;font-weight:700;line-height:1.25}#sv3 .mut{color:#6b7280;font-size:13px}
+#sv3 .trk{height:10px;border-radius:5px;background:#eef0f3;position:relative;flex:1;min-width:60px}#sv3 .trk i{position:absolute;left:0;top:0;height:10px;border-radius:5px}
+#sv3 table{width:100%;border-collapse:collapse;font-size:14px}#sv3 th{text-align:left;color:#6b7280;font-weight:400;font-size:13px;padding:8px 10px;border-bottom:1px solid #e5e7eb;white-space:nowrap}
+#sv3 td{padding:10px;border-bottom:1px solid #eef0f3;vertical-align:middle}#sv3 td.n,#sv3 th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sv3 .note{font-size:13px;color:#6b7280;margin-top:10px}#sv3 .sv3-btn{font-size:13px;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;background:#fff;color:#334155;white-space:nowrap;cursor:pointer;text-decoration:none;display:inline-block}
+#sv3 .chip{font-size:14px;border:1px solid #cbd5e1;border-radius:999px;padding:5px 14px;background:#fff;cursor:pointer;color:#334155}#sv3 .chip.on{background:#1f2937;color:#fff;border-color:#1f2937}
+#sv3 .sv3-scroll{overflow-x:auto}#sv3 .sv3-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+</style>
+<script>
+/* 원천 = rpc_sns_v3_board(읽기 전용 · 관리자만). DB 쓰기 0. 기존 블록(RP-SNS-OPS·OPS2·LEDGER·GROWTH)은 손대지 않았고 「편성·게시」 탭에서 그대로 보인다.
+   판정 기준 = 인스타 도달 ÷ 같은 계정·같은 틀(릴스/캐러셀) 최근 45일 중앙값(기준선) · 1.3배 이상 「기준 위」 · 0.5배 이하 「기준 아래」 · 표본 5건 미만 「판정 보류」.
+   롤백 = 이 블록(RP-SNS-V3 start~end) 제거 + 제목·VER 되돌리기. */
+(function(){
+'use strict';
+if(window.__rpSnsV3)return; window.__rpSnsV3='v1.0';
+var S={tab:1,acct:'회사',frame:'전체',d:null,busy:false,err:null};
+var TABS=['한눈에','콘텐츠 판정','벤치마크','편성·게시','규칙'];
+var DOW=['일','월','화','수','목','금','토'];
+var EXT={'회사':5.5,'대표':5.75,skip:63.4};/* 민간 벤치마크(Socialinsider 2026 · 해외 브랜드 계정 · C등급 · 조사 2026-12-22 · 재확인 2027-03-22) — 방향 참고용 */
+function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function $(id){return document.getElementById(id);}
+function N(v){return v==null?'—':Number(v).toLocaleString('ko-KR');}
+function md(s){if(!s)return '';var d=new Date(s+'T00:00:00Z');return (d.getUTCMonth()+1)+'/'+d.getUTCDate();}
+function med(a){a=a.filter(function(x){return x!=null&&!isNaN(x);}).sort(function(x,y){return x-y;});if(!a.length)return null;var m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;}
+function safeUrl(u){u=String(u||'');return /^https?:\/\//i.test(u)?u:'';}
+function judge(m,n){if(n!=null&&n<5)return ['gry','판정 보류'];if(m==null)return ['gry','측정 없음'];if(m>=1.3)return ['grn','늘리기'];if(m<=0.5)return ['red','중단 후보'];if(m<0.8)return ['amb','보강'];return ['blu','유지'];}
+function pj(m){if(m==null)return ['gry','#9ca3af','측정 없음'];return m>=1.3?['grn','#16a34a','기준 위']:m<=0.5?['red','#d92d20','기준 아래']:['gry','#9ca3af','기준 안'];}
+function chips(list,cur,key){return '<div class="sv3-chips">'+list.map(function(x){return '<button class="chip'+(x===cur?' on':'')+'" data-sv3-'+key+'="'+E(x)+'">'+E(x)+'</button>';}).join('')+'</div>';}
+function posts(a){return (S.d.posts||[]).filter(function(p){return p.계정===a;});}
+function group(rows,key){var g={};rows.forEach(function(p){if(!(p.도달>0))return;var k=p[key]||'(분류 없음)';(g[k]=g[k]||[]).push(p);});
+  return Object.keys(g).map(function(k){var r=g[k];return {k:k,n:r.length,reach:med(r.map(function(p){return p.도달;})),m:med(r.map(function(p){return p.배수;}))};}).sort(function(x,y){return (y.m||0)-(x.m||0);});}
+
+function p1(){
+  var d=S.d,w=(d.week||[]).filter(function(x){return x.상태!=='보류';});
+  var pub=w.filter(function(x){return x.상태==='게시';}).length,wait=w.filter(function(x){return /확인/.test(x.상태||'');}).length,blank=w.filter(function(x){return !x.제목;}).length;
+  var u=d.unclassified||{},fb=(d.platforms||[]).filter(function(x){return x.플랫폼==='페북';})[0]||{};
+  var todo='<div class="sv3-card" style="padding:6px 18px">'
+   +'<div class="sv3-row"><span class="bd '+(pub<w.length?'red':'grn')+'" style="width:56px">이번 주</span><span style="flex:1">게시 '+pub+' / '+w.length+'칸'+(blank?' · 제목 없는 칸 '+blank+'개':'')+'</span><button class="sv3-btn" data-sv3-tab="4">편성에서 열기</button></div>'
+   +'<div class="sv3-row"><span class="bd '+(wait?'amb':'grn')+'" style="width:56px">승인</span><span style="flex:1">'+(wait?'준비가 끝나 대표 승인을 기다리는 세트 '+wait+'건':'승인 대기 없음')+'</span><button class="sv3-btn" data-sv3-tab="4">'+(wait?wait+'건 보기':'편성 보기')+'</button></div>'
+   +'<div class="sv3-row"><span class="bd gry" style="width:56px">측정</span><span style="flex:1">분류가 빈 게시 세트 — 표지 '+N(u.표지)+' · 첫 문장 '+N(u.첫문장)+' / '+N(u.전체)+' · 페북 게시 주소 없음 '+N(fb.주소없음)+'건(대표 개인 프로필은 측정 불가)</span><button class="sv3-btn" data-sv3-tab="2">판정 보기</button></div></div>';
+  var acc=(d.accounts||[]).map(function(a){
+    var v=(a.주별||[]).filter(function(x){return x!=null;});if(!v.length)return '';
+    var now=v[v.length-1],c=now-v[0],mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),sp=(mx-mn)||1,col=c<0?'#b42318':'#166534';
+    var pts=v.map(function(x,i){return (i*220/Math.max(1,v.length-1)).toFixed(1)+','+(40-(x-mn)*34/sp).toFixed(1);}).join(' ');
+    var bar='<div class="mut">'+(v.length-1)+'주 전 대비</div>';
+    if(a.플랫폼==='인스타'){var b=(d.baseline||[]).filter(function(x){return x.계정===a.계정;}).map(function(x){return x.기준선;}),r=b.length&&now?med(b)/now*100:null,ex=EXT[a.계정];
+      if(r!=null)bar='<div class="mut">도달률 '+r.toFixed(1)+'% · 외부 참고 '+ex+'%</div><div class="trk" style="margin-top:6px"><i style="width:'+Math.min(100,Math.round(r/ex*100))+'%;background:'+(r/ex<0.5?'#d92d20':'#d97706')+'"></i></div>';}
+    return '<div class="sv3-card"><div style="display:flex;justify-content:space-between"><b>'+E(a.플랫폼)+' '+E(a.계정)+'</b><b style="color:'+col+'">'+(c>0?'+':'')+N(c)+'</b></div><div class="big">'+N(now)+'</div>'
+      +'<svg viewBox="0 0 220 46" width="100%" height="46" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>'+bar+'</div>';}).join('');
+  var ps=posts(S.acct).filter(function(p){return p.도달>0;}),rl=ps.filter(function(p){return p.종류==='reel'&&p.넘김!=null;});
+  var sk=rl.length?rl.reduce(function(s,p){return s+Number(p.넘김);},0)/rl.length:null,rw=ps.filter(function(p){return p.종류==='reel'&&p.시청ms!=null;});
+  var wt=rw.length?rw.reduce(function(s,p){return s+p.시청ms;},0)/rw.length/1000:null,tr=ps.reduce(function(s,p){return s+p.도달;},0);
+  var sh=tr?ps.reduce(function(s,p){return s+(p.공유||0);},0)/tr*100:null,sv=tr?ps.reduce(function(s,p){return s+(p.저장||0);},0)/tr*100:null;
+  function sig(t,v,b){return '<div class="sv3-card"><div class="mut">'+t+'</div><div class="big">'+v+'</div>'+b+'</div>';}
+  var sigs=sig('릴스 3초 안에 넘김',sk==null?'—':sk.toFixed(1)+'%',sk==null?'<span class="bd gry">측정 없음</span>':sk>EXT.skip?'<span class="bd red">외부 참고 '+EXT.skip+'%보다 많이 넘김</span>':'<span class="bd grn">외부 참고 '+EXT.skip+'%보다 적게 넘김</span>')
+   +sig('릴스 평균 시청',wt==null?'—':wt.toFixed(1)+'초','<span class="bd gry">릴스 '+rw.length+'건 평균</span>')
+   +sig('보내기 ÷ 도달',sh==null?'—':sh.toFixed(2)+'%','<span class="bd gry">게시 '+ps.length+'건 합계</span>')
+   +sig('저장 ÷ 도달',sv==null?'—':sv.toFixed(2)+'%','<span class="bd gry">게시 '+ps.length+'건 합계</span>');
+  var fr=[];['회사','대표'].forEach(function(a){group(posts(a),'틀').forEach(function(g){g.a=a;fr.push(g);});});
+  var fmx=Math.max.apply(null,fr.map(function(g){return g.m||0;}).concat([1.3]));
+  var fmt=fr.map(function(g){var j=judge(g.m,g.n),c={grn:'#16a34a',red:'#d92d20',amb:'#d97706',blu:'#2563eb',gry:'#9ca3af'}[j[0]];
+    return '<div class="sv3-row"><span class="mut" style="width:34px">'+g.a+'</span><span style="width:200px;font-size:14px">'+E(g.k)+' ('+g.n+')</span><div class="trk"><i style="width:'+Math.round((g.m||0)/fmx*100)+'%;background:'+c+'"></i></div><span style="width:58px;text-align:right">'+(g.m==null?'—':g.m.toFixed(2)+'배')+'</span><span class="bd '+j[0]+'" style="width:78px">'+j[1]+'</span></div>';}).join('');
+  var f=d.funnel||{};
+  return '<div class="sv3-sec">이번 주 할 일</div>'+todo
+   +'<div class="sv3-sec">성장 · 최근 12주<small>팔로워 증감 · 인스타 도달률 = 기준선 ÷ 팔로워</small></div><div class="sv3-grid g5">'+acc+'</div>'
+   +'<div class="sv3-sec">알고리즘 신호 · 인스타<small>메타가 밝힌 순위 신호 · 최근 90일 게시</small></div>'+chips(['회사','대표'],S.acct,'acct')+'<div class="sv3-grid g4">'+sigs+'</div>'
+   +'<div class="sv3-grid g2" style="align-items:start"><div><div class="sv3-sec">먹히는 것 · 안 먹히는 것<small>틀별 기준선 대비 배수(중앙값) · 괄호는 건수</small></div><div class="sv3-card" style="padding:6px 18px">'+(fmt||'<div class="mut" style="padding:12px 0">측정된 게시물이 없습니다</div>')+'</div></div>'
+   +'<div><div class="sv3-sec">도달에서 문의까지 · 최근 90일</div><div class="sv3-card"><div class="sv3-grid" style="grid-template-columns:repeat(4,1fr);text-align:center">'
+   +'<div><div class="mut">인스타 도달</div><div class="big">'+N(f.도달)+'</div></div><div><div class="mut">프로필 방문</div><div class="big">'+N(f.프로필)+'</div></div><div><div class="mut">홈 유입</div><div class="big">'+N(f.홈유입)+'</div></div><div><div class="mut">문의</div><div class="big"'+(f.문의?'':' style="color:#b42318"')+'>'+N(f.문의)+'</div></div></div>'
+   +'<div class="note">홈 유입 = 홈A·B 방문 기록 중 SNS 꼬리표·출처(봇 제외) 세션 · 최근 30일 '+N(f.홈유입_30일)+'세션 · 문의 = 고객DB 유입경로가 SNS인 건</div></div>'
+   +'<div class="note">외부 참고 = Socialinsider 2026(해외 브랜드 계정 · 조사 2026-12-22) — 방향만 봅니다. 판정은 우리 기준선 대비 배수로 합니다.</div></div></div>';
+}
+function p2(){
+  var ps=posts(S.acct).filter(function(p){return p.도달>0;}),fg=group(ps,'틀');
+  var cards=fg.map(function(g){var j=judge(g.m,g.n);return '<div class="sv3-card"><span class="bd '+j[0]+'">'+j[1]+'</span><div style="font-weight:700;margin-top:8px">'+E(g.k)+'</div><div class="mut">'+g.n+'건 · 중앙 '+(g.m==null?'—':g.m.toFixed(2)+'배')+' · 도달 중앙 '+N(Math.round(g.reach))+'</div></div>';}).join('');
+  var frames=['전체'].concat(fg.map(function(g){return g.k;}));if(frames.indexOf(S.frame)<0)S.frame='전체';
+  var sub=S.frame==='전체'?ps:ps.filter(function(p){return (p.틀||'(분류 없음)')===S.frame;});
+  function ctab(key,title){var g=group(sub,key);return '<div><div class="mut" style="margin:0 0 6px;font-weight:700;color:#374151">'+title+'</div><div class="sv3-card" style="padding:4px 8px"><table><thead><tr><th>값</th><th class="n">건수</th><th class="n">도달 중앙</th><th class="n">기준선 대비</th><th>판정</th></tr></thead><tbody>'
+    +g.map(function(x){var j=judge(x.m,x.n);return '<tr><td>'+E(x.k)+'</td><td class="n">'+x.n+'</td><td class="n">'+N(Math.round(x.reach))+'</td><td class="n"><b>'+(x.m==null?'—':x.m.toFixed(2)+'배')+'</b></td><td><span class="bd '+j[0]+'">'+j[1]+'</span></td></tr>';}).join('')+'</tbody></table></div></div>';}
+  var sr=(S.d.series||[]).filter(function(s){return s.계정===S.acct&&s.회차>=3;}),test=(S.d.series||[]).filter(function(s){return s.계정===S.acct&&s.판정==='시험 중';}).map(function(s){return s.주제;});
+  var srow=sr.slice(0,12).map(function(s){var k={'연재':'grn','변주':'amb','중단':'red','시험 중':'blu'}[s.판정]||'gry';
+    return '<tr><td style="white-space:nowrap"><b>'+E(s.주제)+'</b></td><td class="n">'+s.회차+'</td><td class="mut" style="font-size:13px">'+E(s.회차별_도달)+'</td><td style="white-space:nowrap">'+(s.최근_배수||[]).map(function(v){return '<span class="bd '+(v>=1.3?'grn':v<1?'gry':'amb')+'" style="margin-right:4px;width:44px">'+Number(v).toFixed(1)+'</span>';}).join('')+'</td><td><span class="bd '+k+'">'+E(s.판정)+'</span></td><td class="mut">'+md(s.최근_게시일)+'</td></tr>';}).join('');
+  var rec=posts(S.acct).slice(0,14).map(function(p){var k=pj(p.배수),m=p.배수;
+    return '<tr><td style="white-space:nowrap">'+md(p.게시일)+'</td><td style="white-space:nowrap">'+E(p.틀||'—')+'</td><td>'+E(p.제목||'(제목 없음)')+'</td><td class="n">'+N(p.도달)+'</td>'
+     +'<td><div style="display:flex;align-items:center;gap:8px;min-width:150px"><div class="trk"><i style="width:'+Math.min(100,Math.round((m||0)/4*100))+'%;background:'+k[1]+'"></i><span style="position:absolute;left:25%;top:-3px;width:2px;height:16px;background:#111827"></span></div><b style="width:48px;text-align:right">'+(m==null?'—':Number(m).toFixed(1)+'배')+'</b></div></td>'
+     +'<td class="n">'+(p.넘김==null?'—':(100-Number(p.넘김)).toFixed(0)+'%')+'</td><td class="n">'+(p.시청ms==null?'—':(p.시청ms/1000).toFixed(1)+'초')+'</td><td class="n">'+(p.도달>0?((p.공유||0)/p.도달*100).toFixed(2)+'%':'—')+'</td><td class="n">'+(p.도달>0?((p.저장||0)/p.도달*100).toFixed(2)+'%':'—')+'</td><td class="n">'+(p.프로필==null?'—':N(p.프로필))+'</td><td><span class="bd '+k[0]+'">'+k[2]+'</span></td></tr>';}).join('');
+  var bl=(S.d.baseline||[]).filter(function(b){return b.계정===S.acct;}).map(function(b){return b.틀+' '+N(Math.round(b.기준선))+'(표본 '+b.표본+')';}).join(' · ');
+  return chips(['회사','대표'],S.acct,'acct')
+   +'<div class="sv3-sec" style="margin-top:6px">틀별 판정<small>인스타 도달 ÷ 기준선 · 지금 기준선 = '+E(bl||'없음')+' · 최근 90일 게시</small></div><div class="sv3-grid g4">'+(cards||'<div class="mut">측정된 게시물이 없습니다</div>')+'</div>'
+   +'<div class="sv3-sec">같은 틀 안에서 표지·첫 문장 비교<small>틀을 고르면 그 틀 안에서만 비교합니다 · 5건 미만은 판정 보류</small></div>'+chips(frames,S.frame,'frame')
+   +'<div class="sv3-grid g2" style="align-items:start">'+ctab('표지','표지')+ctab('첫문장','첫 문장')+'</div>'
+   +'<div class="sv3-sec">연재 현황 · 주제별 회차<small>먹힌 주제는 새로 만들어 반복 · 칩 = 최근 5회 기준선 대비 배수(왼쪽이 오래된 것) · 초록 = 1.3배 이상 · 3회 이상만</small></div>'
+   +'<div class="sv3-card sv3-scroll" style="padding:4px 8px"><table><thead><tr><th>주제</th><th class="n">회차</th><th>회차별 도달</th><th>최근 5회 배수</th><th>판정</th><th>최근 게시</th></tr></thead><tbody>'+(srow||'<tr><td colspan="6" class="mut">3회 이상 올린 주제가 없습니다</td></tr>')+'</tbody></table></div>'
+   +(test.length?'<div class="note">시험 중: '+E(test.join(' · '))+' — '+test.length+'개</div>':'')
+   +'<div class="sv3-sec">게시물별 · '+E(S.acct)+' · 최근 14건</div><div class="sv3-card sv3-scroll" style="padding:4px 8px"><table><thead><tr><th>날짜</th><th>틀</th><th>제목</th><th class="n">도달</th><th style="width:190px">기준선 대비</th><th class="n">3초 넘김</th><th class="n">평균 시청</th><th class="n">보내기÷도달</th><th class="n">저장÷도달</th><th class="n">프로필</th><th>판정</th></tr></thead><tbody>'+rec+'</tbody></table></div>'
+   +'<div class="note">빈칸(—)은 그 틀에서 플랫폼이 주지 않는 값이거나 아직 측정 전입니다(캐러셀 = 시청 시간 없음 · 릴스 = 프로필 방문 없음). 3초 넘김 = 3초 넘게 본 비율. 숫자는 게시물별 최신 측정값.</div>';
+}
+function p3(){
+  var d=S.d,ba=d.bench_accounts||[],bc=d.bench_counts||{};
+  function biz(a){return /마케팅/.test(a.구분||'')?'마케팅':/행사/.test(a.구분||'')?'행사':'여행';}
+  function cnt(b){var on=ba.filter(function(a){return biz(a)===b&&a.활성;}).length,all=ba.filter(function(a){return biz(a)===b;}).length,got=ba.filter(function(a){return biz(a)===b&&a.마지막_수집;}).length;
+    return '<div class="sv3-card"><div class="mut">'+b+' · 켜진 계정</div><div class="big"'+(on?'':' style="color:#b42318"')+'>'+on+'</div><span class="bd '+(on?'gry':'red')+'">등록 '+all+' · 수집된 계정 '+got+'</span></div>';}
+  var tot=(bc.신규||0)+(bc.채택||0)+(bc.제외||0);
+  var rows=(d.bench_top||[]).map(function(t){var parts=String(t.제목||'').split(' · '),first=parts.length>=3?parts.slice(1,parts.length-1).join(' · '):t.제목,rk=parts.length>=3?parts[parts.length-1]:'',u=safeUrl(t.링크);
+    return '<tr><td style="white-space:nowrap">'+E(t.매체)+'</td><td class="n">'+N(t.팔로워)+'</td><td>'+E(first)+'</td><td class="n"><b>'+(t.참여율==null?'—':Number(t.참여율).toFixed(2)+'%')+'</b></td><td style="white-space:nowrap">'+E(rk)+'</td><td style="white-space:nowrap">'+md(t.발행일)+'</td><td><span class="bd '+(t.상태==='채택'?'grn':'gry')+'">'+E(t.상태)+'</span></td><td style="white-space:nowrap">'+(u?'<a class="sv3-btn" href="'+E(u)+'" target="_blank" rel="noopener">원문</a> ':'')+'<button class="sv3-btn" data-sv3-tab="4">채택하러 가기</button></td></tr>';}).join('');
+  return '<div class="sv3-grid g4">'+cnt('여행')+cnt('행사')+cnt('마케팅')
+   +'<div class="sv3-card"><div class="mut">쌓인 신호 → 편성 채택</div><div class="big">'+N(tot)+' → '+N(bc.채택||0)+'</div><span class="bd '+((bc.신규||0)?'red':'grn')+'">미검토 '+N(bc.신규||0)+'</span></div></div>'
+   +'<div class="sv3-sec">최근 45일 상위 게시물<small>계정 안 상위 게시물 · 참여율 = (좋아요+댓글) ÷ 팔로워 · 구조만 참고(사진·문장 복제 금지)</small></div>'
+   +'<div class="sv3-card sv3-scroll" style="padding:4px 8px"><table><thead><tr><th>계정</th><th class="n">팔로워</th><th>게시물 첫 줄</th><th class="n">참여율</th><th>계정 안 순위</th><th>게시</th><th>상태</th><th></th></tr></thead><tbody>'+(rows||'<tr><td colspan="8" class="mut">최근 45일 벤치마크 신호가 없습니다</td></tr>')+'</tbody></table></div>'
+   +'<div class="note">채택·보류는 「편성·게시」 탭의 소재 채택에서 합니다. 행사·마케팅 벤치 계정은 후보 명단을 정한 뒤 켭니다.</div>';
+}
+function p4(){
+  var d=S.d,all=d.week||[],w=all.filter(function(x){return x.상태!=='보류';}),hold=all.length-w.length;
+  var pub=w.filter(function(x){return x.상태==='게시';}).length,wait=w.filter(function(x){return /확인/.test(x.상태||'');}).length,blank=w.filter(function(x){return !x.제목;}).length;
+  function card(t,v,b){return '<div class="sv3-card"><div class="mut">'+t+'</div><div class="big">'+v+'</div>'+b+'</div>';}
+  var days=[],ws=new Date(d.week_start+'T00:00:00Z');for(var i=0;i<7;i++){var dt=new Date(ws.getTime()+i*864e5).toISOString().slice(0,10);if(i<5||w.some(function(x){return x.게시일===dt;}))days.push(dt);}
+  function cell(dt,a){var r=w.filter(function(x){return x.게시일===dt&&x.계정===a;});if(!r.length)return '<span class="mut">편성 없음</span>';
+    return r.map(function(x){var b=x.상태==='게시'?['grn','게시']:/확인/.test(x.상태||'')?['amb','승인 대기']:!x.제목?['red','제목 없음']:['blu',x.상태||'편성'];
+      return '<div style="display:flex;gap:10px;align-items:center;padding:3px 0"><span class="bd '+b[0]+'">'+E(b[1])+'</span><span>'+E((x.틀||x.형식||x.종류||'')+(x.제목?' · '+x.제목:''))+'</span></div>';}).join('');}
+  var rows=days.map(function(dt){var td=dt===d.as_of,dd=new Date(dt+'T00:00:00Z');return '<tr'+(td?' style="background:#eff6ff"':'')+'><td style="white-space:nowrap"><b>'+md(dt)+' '+DOW[dd.getUTCDay()]+'</b>'+(td?'<div class="mut">오늘</div>':'')+'</td><td>'+cell(dt,'회사')+'</td><td>'+cell(dt,'대표')+'</td></tr>';}).join('');
+  var pl=(d.platforms||[]).slice().sort(function(a,b){return ['인스타','쓰레드','페북','틱톡'].indexOf(a.플랫폼)-['인스타','쓰레드','페북','틱톡'].indexOf(b.플랫폼);}).map(function(p){
+    var bad=p.플랫폼==='페북'&&p.주소없음>0,ms={'인스타':'자동 · 매일','쓰레드':'자동 · 매일','페북':'회사 페이지만 자동','틱톡':'조회만 · 수동'}[p.플랫폼]||'';
+    return '<tr><td>'+E(p.플랫폼)+'</td><td class="n">'+N(p.발행)+'</td><td class="n">'+N(p.지난대기)+'</td><td class="n"'+(p.주소없음>0?' style="color:#b42318;font-weight:700"':'')+'>'+N(p.주소없음)+'</td><td>'+ms+'</td><td><span class="bd '+(bad?'amb':p.플랫폼==='틱톡'?'gry':'grn')+'">'+(bad?'개인 프로필 측정 불가':p.플랫폼==='틱톡'?'2027-02-16 판정':'정상')+'</span></td></tr>';}).join('');
+  return '<div class="sv3-grid g4">'+card('이번 주 게시',pub+' / '+w.length,'<span class="bd '+(pub<w.length?'gry':'grn')+'">'+md(d.week_start)+' 주</span>')+card('대표 승인 대기',wait,'<span class="bd '+(wait?'amb':'grn')+'">문안·레이아웃 확인 단계</span>')+card('제목 없는 칸',blank,'<span class="bd '+(blank?'red':'grn')+'">주제 미정</span>')+card('보류 칸',hold,'<span class="bd gry">아래 표에서 숨김</span>')+'</div>'
+   +'<div class="sv3-sec">요일별<small>보류 칸은 숨김</small></div><div class="sv3-card sv3-scroll" style="padding:4px 8px"><table><thead><tr><th style="width:90px">날짜</th><th style="width:50%">회사 · 여행·행사</th><th>대표 · 마케팅·교육</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+   +'<div class="sv3-sec">플랫폼별 게시·측정 상태<small>10/1 이후</small></div><div class="sv3-card sv3-scroll" style="padding:4px 8px"><table><thead><tr><th>플랫폼</th><th class="n">발행</th><th class="n">예정 지났는데 대기</th><th class="n">게시 주소 없음</th><th>측정</th><th>상태</th></tr></thead><tbody>'+pl+'</tbody></table></div>'
+   +'<div class="sv3-sec" style="margin-bottom:0">편성안 · 세트 기록 · 게시 대장 · 성장판<small>아래는 기존 화면 그대로입니다</small></div>';
+}
+function render(){
+  var b=$('sv3');if(!b)return;var p=$('tsns');
+  if(p){for(var i=1;i<=5;i++)p.classList.remove('sv3-t'+i);p.classList.add('sv3-t'+S.tab);
+    if(S.tab===5){var det=[].filter.call(p.children,function(x){return x.tagName==='DETAILS';});det.forEach(function(x){x.open=true;});}}
+  var tabs='<div class="sv3-tabs">'+TABS.map(function(t,i){return '<button class="sv3-tab'+(S.tab===i+1?' on':'')+'" data-sv3-tab="'+(i+1)+'">'+t+'</button>';}).join('')+'</div>';
+  var body='';
+  if(S.err)body='<div class="sv3-card" style="color:#b42318">불러오지 못했습니다: '+E(S.err)+' <button class="sv3-btn" data-sv3-reload="1">다시 불러오기</button></div>';
+  else if(!S.d)body=S.tab<=4?'<div class="sv3-card mut">불러오는 중…</div>':'';
+  else body=S.tab===1?p1():S.tab===2?p2():S.tab===3?p3():S.tab===4?p4():'<div class="note" style="margin:0">운영 규칙은 아래에 펼쳐 두었습니다. 기준 숫자의 출처는 스킬 realplan-sns STANDARDS에 있습니다.</div>';
+  b.innerHTML=tabs+'<div id="sv3-body">'+body+'</div>'+(S.d&&S.tab<=4?'<div class="note">기준일 '+E(S.d.as_of)+' · 판정 = 인스타 도달 ÷ 같은 계정·같은 틀 최근 45일 중앙값 · 1.3배 이상 늘리기 · 0.5배 이하 중단 후보 · 5건 미만 판정 보류</div>':'');
+}
+function load(force){
+  if(S.busy||(S.d&&!force))return;if(typeof sb==='undefined'||!sb||!sb.rpc){S.err='연결 없음';render();return;}
+  S.busy=true;S.err=null;
+  sb.rpc('rpc_sns_v3_board').then(function(r){S.busy=false;if(r.error){S.err=r.error.message||'오류';}else{S.d=r.data;}render();},function(e){S.busy=false;S.err=String(e&&e.message||e);render();});
+}
+function shell(){
+  var p=$('tsns');if(!p)return null;var b=$('sv3');
+  if(!b){b=document.createElement('div');b.id='sv3';b.className='sv3-keep';
+    var h2=p.querySelector('h2'),hd=h2?h2.parentNode:null;
+    if(hd&&hd.parentNode===p){hd.classList.add('sv3-keep');p.insertBefore(b,hd.nextSibling);}else p.insertBefore(b,p.firstChild);
+    b.addEventListener('click',function(ev){var t=ev.target.closest('[data-sv3-tab],[data-sv3-acct],[data-sv3-frame],[data-sv3-reload]');if(!t)return;
+      if(t.hasAttribute('data-sv3-tab')){S.tab=+t.getAttribute('data-sv3-tab');render();try{window.scrollTo(0,0);var m=document.querySelector('main.main')||document.querySelector('main');if(m)m.scrollTop=0;}catch(e){}}
+      else if(t.hasAttribute('data-sv3-acct')){S.acct=t.getAttribute('data-sv3-acct');S.frame='전체';render();}
+      else if(t.hasAttribute('data-sv3-frame')){S.frame=t.getAttribute('data-sv3-frame');render();}
+      else {load(true);}});
+  }
+  return b;
+}
+function open3(){try{if(shell()){render();load(false);}}catch(e){try{console.error('RP-SNS-V3',e);}catch(_){}}}
+var _open=window.rpSnsOpsOpen;
+window.rpSnsOpsOpen=function(){var r;try{if(typeof _open==='function')r=_open.apply(this,arguments);}finally{open3();setTimeout(open3,600);}return r;};
+})();
+</script>
+<!-- RP-SNS-V3 end -->
 <!-- RP-LINK-BAR start · v1.0 · 2026-10-01 편성 ↔ 채널 소식 ↔ SNS 운영 ↔ 유튜브 운영 연결 — 각 화면 맨 위 「이번 주 편성」 줄 + 편성 화면 「연결 점검」 띠 (회사 시스템 방 · 대표 「진행해」) -->
 <script>
 /* 원천 = rpc_content_link_check(14) 읽기 전용 · DB 쓰기 0. 롤백 = 이 블록 제거. */

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>리얼플랜제주 마케팅 운영 v1.72.1</title><style>.rp-off{display:none!important}</style>
+<title>리얼플랜제주 마케팅 운영 v1.73.0</title><style>.rp-off{display:none!important}</style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.48.1/dist/umd/supabase.js"></script>
@@ -5400,7 +5400,7 @@ document.addEventListener('change',function(e){
 'use strict';
 if(window.__rpMenuV2)return;
 window.__rpMenuV2='v1.35.1';
-var VER='v1.72.1'; /* v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
+var VER='v1.73.0'; /* v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
 function $(id){return document.getElementById(id);}
 function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function warn(tag,e){try{console.warn('[menu-v2]',tag,e&&e.message?e.message:e);}catch(_){}}
@@ -5964,7 +5964,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var PN=['주제·재료','기획','대본','촬영·녹음','편집 레이아웃','장소별 편집','조립·검증','포장','업로드·예약','그 주 쇼츠','측정·판정'];
   var GATE={1:1,2:1,4:1,7:1};
   var STG={1:'채널 방향',2:'형식',3:'편성·포장',4:'제작',5:'벤치·알고리즘',6:'시험·판정',7:'운영'};
-  var QD={A:'키울 것',B:'문의 연결 보완',C:'제목·썸네일 보완',D:'주제 교체'};
+  var QD={A:'키울 것',B:'유지 보완',C:'제목·썸네일 보완',D:'주제 교체'};
   var S={slots:null,rules:null,grules:null,dec:null,room:null,str:null,inq:null,last:null,am:{},views:{},used:{},plan:false,planRows:null,busy:false,at:0,
          more:null,moreBusy:false,tab:'p1',sel:null,showDel:false,rf:null};
   function E(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -6265,8 +6265,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var q={A:[],B:[],C:[],D:[]};judged.forEach(function(s){if(q[s['판정']])q[s['판정']].push(s['슬롯번호']);});
     function qc(k,sub){return '<div class="trv2-q"><b>'+k+' '+QD[k]+'</b><span style="color:#64748b">'+sub+'</span><div>'+(q[k].length?q[k].map(function(n){return '<span class="trv-chip" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;margin:2px 2px 0 0">'+E(n)+'</span>';}).join(''):'')+'</div></div>';}
     var h='<div class="trv2-two"><div><h4 class="trv2-h">4칸 판정 '+(bn<4?'<span class="trv-chip" style="background:#f1f5f9;color:#475569;border-color:#e2e8f0">기준선 대기 '+bn+'/4편</span>':'<span class="trv-chip" style="background:#f0fdf4;color:#166534;border-color:#bbf7d0">기준선 확정</span>')+'</h4>'
-      +'<div class="trv2-quad">'+qc('A','조회↑ 문의↑')+qc('B','조회↑ 문의↓')+qc('C','조회↓ 문의↑')+qc('D','조회↓ 문의↓')+'</div>'
-      +'<div style="font-size:.7rem;color:#64748b">첫 4편은 기록만 → 4번째 편 28일 값으로 기준선 확정(6-5) · 판정은 기준선 대비(6-6)</div></div>'
+      +'<div class="trv2-quad">'+qc('A','조회↑ 만족↑')+qc('B','조회↑ 만족↓')+qc('C','조회↓ 만족↑')+qc('D','조회↓ 만족↓')+'</div>'
+      +'<div style="font-size:.7rem;color:#64748b">판정 v2(2026-12-22) · 자연 조회 × 만족(롱폼 상대 유지·쇼츠 평균 시청률) · 직전 10편 중앙값 대비 · 매일 10:23 자동 확정 — 아래 「데이터 판정」</div></div>'
       +'<div><h4 class="trv2-h">L1 → L2 조건</h4>'+bar('발행 편',pub,12)+bar('판정 편',judged.length,8)+bar('검증 장점',ver,5)+'</div></div>';
     if(!M)h+='<div style="font-size:.76rem;color:#64748b">측정 불러오는 중…</div>';
     else if(M.err)h+=errBox('성장 지표 데이터',M.err);
@@ -6550,8 +6550,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     function qc(k,sub){return '<div class="trv2-q"><b>'+k+' '+QD[k]+'</b><span style="color:#64748b">'+sub+'</span><div>'+q[k].map(function(n){return '<span class="trv-chip" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;margin:2px 2px 0 0">'+E(n)+'</span>';}).join('')+'</div></div>';}
     var h=wsBox(sl,met); /* v1.43.0 수익창출 진행 · 판정 4단계 (DB 12-1·12-2 · 2026-10-20) */
     h+='<div class="trv2-two"><div><h4 class="trv2-h">4칸 판정 (롱폼) '+(bn<4?cc(['#f1f5f9','#475569','#e2e8f0'],'기준선 대기 '+bn+'/4편'):cc(['#f0fdf4','#166534','#bbf7d0'],'기준선 확정'))+'</h4>'
-      +'<div class="trv2-quad">'+qc('A','조회↑ 문의↑')+qc('B','조회↑ 문의↓')+qc('C','조회↓ 문의↑')+qc('D','조회↓ 문의↓')+'</div>'
-      +'<div style="font-size:.7rem;color:#64748b">첫 4편은 기록만 → 4번째 편 28일 값으로 기준선 확정(6-5) · 판정은 기준선 대비(6-6)</div></div>'
+      +'<div class="trv2-quad">'+qc('A','조회↑ 만족↑')+qc('B','조회↑ 만족↓')+qc('C','조회↓ 만족↑')+qc('D','조회↓ 만족↓')+'</div>'
+      +'<div style="font-size:.7rem;color:#64748b">판정 v2(2026-12-22) · 자연 조회 × 만족(롱폼 상대 유지·쇼츠 평균 시청률) · 직전 10편 중앙값 대비 · 매일 10:23 자동 확정 — 아래 「데이터 판정」</div></div>'
       +'<div><h4 class="trv2-h">L1 → L2 조건</h4>'+bar('발행 편(롱폼)',pub,12)+bar('판정 편',judged.length,8)+bar('검증 장점',ver,5)
       +'<h4 class="trv2-h">쇼츠 기준선</h4>'+bar('발행 쇼츠(첫 4편은 기록만)',Math.min(spub,4),4)+'</div></div>';
     if(!M)h+='<div style="font-size:.76rem;color:#64748b">측정 불러오는 중…</div>';
@@ -9537,6 +9537,6 @@ try{var mo=new MutationObserver(function(){var t8=document.querySelector('.nav-i
 
 
 <script src="/admin/yt-roadmap.js?v=20261201d" defer></script>
-<script src="/admin/rp-yt-ops.js?v=20261222b" defer></script>
+<script src="/admin/rp-yt-ops.js?v=20261222c" defer></script>
 </body>
 </html>

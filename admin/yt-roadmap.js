@@ -1,3 +1,4 @@
+/* v1.3.0 · 2026-12-23 SYS · 대표 「전체 승인」 — 로드맵 표: 측정값 1,000줄 제한 수리(끝까지 읽기) · 배수·판정을 데이터 판정(직전 10편 중앙값)과 한 기준으로 · 28일 조회·제목 열 · 판정 뜻 표시 · 쇼츠 판정 표시 · 롤백 = 04_시스템\화면\_백업\20261223_유튜브운영수리 */
 /* v1.2.0 · 2026-12-01 동영상 방 · 대표 승인(23:43 「필수하고 권장 진행」) — ⑧ 성과 진단·개선 탭에 ⑦ 새 편 벤치 해부 칸(mk_youtube_anatomy · 공통 구조 · 해부 연결표) · 롤백 = 커밋 41d7928 판 */
 /* v1.1.0 · 2026-11-26 동영상 방 · 대표 승인(11:33 「승인」 · 11:31 「직접 진행 허용」) — 4칸 칸에 편태그.판정초안 표시(초안 A~D · 기준선 편 · 유형 기준선 대기) · 확정 「판정」 칸은 그대로 · 롤백 = 커밋 4d1c82a 판 */
 /* 리얼플랜여행 성장 로드맵 데이터 칸 v1.0.1 · 2026-10-28 동영상 방 · 대표 「니가 직접 권장 진행해」
@@ -14,51 +15,51 @@ async function ytFill(){
   var el=$('gr-yt-l1');if(!el||typeof sb==='undefined')return;
   try{
     var CH='리얼플랜여행',T=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
-    var r1=await sb.from('mk_youtube_slots').select('id,슬롯번호,영상형식,발행일,상태,판정,편태그').eq('채널',CH).eq('상태','발행').in('영상형식',['롱폼','쇼츠']).order('발행일',{ascending:true});
+    var r1=await sb.from('mk_youtube_slots').select('id,슬롯번호,영상형식,발행일,상태,판정,편태그,최종제목').eq('채널',CH).eq('상태','발행').in('영상형식',['롱폼','쇼츠']).order('발행일',{ascending:true});
     if(r1.error)throw r1.error;
     var S=(r1.data||[]).filter(function(s){return /^R\d/.test(s['슬롯번호']||'');});
     var ids=S.map(function(s){return s.id;});
-    var r2=ids.length?await sb.from('mk_youtube_metrics').select('슬롯id,측정시점,조회수,노출클릭률_pct,평균시청지속률_pct,수집_시각').in('슬롯id',ids).order('수집_시각',{ascending:true}):{data:[]};
-    if(r2.error)throw r2.error;
+    /* v1.3.0: 한 번에 1,000줄까지만 오므로 끝까지 이어 읽는다 */
+    var r2={data:[]};
+    for(var pg=0;ids.length&&pg<30;pg++){
+      var rp=await sb.from('mk_youtube_metrics').select('슬롯id,측정시점,조회수,노출클릭률_pct,평균시청지속률_pct,수집_시각').in('슬롯id',ids).order('수집_시각',{ascending:true}).order('id',{ascending:true}).range(pg*1000,pg*1000+999);
+      if(rp.error)throw rp.error;
+      r2.data=r2.data.concat(rp.data||[]);
+      if((rp.data||[]).length<1000)break;
+    }
     var r3=await sb.from('mk_youtube_strengths').select('상태');
     var ver=r3.error?null:(r3.data||[]).filter(function(x){return x['상태']==='검증됨';}).length;
+    /* v1.3.0: 배수·판정 기준 = 데이터 판정과 같은 값(rpc_yt_ops_plus · 직전 10편 중앙값) */
+    var V2={},MED={};
+    try{var rv=await sb.rpc('rpc_yt_ops_plus');if(!rv.error&&rv.data){(rv.data.eps||[]).forEach(function(e){V2[e.no]=e;});MED=rv.data.med||{};}}catch(_e){}
     var M={};(r2.data||[]).forEach(function(m){(M[m['슬롯id']]=M[m['슬롯id']]||[]).push(m);});
     function at(s,p){var a=(M[s.id]||[]).filter(function(m){return m['측정시점']===p&&m['조회수']!=null;});return a.length?a[a.length-1]:null;}
     function lastv(s,k){var a=(M[s.id]||[]).filter(function(m){return m[k]!=null;});return a.length?a[a.length-1]:null;}
     function add(d,n){var x=new Date(String(d).slice(0,10)+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10);}
     function md2(d){return String(d).slice(5,10).replace('-','/');}
     var L=S.filter(function(s){return s['영상형식']==='롱폼';}),SH=S.filter(function(s){return s['영상형식']==='쇼츠';});
-    function base(list){
-      var f=list.slice(0,4);if(f.length<4)return {txt:'첫 4편 대기('+f.length+'/4)',v:null,ok:false};
-      var due=add(f[3]['발행일'],28),a28=f.map(function(s){return at(s,'28일');});
-      if(a28.every(Boolean)){var v=Math.round(a28.reduce(function(t,m){return t+(+m['조회수']);},0)/4);return {txt:'<b>'+N(v)+'회</b> (첫 4편 28일 · 확정)',v:v,ok:true,p:'28일'};}
-      var a7=f.map(function(s){return at(s,'7일');});
-      var t=a7.every(Boolean)?Math.round(a7.reduce(function(x,m){return x+(+m['조회수']);},0)/4):null;
-      return {txt:'확정 대기 · '+md2(due)+' (4번째 편 28일 · 규칙 6-5)'+(t!=null?' · 임시 7일 평균 '+N(t)+'회(참고)':''),v:t,ok:false,p:'7일'};
-    }
-    var BL=base(L),BS=base(SH);
-    var judged=S.filter(function(s){return s['판정'];}).length;
+    var judged=L.filter(function(s){return s['판정'];}).length;
     var lv=(L.length>=12&&judged>=8&&ver!=null&&ver>=5)?2:1;
     var stg=['L1 시험','L2 방향 확정','L3 확장'];
     var h='<div style="display:flex;gap:4px;margin:2px 0 8px">'+stg.map(function(s,i){var on=i+1===lv,dn=i+1<lv;return '<span style="flex:1;text-align:center;font-size:.72rem;padding:5px 2px;border-radius:6px;'+(on?'background:#2563eb;color:#fff;font-weight:700':dn?'background:#bfdbfe;color:#1e3a8a':'background:#f1f5f9;color:#64748b')+'">'+s+'</span>';}).join('')+'</div>';
     function cond(t,a,b){return '<div style="background:#f8fafc;border-radius:8px;padding:7px 10px;font-size:.76rem;color:#475569">'+t+'<div style="font-size:1.05rem;font-weight:700;color:#0f172a">'+(a==null?'—':a)+' / '+b+'</div>'+bar(a==null?0:pct(a,b))+'</div>';}
-    h+='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px">'+cond('발행 롱폼',L.length,12)+cond('4칸 판정',judged,8)+cond('검증된 장점',ver,5)+'</div>';
-    h+='<div style="font-size:.76rem;color:#334155;margin-bottom:6px">기준선 · 롱폼 '+BL.txt+'<br>기준선 · 쇼츠 '+BS.txt+'</div>';
+    h+='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px">'+cond('발행 롱폼',L.length,12)+cond('판정 끝난 롱폼',judged,8)+cond('검증된 장점',ver,5)+'</div>';
+    h+='<div style="font-size:.76rem;color:#334155;margin-bottom:6px">비교 기준 · 직전 10편 중앙값(28일 · 광고 뺀 조회) — 롱폼 <b>'+N((MED['롱폼']||{}).m)+'회</b> · 쇼츠 <b>'+N((MED['쇼츠']||{}).m)+'회</b></div>';
+    var QD={A:'키울 것',B:'유지 보완',C:'제목·썸네일 보완',D:'주제 교체'},QC={A:'#15803d',B:'#334155',C:'#b45309',D:'#b91c1c'};
     function row(s){
-      var B=s['영상형식']==='쇼츠'?BS:BL,m7=at(s,'7일'),m28=at(s,'28일'),use=B.p==='28일'?m28:m7;
-      var ratio=(B.v&&use)?(+use['조회수']/B.v):null;
+      var m7=at(s,'7일'),m28=at(s,'28일'),v=V2[s['슬롯번호']]||null,basis=!!(v&&v.k2==='기준 부족');
+      var ratio=(v&&v.x2!=null&&!basis)?+v.x2:null;
       var rc=ratio==null?'#94a3b8':ratio>=1.5?'#16a34a':ratio<0.8?'#dc2626':'#475569';
-      var c7=m7&&m7['노출클릭률_pct']!=null?m7:null,cl=c7||lastv(s,'노출클릭률_pct');
-      var ctr=s['영상형식']==='쇼츠'?'<span style="color:#94a3b8">—</span>':cl?(+cl['노출클릭률_pct']).toFixed(1)+'%'+(c7?'':' <span style="color:#94a3b8;font-size:.68rem">('+md2(cl['수집_시각'])+')</span>'):'<span style="color:#b45309">기록 필요</span>';
+      var c28=m28&&m28['노출클릭률_pct']!=null?m28:null,c7=m7&&m7['노출클릭률_pct']!=null?m7:null,cl=c28||c7||lastv(s,'노출클릭률_pct');
+      var ctr=s['영상형식']==='쇼츠'?'<span style="color:#94a3b8">—</span>':cl?(+cl['노출클릭률_pct']).toFixed(1)+'%'+((c28||c7)?'':' <span style="color:#94a3b8;font-size:.68rem">('+md2(cl['수집_시각'])+')</span>'):'<span style="color:#94a3b8">수집 대기</span>';
       var ds=lastv(s,'평균시청지속률_pct');
-      var due=add(s['발행일'],28);
-      var dr=(s['편태그']||{})['판정초안']||null,dk=dr&&dr['칸'];
-      var k4=s['판정']?'<b>'+E(s['판정'])+'</b>':(dk&&/^[ABCD]$/.test(dk))?'<span style="color:#7c3aed" title="'+E((dr['이유']||'')+' · '+(dr['다음']||''))+'">초안 <b>'+E(dk)+'</b>'+(dr['잠정']?' (잠정 · 문의 '+E((dr['문의확정일']||'').slice(5).replace('-','/'))+' 확정)':'')+'</span>':(dk==='기준선 편')?'<span style="color:#94a3b8" title="'+E(dr['이유']||'')+'">기준선 편</span>':(dk==='기준선 대기')?'<span style="color:#94a3b8" title="'+E(dr['이유']||'')+'">유형 기준선 대기</span>':(!BL.ok&&s['영상형식']!=='쇼츠')?'<span style="color:#94a3b8">기준선 대기</span>':(T<due?'<span style="color:#94a3b8">28일 '+md2(due)+'</span>':'<span style="color:#b45309">판정 필요</span>');
-      if(s['영상형식']==='쇼츠')k4='<span style="color:#94a3b8">쇼츠 따로</span>';
-      return '<tr style="border-top:1px solid #e2e8f0"><td style="padding:5px">'+E(s['슬롯번호'])+'</td><td style="padding:5px">'+(m7?N(m7['조회수']):'—')+'</td><td style="padding:5px;color:'+rc+';font-weight:700">'+(ratio==null?'—':ratio.toFixed(1)+'배')+'</td><td style="padding:5px">'+ctr+'</td><td style="padding:5px">'+(ds?Math.round(+ds['평균시청지속률_pct'])+'%':'—')+'</td><td style="padding:5px">'+k4+'</td></tr>';
+      var due=add(s['발행일'],28),j=s['판정'];
+      var k4=(j&&QD[j])?'<b style="color:'+QC[j]+'">'+E(j)+'</b> <span style="color:'+QC[j]+'">'+QD[j]+'</span>':j?'<b>'+E(j)+'</b>':basis?'<span style="color:#94a3b8">기준선 편(첫 4편)</span>':(T<due?'<span style="color:#94a3b8">28일 '+md2(due)+' 뒤 자동 판정</span>':m28?'<span style="color:#94a3b8">자동 판정 대기(매일 10:23)</span>':'<span style="color:#94a3b8">28일 값 수집 대기</span>');
+      var tt=String(s['최종제목']||'').split('｜')[0].split('|')[0];if(tt.length>24)tt=tt.slice(0,24)+'…';
+      return '<tr style="border-top:1px solid #e2e8f0"><td style="padding:5px;white-space:nowrap"><b>'+E(s['슬롯번호'])+'</b></td><td style="padding:5px;color:#475569">'+E(tt)+'</td><td style="padding:5px">'+(m7?N(m7['조회수']):'—')+'</td><td style="padding:5px">'+(m28?N(m28['조회수']):'—')+'</td><td style="padding:5px;color:'+rc+';font-weight:700">'+(ratio==null?'—':ratio.toFixed(1)+'배')+'</td><td style="padding:5px">'+ctr+'</td><td style="padding:5px">'+(ds?Math.round(+ds['평균시청지속률_pct'])+'%':'—')+'</td><td style="padding:5px;white-space:nowrap">'+k4+'</td></tr>';
     }
-    h+='<table style="width:100%;border-collapse:collapse;font-size:.76rem"><tr style="background:#f8fafc;text-align:left"><th style="padding:5px">편</th><th style="padding:5px">7일 조회</th><th style="padding:5px">기준선 대비</th><th style="padding:5px">클릭률</th><th style="padding:5px">지속률</th><th style="padding:5px">4칸</th></tr>'+L.concat(SH).map(row).join('')+'</table>';
-    h+='<div style="font-size:.7rem;color:#94a3b8;margin-top:4px">원천 = mk_youtube_slots(발행) · mk_youtube_metrics(2·7·28일 · 클릭률은 7일 값이 없으면 최근 수시 값과 날짜) · 임시 기준선은 참고용이며 판정에 쓰지 않음 · 게시물은 커뮤니티 운영안(12-9)에서 따로 잼</div>';
+    h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.76rem"><tr style="background:#f8fafc;text-align:left"><th style="padding:5px">편</th><th style="padding:5px">제목</th><th style="padding:5px">7일 조회</th><th style="padding:5px">28일 조회</th><th style="padding:5px">직전 10편 대비</th><th style="padding:5px">클릭률</th><th style="padding:5px">지속률</th><th style="padding:5px">판정</th></tr>'+L.concat(SH).map(row).join('')+'</table></div>';
+    h+='<div style="font-size:.7rem;color:#94a3b8;margin-top:4px">직전 10편 대비 = 광고 뺀 28일 조회 ÷ 그 편 직전 10편 중앙값(아래 「데이터 판정」과 같은 기준 · 초록 1.5배 이상 · 빨강 0.8배 미만) · 판정은 28일 값이 차면 매일 10:23 자동 확정 · 클릭률 = 28일 값(없으면 7일 · 최근 값) · 원천 = mk_youtube_slots · mk_youtube_metrics · rpc_yt_ops_plus</div>';
     el.innerHTML=h;el.style.color='';
   }catch(e){el.innerHTML='<span style="color:#dc2626">로드맵 데이터를 읽지 못했습니다: '+E((e&&e.message)||e)+'</span>';}
 }

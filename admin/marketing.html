@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>리얼플랜제주 마케팅 운영 v1.77.0</title><style>.rp-off{display:none!important}</style>
+<title>리얼플랜제주 마케팅 운영 v1.78.0</title><style>.rp-off{display:none!important}</style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.48.1/dist/umd/supabase.js"></script>
@@ -5400,7 +5400,7 @@ document.addEventListener('change',function(e){
 'use strict';
 if(window.__rpMenuV2)return;
 window.__rpMenuV2='v1.35.1';
-var VER='v1.77.0'; /* v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
+var VER='v1.78.0'; /* v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
 function $(id){return document.getElementById(id);}
 function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function warn(tag,e){try{console.warn('[menu-v2]',tag,e&&e.message?e.message:e);}catch(_){}}
@@ -6035,7 +6035,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     S.moreBusy=true;var M={};
     try{
       var ids=S.slots.map(function(s){return s.id;});
-      var rm=ids.length?await sb.from('mk_youtube_metrics').select('슬롯id,측정시점,영상형식,영상id,수집_시각,노출수,노출클릭률_pct,조회수,평균시청지속률_pct,첫30초유지_pct,구독증가,공유,홈A방문,자료실체류_초,문의버튼클릭,문의수,단체댓글').in('슬롯id',ids).limit(2000):{data:[]};
+      /* v1.78.0: 한 번에 1,000줄까지만 오므로 수집 시각 순으로 끝까지 이어 읽는다 */
+      var rm={data:[]};
+      for(var pg=0;ids.length&&pg<30;pg++){var rp=await sb.from('mk_youtube_metrics').select('슬롯id,측정시점,영상형식,영상id,수집_시각,노출수,노출클릭률_pct,조회수,평균시청지속률_pct,첫30초유지_pct,구독증가,공유,홈A방문,자료실체류_초,문의버튼클릭,문의수,단체댓글').in('슬롯id',ids).order('수집_시각',{ascending:true}).order('id',{ascending:true}).range(pg*1000,pg*1000+999);if(rp.error){rm=rp;break;}rm.data=rm.data.concat(rp.data||[]);if((rp.data||[]).length<1000)break;}
       var rg=ids.length?await sb.from('mk_youtube_segments').select('슬롯id,영상형식,순번,시작_초,끝_초,구간종류,장소,내용,주요순간,유지율_시작,유지율_끝').in('슬롯id',ids).order('순번',{ascending:true}).limit(3000):{data:[]};
       var rk=ids.length?await sb.from('mk_youtube_bench_picks').select('슬롯id,영상id,뽑은이유,가져온장점').in('슬롯id',ids).limit(1000):{data:[]};
       var rb=await sb.from('mk_youtube_benchmarks').select('채널id,채널명,핸들,층,구독자,상태,등재일,비고').eq('트랙',CH).order('구독자',{ascending:false}).limit(500);
@@ -6267,7 +6269,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var h='<div class="trv2-two"><div><h4 class="trv2-h">4칸 판정 '+(bn<4?'<span class="trv-chip" style="background:#f1f5f9;color:#475569;border-color:#e2e8f0">기준선 대기 '+bn+'/4편</span>':'<span class="trv-chip" style="background:#f0fdf4;color:#166534;border-color:#bbf7d0">기준선 확정</span>')+'</h4>'
       +'<div class="trv2-quad">'+qc('A','조회↑ 만족↑')+qc('B','조회↑ 만족↓')+qc('C','조회↓ 만족↑')+qc('D','조회↓ 만족↓')+'</div>'
       +'<div style="font-size:.7rem;color:#64748b">판정 v2(2026-12-22) · 자연 조회 × 만족(롱폼 상대 유지·쇼츠 평균 시청률) · 직전 10편 중앙값 대비 · 매일 10:23 자동 확정 — 아래 「데이터 판정」</div></div>'
-      +'<div><h4 class="trv2-h">L1 → L2 조건</h4>'+bar('발행 편',pub,12)+bar('판정 편',judged.length,8)+bar('검증 장점',ver,5)+'</div></div>';
+      +'<div><h4 class="trv2-h">L1 → L2 조건</h4>'+bar('발행 롱폼',sl.filter(function(s){return s['영상형식']==='롱폼'&&s['상태']==='발행'&&/^R\d/.test(s['슬롯번호']||'');}).length,12)+bar('판정 끝난 롱폼',judged.filter(function(s){return s['영상형식']==='롱폼';}).length,8)+bar('검증된 장점',ver,5)+'</div></div>';
     if(!M)h+='<div style="font-size:.76rem;color:#64748b">측정 불러오는 중…</div>';
     else if(M.err)h+=errBox('성장 지표 데이터',M.err);
     else{

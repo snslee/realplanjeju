@@ -1,3 +1,4 @@
+/* v1.6.2 · 2026-12-23 SYS · 주제 후보 「실적」 열 = DB 값(점수_실적 · 근거.실적) */
 /* v1.6.1 · 2026-12-23 SYS · 대표 「권장 진행해」(시안 B-2 2판) — 「다음 편」: 예정 편 반영할 것(쓸 것·피할 것·제목 맨 앞 후보·기획 빈칸) · 주제 후보 + 우리 실적(참고 표시) · 시청자가 찾는 것 · 롤백 = _백업\\20261223_유튜브운영4단계 */
 /* v1.5.0 · 2026-12-23 SYS · 대표 「권장 진행」(시안 B-3 2판) — ③ 검증된 것: 장점 대장(자동 판정 결과) · 교체 시험(유튜브 판정·시청 시간 점유율) · 요소별 성과 비교 · 처방 대장 · 롤백 = _백업\\20261223_유튜브운영3단계 */
 /* v1.4.1 · 2026-12-23 SYS · 대표 「권장 진행해」(시안 A 2판) — 첫 화면: 성장 단계 한 줄 · ① 지금 데이터가 말하는 것(4칸) · ② 편 성적표(조회순 · 포장·도입·본편 신호등 · 홈 방문·문의 · 판정 · 다음 할 일) · 편별 진단 카드 · 롤백 = 04_시스템\\화면\\_백업\\20261223_유튜브운영2단계 */
@@ -39,7 +40,7 @@ async function ytFill(){
     var NXS=[],PRS=[],TPS=[];
     try{var rn=await sb.from('mk_youtube_slots').select('슬롯번호,발행일,상태,최종제목,핵심키워드,편태그,조사,적합성,고객판단,시험요소').eq('채널',CH).eq('영상형식','롱폼').neq('상태','발행').gte('발행일',T).order('발행일',{ascending:true}).limit(6);if(!rn.error)NXS=(rn.data||[]).filter(function(x){return !/취소|폐기|보류/.test(x['상태']||'');});}catch(_e){}
     try{var rq=await sb.from('mk_youtube_prescriptions').select('키,대상편,상태,근거').eq('상태','진단').limit(500);if(!rq.error)PRS=rq.data||[];}catch(_e){}
-    try{var rt=await sb.from('v_youtube_topic_score').select('주제,검색어,지역,분류,점수,점수_검색,점수_시즌,점수_벤치,점수_단체,점수_재료,상태').eq('상태','결정대기').order('점수',{ascending:false}).limit(12);if(!rt.error)TPS=rt.data||[];}catch(_e){}
+    try{var rt=await sb.from('v_youtube_topic_score').select('주제,검색어,지역,분류,점수,점수_검색,점수_시즌,점수_벤치,점수_단체,점수_재료,점수_실적,근거,상태').eq('상태','결정대기').order('점수',{ascending:false}).limit(12);if(!rt.error)TPS=rt.data||[];}catch(_e){}
     var M={};(r2.data||[]).forEach(function(m){(M[m['슬롯id']]=M[m['슬롯id']]||[]).push(m);});
     function at(s,p){var a=(M[s.id]||[]).filter(function(m){return m['측정시점']===p&&m['조회수']!=null;});return a.length?a[a.length-1]:null;}
     function lastv(s,k){var a=(M[s.id]||[]).filter(function(m){return m[k]!=null;});return a.length?a[a.length-1]:null;}
@@ -249,9 +250,11 @@ async function ytFill(){
         return {mk:'—',c:'#94a3b8',t:'같은 꼴 편 없음',iv:iv};}
       var js=m.map(function(r){return r.s['판정'];}),up=js.indexOf('A')>=0||m.some(function(r){return r.x!=null&&r.x>=1.5;}),dn=js.indexOf('C')>=0||js.indexOf('D')>=0||m.some(function(r){return r.x!=null&&r.x<0.8;});
       return {mk:up&&dn?'◆':up?'▲':dn?'▼':'·',c:up&&dn?'#b45309':up?'#15803d':dn?'#b91c1c':'#64748b',t:m.slice(0,3).map(function(r){return r.no+(r.s['판정']?' '+r.s['판정']:'')+(r.x!=null?' '+r.x.toFixed(1)+'배':'');}).join(' · ')+(m.length>3?' 외 '+(m.length-3)+'편':''),iv:iv};}
-    pN+=sub('주제 후보','결정 대기 중 점수 상위 '+TPS.length+'건 · 「우리 실적」은 참고 표시(점수에는 아직 반영 안 함)');
-    pN+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.76rem">'+th(['주제','점수','검색','시즌','벤치','단체','재료','우리 실적 (같은 키워드 편의 판정·직전 10편 대비)','우리 영상 유입 검색'])
-      +(TPS.length?TPS.map(function(tp){var o=ours(tp);return '<tr style="border-top:1px solid #eef2f7"><td style="padding:6px"><b>'+E(tp['주제'])+'</b> <span style="color:#94a3b8;font-size:.7rem">'+E(tp['지역']||'')+'</span></td><td style="padding:6px;font-weight:700">'+N(tp['점수'])+'</td><td style="padding:6px">'+N(tp['점수_검색'])+'</td><td style="padding:6px">'+N(tp['점수_시즌'])+'</td><td style="padding:6px">'+N(tp['점수_벤치'])+'</td><td style="padding:6px">'+N(tp['점수_단체'])+'</td><td style="padding:6px">'+N(tp['점수_재료'])+'</td><td style="padding:6px;color:'+o.c+'"><b>'+o.mk+'</b> '+E(o.t)+'</td><td style="padding:6px;color:'+(o.iv?'#0f172a':'#94a3b8')+'">'+(o.iv?N(o.iv)+'회':'—')+'</td></tr>';}).join(''):'<tr><td colspan="9" style="padding:8px;color:#94a3b8">결정 대기 후보 없음</td></tr>')+'</table></div>';
+    pN+=sub('주제 후보','결정 대기 중 점수 상위 '+TPS.length+'건 · 점수에 「실적」 가감 포함(▲ +8 · ▼ −8 · 유입 검색 300회 이상 +4 · 매주 토 11:07 갱신)');
+    pN+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.76rem">'+th(['주제','점수','검색','시즌','벤치','단체','재료','실적','우리 실적 근거 (같은 키워드·지역 편의 판정·직전 10편 대비)','우리 영상 유입 검색'])
+      +(TPS.length?TPS.map(function(tp){var o=ours(tp),d=(tp['근거']||{})['실적'];
+        if(d){var mk=d['표시']||'—',ee=String(d['편']||'').split(' · ');o={mk:mk,c:mk==='▲'?'#15803d':mk==='▼'?'#b91c1c':mk==='◆'?'#b45309':'#94a3b8',t:d['편']?ee.slice(0,3).join(' · ')+(ee.length>3?' 외 '+(ee.length-3)+'편':''):'같은 꼴 편 없음'+(!/제주/.test(String(tp['지역']||''))&&tp['지역']&&co.length?' · 제주 밖 '+co.length+'편 클릭률 '+rng(co.map(function(r){return r.ctr;}))+'(참고 · 감점 없음)':''),iv:+d['유입검색']||0};}
+        var sa=+tp['점수_실적']||0;return '<tr style="border-top:1px solid #eef2f7"><td style="padding:6px"><b>'+E(tp['주제'])+'</b> <span style="color:#94a3b8;font-size:.7rem">'+E(tp['지역']||'')+'</span></td><td style="padding:6px;font-weight:700">'+N(tp['점수'])+'</td><td style="padding:6px">'+N(tp['점수_검색'])+'</td><td style="padding:6px">'+N(tp['점수_시즌'])+'</td><td style="padding:6px">'+N(tp['점수_벤치'])+'</td><td style="padding:6px">'+N(tp['점수_단체'])+'</td><td style="padding:6px">'+N(tp['점수_재료'])+'</td><td style="padding:6px;font-weight:700;color:'+(sa>0?'#15803d':sa<0?'#b91c1c':'#94a3b8')+'">'+(sa>0?'+':'')+sa+'</td><td style="padding:6px;color:'+o.c+'"><b>'+o.mk+'</b> '+E(o.t)+'</td><td style="padding:6px;color:'+(o.iv?'#0f172a':'#94a3b8')+'">'+(o.iv?N(o.iv)+'회':'—')+'</td></tr>';}).join(''):'<tr><td colspan="10" style="padding:8px;color:#94a3b8">결정 대기 후보 없음</td></tr>')+'</table></div>';
     pN+='<div style="font-size:.7rem;color:#94a3b8;margin-top:4px">같은 키워드 편이 없으면 같은 지역 편을 봄 · ▲ = 그 편이 판정 A이거나 직전 10편의 1.5배 이상 · ▼ = 판정 C·D이거나 0.8배 미만 · ◆ = 둘 다 있음 · 후보 결정은 ⑦ 콘텐츠 기획 창고에서</div>';
     /* 시청자가 찾는 것 */
     pN+=sub('시청자가 찾는 것','우리 영상으로 들어온 검색어와 댓글 질문');

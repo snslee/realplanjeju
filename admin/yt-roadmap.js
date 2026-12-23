@@ -1,3 +1,4 @@
+/* v1.7.0 · 2026-12-23 SYS · 대표 「권장 진행해」(5단계) — 탭 5개 재편(RP-YT5: ① 성과 ② 다음 편 ③ 검증된 것 ④ 제작 ⑤ 기준·자료 · 옛 탭 8개는 묶어서 그대로 보여 줌) · 옛 요소는 화면에서만 감춤(다음에 고칠 것 고정 문구·스튜디오 수기 입력·옛 4칸 칸·옛 기준 깔때기) · 요약 6칸은 ④ 제작으로 · 롤백 = _백업\\20261223_유튜브운영5단계 */
 /* v1.6.2 · 2026-12-23 SYS · 주제 후보 「실적」 열 = DB 값(점수_실적 · 근거.실적) */
 /* v1.6.1 · 2026-12-23 SYS · 대표 「권장 진행해」(시안 B-2 2판) — 「다음 편」: 예정 편 반영할 것(쓸 것·피할 것·제목 맨 앞 후보·기획 빈칸) · 주제 후보 + 우리 실적(참고 표시) · 시청자가 찾는 것 · 롤백 = _백업\\20261223_유튜브운영4단계 */
 /* v1.5.0 · 2026-12-23 SYS · 대표 「권장 진행」(시안 B-3 2판) — ③ 검증된 것: 장점 대장(자동 판정 결과) · 교체 시험(유튜브 판정·시청 시간 점유율) · 요소별 성과 비교 · 처방 대장 · 롤백 = _백업\\20261223_유튜브운영3단계 */
@@ -260,8 +261,9 @@ async function ytFill(){
     pN+=sub('시청자가 찾는 것','우리 영상으로 들어온 검색어와 댓글 질문');
     pN+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;font-size:.76rem"><div><table style="width:100%;border-collapse:collapse">'+th(['유입 검색어','조회','들어온 편'])+TERMS.slice(0,8).map(function(t){return '<tr style="border-top:1px solid #eef2f7"><td style="padding:5px 6px">'+E(t.k)+'</td><td style="padding:5px 6px">'+N(t.v)+'</td><td style="padding:5px 6px;color:#94a3b8">'+E(String(t.ep||'').split(',').slice(0,3).join('·'))+'</td></tr>';}).join('')+'</table></div>'
       +'<div><table style="width:100%;border-collapse:collapse">'+th(['편','댓글 질문·요청 (원문)'])+(QS.length?QS.slice(0,6).map(function(p){return '<tr style="border-top:1px solid #eef2f7"><td style="padding:5px 6px;white-space:nowrap"><b style="color:#1d4ed8">'+E(p['대상편'])+'</b></td><td style="padding:5px 6px">'+E(String(p['근거']['원문']).slice(0,70))+'</td></tr>';}).join(''):'<tr><td colspan="2" style="padding:8px;color:#94a3b8">진단 중인 댓글 질문 없음</td></tr>')+'</table></div></div></div>';
-    h+=pN+p3;
-    el.innerHTML=h;el.style.color='';
+    var hN=$('yt5-next'),hP=$('yt5-proof');
+    if(hN&&hP){el.innerHTML=h;hN.innerHTML=pN;hP.innerHTML=p3;}else{el.innerHTML=h+pN+p3;}
+    el.style.color='';if(window.__yt5Apply)window.__yt5Apply();
     if(!el.__ytBound){el.__ytBound=1;el.addEventListener('click',function(ev){
       var f=ev.target.closest&&ev.target.closest('[data-ytfmt]');
       if(f){ST.fmt=f.getAttribute('data-ytfmt');ST.open=null;ytFill();return;}
@@ -367,7 +369,7 @@ function secPres(){
   return h+'</div>'+err(S.p,'처방 카드')+'</div>';
 }
 function secFunnel(){
-  var F2=S.f.rows.slice().sort(function(a,b){var o={'장소형':0,'토크형':1,'광고형':2};return ((o[a['유형']]||9)-(o[b['유형']]||9))||String(a['발행일']).localeCompare(String(b['발행일']));}),h='<div class="yi-box"><h4><span class="yi-lab">③</span>편별 깔때기 · 7일 값<small>막대 = 같은 편집 유형 첫 4편(기준선) 대비 배수 · 검은 선 = 1배 · 초록 1.2배 이상 · 빨강 0.8배 이하</small></h4>';
+  var F2=S.f.rows.slice().sort(function(a,b){var o={'장소형':0,'토크형':1,'광고형':2};return ((o[a['유형']]||9)-(o[b['유형']]||9))||String(a['발행일']).localeCompare(String(b['발행일']));}),h='<div class="yi-box yi-funnel"><h4><span class="yi-lab">③</span>편별 깔때기 · 7일 값<small>막대 = 같은 편집 유형 첫 4편(기준선) 대비 배수 · 검은 선 = 1배 · 초록 1.2배 이상 · 빨강 0.8배 이하</small></h4>';
   h+='<table><tr><th>편</th><th>노출수</th><th>노출 클릭률</th><th>첫 30초 유지</th><th>평균 시청 지속</th><th>조회</th><th>문의 · 홈A 방문</th><th>4칸 초안</th></tr>';
   var ty=null;
   F2.forEach(function(r){
@@ -446,4 +448,54 @@ function render(){
 }
 window.__rpYtInsightOpen=function(){if(ensure()){if(window.trv2Tab)window.trv2Tab('p8');load(false);}};
 var n=0;(function wait(){if(ensure())return;if(++n<60)setTimeout(wait,1000);})();
+})();
+
+/* ── RP-YT5 · 2026-12-23 SYS · 유튜브 운영(리얼플랜여행) 탭 5개 묶음 — 옛 탭·패널·함수는 그대로 두고 보여 주는 묶음만 바꾼다 ── */
+(function(){
+'use strict';
+var G={g1:{t:'① 성과',p:['p4','p8'],top:'yt5-perf'},g2:{t:'② 다음 편',p:['p7'],top:'yt5-next'},g3:{t:'③ 검증된 것',p:['p5'],top:'yt5-proof'},g4:{t:'④ 제작',p:['p2','p3'],top:'yt5-make'},g5:{t:'⑤ 기준·자료',p:['p1','p6'],top:null}};
+var LAB={p4:'측정 추이 · 데이터 판정 · 교체 대장 입력',p8:'성과 진단 (데이터 신호등 · 처방 카드 · 유입 경로 · 구간 유지 지도)',p7:'콘텐츠 기획 창고 (주제 후보 전체 · 결정)',p5:'외부 검증 · 장점 대장 전체',p3:'편 카드'};
+var CUR='g1',orig=null,busy=false;
+function $(i){return document.getElementById(i);}
+function gof(p){for(var k in G)if(G[k].p.indexOf(p)>=0)return k;return null;}
+function btn(p){return document.querySelector('#trv2-tabs button[data-p="'+p+'"]');}
+function apply(){
+  var tabs=$('trv2-tabs'),box=$('ytc-travel');if(!tabs||!box||!tabs.getAttribute('data-yt5'))return;
+  var c=$('gr-yt'),hp=$('yt5-perf');if(c&&hp&&c.parentNode!==hp)hp.appendChild(c);
+  if(c){Array.prototype.forEach.call(c.children,function(d){if(/dashed/.test(d.getAttribute('style')||'')||d.querySelector('#gr-yt-imp'))d.style.display='none';});}
+  var k=$('yt-kpi'),hm=$('yt5-make');if(k&&hm&&k.parentNode!==hm)hm.appendChild(k);
+  Array.prototype.forEach.call(tabs.querySelectorAll('button[data-g]'),function(b){b.classList.toggle('on',b.getAttribute('data-g')===CUR);});
+  Array.prototype.forEach.call(box.querySelectorAll('.trv2-sub'),function(d){var p=String(d.id||'').replace('trv2-','');d.classList.toggle('yt5-on',G[CUR].p.indexOf(p)>=0);
+    if(LAB[p]&&!d.querySelector(':scope > .yt5-lab')){var l=document.createElement('div');l.className='yt5-lab';l.textContent=LAB[p];d.insertBefore(l,d.firstChild);}
+    var h3=d.querySelector('h3');if(h3&&h3.firstChild&&h3.firstChild.nodeType===3&&/^\s*[①-⑧]\s*/.test(h3.firstChild.nodeValue)){if(LAB[p])h3.style.display='none';else h3.firstChild.nodeValue=h3.firstChild.nodeValue.replace(/^\s*[①-⑧]\s*/,'');}});
+  Array.prototype.forEach.call(box.querySelectorAll('.yt5-host'),function(d){d.style.display=(G[CUR].top===d.id&&d.firstChild)?'block':'none';});
+  /* 묶음 안 패널을 한 번씩 불러온다(옛 단추의 불러오기 그대로) */
+  G[CUR].p.forEach(function(p){var d=$('trv2-'+p),b=btn(p);if(d&&b&&!d.getAttribute('data-yt5l')){d.setAttribute('data-yt5l','1');busy=true;try{b.click();}finally{busy=false;}}});
+}
+function go(g){if(!G[g])return;CUR=g;busy=true;try{G[g].p.forEach(function(p){if($('trv2-'+p)&&$('trv2-'+p).getAttribute('data-yt5l'))orig(p);});}finally{busy=false;}apply();}
+function init(){
+  var tabs=$('trv2-tabs'),box=$('ytc-travel');if(!tabs||!box||typeof window.trv2Tab!=='function')return false;
+  if(tabs.getAttribute('data-yt5'))return true;
+  var st=document.createElement('style');st.id='yt5-css';
+  st.textContent='#trv2-tabs[data-yt5] button[data-p]{display:none}#t13 #ytc-travel[data-yt5] .trv2-sub{display:none!important}#t13 #ytc-travel[data-yt5] .trv2-sub.yt5-on{display:block!important;margin-bottom:14px}'
+   +'#ytc-travel[data-yt5] .yt5-host{display:none;margin:0 0 14px}#ytc-travel[data-yt5] #yt5-next,#ytc-travel[data-yt5] #yt5-proof{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:2px 14px 14px;font-size:.78rem}'
+   +'#ytc-travel[data-yt5] #yt5-next>div:first-child,#ytc-travel[data-yt5] #yt5-proof>div:first-child{border-top:0!important;margin-top:0!important}'
+   +'#ytc-travel[data-yt5] .yt5-lab{font-size:.9rem;font-weight:700;color:#0f172a;border-left:4px solid #2563eb;padding:2px 0 2px 9px;margin:6px 0 10px}'
+   +'#ytc-travel[data-yt5] #trv2-growth .trv2-two:has(.trv2-quad){display:none}#ytc-travel[data-yt5] .yi-funnel{display:none}#ytc-travel[data-yt5] #gr-yt{margin-top:0}';
+  document.head.appendChild(st);
+  var first=tabs.firstChild;
+  Object.keys(G).forEach(function(g){var b=document.createElement('button');b.setAttribute('data-g',g);b.textContent=G[g].t;b.onclick=function(){go(g);};tabs.insertBefore(b,first);});
+  var ref=tabs.nextSibling;
+  ['yt5-perf','yt5-next','yt5-proof','yt5-make'].forEach(function(id){var d=document.createElement('div');d.id=id;d.className='yt5-host';tabs.parentNode.insertBefore(d,ref);});
+  tabs.setAttribute('data-yt5','1');box.setAttribute('data-yt5','1');
+  orig=window.trv2Tab;
+  window.trv2Tab=function(p){orig(p);var g=gof(p);if(!g)return;if(busy){return;}var chg=CUR!==g;CUR=g;apply();var d=$('trv2-'+p);if(d&&(chg||G[g].p[0]!==p)&&d.scrollIntoView)d.scrollIntoView({block:'start'});};
+  var og=window.trv2Go;if(typeof og==='function')window.trv2Go=function(j){CUR='g5';apply();og(j);};
+  window.__yt5Go=go;window.__yt5Apply=apply;
+  go('g1');
+  if(window.__rpYtFill&&$('gr-yt-l1'))window.__rpYtFill();
+  var n=0,iv=setInterval(function(){apply();if(++n>25)clearInterval(iv);},1000);
+  return true;
+}
+var tries=0;(function boot(){if(init())return;if(++tries<80)setTimeout(boot,500);})();
 })();

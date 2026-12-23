@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>리얼플랜제주 마케팅 운영 v1.74.0</title><style>.rp-off{display:none!important}</style>
+<title>리얼플랜제주 마케팅 운영 v1.75.0</title><style>.rp-off{display:none!important}</style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.48.1/dist/umd/supabase.js"></script>
@@ -2203,7 +2203,7 @@ function renderKiTop(ch){
 function renderStatsPage(){var ydData=window._ydView||[];var _sp=Math.max(1,Math.ceil(ydData.length/STAT_PER));if(_statPage>_sp)_statPage=1;var pe=document.getElementById('stats-pager');if(pe)pe.innerHTML=pagerHTML(_statPage,_sp,ydData.length,'gotoStatPage');document.getElementById('stats-body').innerHTML=ydData.length?ydData.slice((_statPage-1)*STAT_PER,_statPage*STAT_PER).map(r=>`<tr><td><b>${r.채널||'-'}</b></td><td style="font-size:.75rem;color:#64748b">${r.데이터_소스||'-'}</td><td>${(r.노출_수||0).toLocaleString()}</td><td>${(r.클릭_수||0).toLocaleString()}</td><td>${r.ctr_pct!=null?Number(r.ctr_pct).toFixed(2)+'%':'-'}</td><td>${r.평균_순위!=null?Number(r.평균_순위).toFixed(1)+'위':'-'}</td><td style="color:#94a3b8;font-size:.78rem">${r.수집_시각?r.수집_시각.slice(0,10):'-'}</td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center;padding:20px;color:#94a3b8">데이터 없음</td></tr>';}
 function gotoStatPage(n){_statPage=n;renderStatsPage();}
 async function fetchAllRows(sel,filt){let all=[],f=0;const sz=1000;for(;;){let q=sb.from('mk_metrics').select(sel);q=filt(q).range(f,f+sz-1);const{data,error}=await q;if(error)throw error;all=all.concat(data||[]);if(!data||data.length<sz)break;f+=sz;if(f>60000)break;}return all;}
-async function loadStats(){ loadFunnel();
+async function loadStats(){ if(window.RP_BLOG_STATS&&window.RP_BLOG_STATS_RELOAD){try{window.RP_BLOG_STATS_RELOAD();}catch(e){}return;} loadFunnel();
   document.getElementById('chart-loading').style.display='block';
   const since=new Date(Date.now()-14*86400000).toISOString();
   const since7=new Date(Date.now()-7*86400000).toISOString();
@@ -5400,7 +5400,7 @@ document.addEventListener('change',function(e){
 'use strict';
 if(window.__rpMenuV2)return;
 window.__rpMenuV2='v1.35.1';
-var VER='v1.74.0'; /* v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
+var VER='v1.75.0'; /* v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
 function $(id){return document.getElementById(id);}
 function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function warn(tag,e){try{console.warn('[menu-v2]',tag,e&&e.message?e.message:e);}catch(_){}}
@@ -5887,7 +5887,7 @@ function wireAll(){
   window.loadAlgo=function(){return loadAlgoV2().catch(function(e){warn('algo',e);});};
   window.loadSkillRules=function(){return loadSkillRulesV2().catch(function(e){warn('rules',e);});};
   window.loadSleeping=function(){return loadGiantsV2();};
-  wrap('loadStats',function(){if(window.loadGiantsNaver)window.loadGiantsNaver();loadFresh().catch(function(e){warn('fresh',e);});loadUpGrid().catch(function(e){warn('grid',e);});});
+  wrap('loadStats',function(){if(window.RP_BLOG_STATS)return;if(window.loadGiantsNaver)window.loadGiantsNaver();loadFresh().catch(function(e){warn('fresh',e);});loadUpGrid().catch(function(e){warn('grid',e);});});
   wrap('loadChannelDiagnosis',fixD7);
   wrap('loadCTR',fixCTR);
   wrap('loadIndexNow',fixIndex);
@@ -5909,7 +5909,7 @@ function boot(){
   safe('secnav',function(){var n=$('t1')&&$('t1').querySelector(':scope > .sec-nav');if(n)n.remove();if(typeof window.buildSecNavs==='function')window.buildSecNavs();});
   /* 이미 통계 탭이 그려진 뒤라면 새 구역을 바로 채운다 */
   var logged=!!($('hdr-email')&&$('hdr-email').textContent.trim());
-  safe('t1load',function(){if(logged&&$('t1')&&$('t1').classList.contains('active')&&(typeof sb!=='undefined')){if(window.loadGiantsNaver)window.loadGiantsNaver();loadFresh().catch(function(e){warn('fresh',e);});loadUpGrid().catch(function(e){warn('grid',e);});}});
+  safe('t1load',function(){if(window.RP_BLOG_STATS)return;if(logged&&$('t1')&&$('t1').classList.contains('active')&&(typeof sb!=='undefined')){if(window.loadGiantsNaver)window.loadGiantsNaver();loadFresh().catch(function(e){warn('fresh',e);});loadUpGrid().catch(function(e){warn('grid',e);});}});
   safe('t6load',function(){if(logged&&(typeof sb!=='undefined')&&$('algo-body')){loadAlgoV2().catch(function(){});loadSkillRulesV2().catch(function(){});}});
   safe('stripload',function(){if(logged&&(typeof sb!=='undefined')){var a=document.querySelector('.tab-panel.active');if(a&&ST[a.id])loadStrip(a.id);}});
   window.__rpMenuV2State=ok;
@@ -9538,6 +9538,6 @@ try{var mo=new MutationObserver(function(){var t8=document.querySelector('.nav-i
 
 <script src="/admin/yt-roadmap.js?v=20261201d" defer></script>
 <script src="/admin/rp-yt-ops.js?v=20261222c" defer></script>
-<script src="/admin/rp-blog-stats.js?v=20261223a" defer></script>
+<script src="/admin/rp-blog-stats.js?v=20261223b" defer></script>
 </body>
 </html>

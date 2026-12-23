@@ -1,4 +1,4 @@
-/* rp-yt-ops.js v1.2 · v1.2 판정 규칙 v2(자연 조회 × 만족 · 직전 10편 중앙값) + ③ 편 카드 「다음 편에 반영할 것」 · 2026-12-22 SYS · v1.1 판정 자동 확정(fn_yt_auto_judge · 매일 10:23) 표시 · 대표는 「바꾸기」만 · 마케팅 운영 › 유튜브 운영 › 리얼플랜여행 › ④ 성과·판정 아래 「데이터 판정」 칸
+/* rp-yt-ops.js v1.3 · v1.3 교체 대장 결과 칸 = 유튜브 판정 + 시청 시간 점유율 + 배운 것 · 저장 때 메모가 지워지던 것 수리 · 2026-12-23 SYS · v1.2 판정 규칙 v2(자연 조회 × 만족 · 직전 10편 중앙값) + ③ 편 카드 「다음 편에 반영할 것」 · 2026-12-22 SYS · v1.1 판정 자동 확정(fn_yt_auto_judge · 매일 10:23) 표시 · 대표는 「바꾸기」만 · 마케팅 운영 › 유튜브 운영 › 리얼플랜여행 › ④ 성과·판정 아래 「데이터 판정」 칸
    판정 대기 · 교체 판단표 · 편별 진단 카드 · 교체 이력·A/B 대장
    원천 = rpc_yt_ops_plus · rpc_yt_ep_diag · rpc_yt_judge_confirm · rpc_yt_change_log_save
    롤백 = marketing.html 의 이 스크립트 한 줄 제거 */
@@ -88,16 +88,16 @@
       h+='<tr><td class="l"><span class="ep" data-no="'+E(e.no)+'">'+E(e.no)+'</span> <span class="tt">'+E(String(e.title||'').slice(0,22))+'</span></td><td>'+N(e.imp)+'</td><td class="'+(e.ctr!=null&&e.ctr<RULE.ctrLow?'r':'')+'">'+P(e.ctr)+'</td><td class="'+(e.h30!=null&&e.h30<RULE.h30Min?'r':'')+'">'+P(e.h30)+'</td><td class="'+(e.avd!=null&&e.avd<20?'r':'')+'">'+P(e.avd)+'</td><td>'+P(pct(e.br,e.tot))+'</td><td>'+P(pct(e.se,e.tot))+'</td><td>'+P(pct(e.re,e.tot))+'</td><td class="l">'+chip(j[1],j[0])+'</td><td class="l wr">'+E(j[2])+(j[3]?(inlog?' <span class="m">· 대장에 있음</span>':' <button class="bt" data-add="'+E(e.no)+'" data-kind="'+E(j[3])+'">대장에 올리기</button>'):'')+'</td></tr>';});
     h+='</tbody></table></div><p class="ytp-n">판단 규칙(이 방 제안값 · 유튜브 공식 값 아님): 클릭률 '+RULE.ctrLow+'% 미만 + 누적 노출 '+N(RULE.impMin)+' 이상 → 교체 후보(검색 비중 '+RULE.searchShare+'% 이상이면 제목, 아니면 썸네일) · 클릭률 '+RULE.ctrGood+'% 이상 + 30초 유지 '+RULE.h30Min+'% 미만 → 도입부 · 클릭률 정상 + 노출 '+N(RULE.impSmall)+' 미만 → 주제 수요 · 최종 확정은 유튜브 A/B 테스트(롱폼만 가능)</p>';
     /* 3 대장 */
-    h+='<h4 class="trv2-h">③ 교체 이력 · A/B 테스트 대장</h4><div class="ytp-w"><table><thead><tr><th class="l">편</th><th class="l">무엇을</th><th class="l">방식</th><th class="l">상태</th><th>시작일</th><th>끝난 날</th><th>전 14일 클릭률</th><th>후 14일 클릭률</th><th class="l">결과 메모</th><th></th></tr></thead><tbody>';
-    (D.log||[]).forEach(function(l){var id=E(l.id);
-      h+='<tr data-log="'+id+'"><td class="l"><span class="ep" data-no="'+E(l['슬롯번호'])+'">'+E(l['슬롯번호'])+'</span></td><td class="l">'+E(l['종류'])+'</td>'
+    h+='<h4 class="trv2-h">③ 교체 이력 · A/B 테스트 대장</h4><div class="ytp-w"><table><thead><tr><th class="l">편</th><th class="l">무엇을</th><th class="l">방식</th><th class="l">상태</th><th>시작일</th><th>끝난 날</th><th>전 14일 클릭률</th><th>후 14일 클릭률</th><th class="l">결과 (유튜브 판정 · 시청 시간 점유율 · 배운 것)</th><th></th></tr></thead><tbody>';
+    (D.log||[]).forEach(function(l){var id=E(l.id),pr=/^\[([^\]]+)\]\s*(?:점유율\s*([^|]*?))?\s*(?:\|\s*(.*))?$/.exec(l['결과']||'')||[null,'','',l['결과']||''];
+      h+='<tr data-log="'+id+'" data-memo="'+E(l['메모']||'')+'"><td class="l"><span class="ep" data-no="'+E(l['슬롯번호'])+'">'+E(l['슬롯번호'])+'</span></td><td class="l">'+E(l['종류'])+'</td>'
         +'<td class="l"><select data-k="how">'+['A/B 테스트','직접 교체'].map(function(v){return '<option'+(v===l['방식']?' selected':'')+'>'+v+'</option>';}).join('')+'</select></td>'
         +'<td class="l"><select data-k="state">'+['후보','진행','완료','취소'].map(function(v){return '<option'+(v===l['상태']?' selected':'')+'>'+v+'</option>';}).join('')+'</select></td>'
         +'<td><input type="date" data-k="start" value="'+E(l['시작일']||'')+'"></td><td><input type="date" data-k="end" value="'+E(l['종료일']||'')+'"></td>'
         +'<td>'+(l.pre!=null?P(l.pre):l['시작일']?'—':'<span class="m">최근 14일 '+P(l.last14)+'</span>')+'</td><td>'+(l.post!=null?P(l.post):'<span class="m">—</span>')+'</td>'
-        +'<td class="l"><input data-k="result" class="w" style="min-width:160px" value="'+E(l['결과']||'')+'" placeholder="이긴 안 · 배운 것"></td><td><button class="bt" data-logsave="'+id+'">저장</button></td></tr>';});
+        +'<td class="l" style="white-space:nowrap"><select data-k="rv">'+['','승자 확정','우세','차이 없음'].map(function(v){return '<option value="'+v+'"'+(v===(pr[1]||'')?' selected':'')+'>'+(v||'결과 전')+'</option>';}).join('')+'</select> <input data-k="share" style="width:150px" value="'+E(pr[2]||'')+'" placeholder="A 31% · B 43% · C 26%"> <input data-k="learn" style="width:150px" value="'+E(pr[3]||'')+'" placeholder="이긴 안 · 배운 것"></td><td><button class="bt" data-logsave="'+id+'">저장</button></td></tr>';});
     if(!(D.log||[]).length)h+='<tr><td class="l m" colspan="10">기록 없음 — 교체 후보가 나오면 자동으로 올라옵니다.</td></tr>';
-    h+='</tbody></table></div><p class="ytp-n">A/B 테스트 시작은 유튜브 스튜디오에서 합니다(제목·썸네일 최대 3안 · 2주 안에 결과 · 쇼츠는 지원 안 됨). 여기에는 시작일·끝난 날·결과만 적습니다 · 클릭률은 시작일 앞 14일과 끝난 날(없으면 시작일) 뒤 14일의 일별 노출 가중 평균입니다 · 처방 대장: 진단 '+N((D.pres||{})['진단'])+' · 적용 '+N((D.pres||{})['적용'])+' · 폐기 '+N((D.pres||{})['폐기'])+'</p>';
+    h+='</tbody></table></div><p class="ytp-n">A/B 테스트 시작은 유튜브 스튜디오에서 합니다(제목·썸네일 최대 3안 · 2주 안에 결과 · 쇼츠는 지원 안 됨). 여기에는 시작일·끝난 날·결과만 적습니다 · 결과는 스튜디오 「테스트 및 비교」의 판정(승자 확정 / 우세 / 차이 없음)과 안별 시청 시간 점유율을 그대로 옮깁니다(유튜브는 클릭률이 아니라 시청 시간 점유율로 승자를 정함) · 클릭률은 시작일 앞 14일과 끝난 날(없으면 시작일) 뒤 14일의 일별 노출 가중 평균입니다 · 처방 대장: 진단 '+N((D.pres||{})['진단'])+' · 적용 '+N((D.pres||{})['적용'])+' · 폐기 '+N((D.pres||{})['폐기'])+'</p>';
     b.innerHTML=h;
   }
   function diagHtml(){
@@ -159,7 +159,7 @@
       var r3=await sb.rpc('rpc_yt_change_log_save',{p_id:null,p_slot:v,p_kind:t.getAttribute('data-kind'),p_how:'A/B 테스트',p_state:'후보',p_start:null,p_end:null,p_result:null,p_memo:null,p_basis:{ctr:e.ctr,imp:e.imp,h30:e.h30,avd:e.avd,rule:RULE}});
       if(r3.error){t.disabled=false;t.textContent='실패: '+r3.error.message;return;}msg=v+' 을(를) 교체 대장에 후보로 올렸습니다.';load(true);return;}
     if((v=t.getAttribute('data-logsave'))){var tr=t.closest('tr'),g=function(k){var x=tr.querySelector('[data-k="'+k+'"]');return x?x.value:null;};t.disabled=true;
-      var r4=await sb.rpc('rpc_yt_change_log_save',{p_id:v,p_slot:null,p_kind:null,p_how:g('how'),p_state:g('state'),p_start:g('start')||null,p_end:g('end')||null,p_result:g('result'),p_memo:null});
+      var r4=await sb.rpc('rpc_yt_change_log_save',{p_id:v,p_slot:null,p_kind:null,p_how:g('how'),p_state:g('state'),p_start:g('start')||null,p_end:g('end')||null,p_result:(g('rv')?'['+g('rv')+']'+(g('share')?' 점유율 '+g('share').trim():'')+(g('learn')?' | '+g('learn').trim():''):(g('learn')||'')),p_memo:tr.getAttribute('data-memo')||null});
       if(r4.error){t.disabled=false;t.textContent='실패: '+r4.error.message;return;}msg='교체 대장을 저장했습니다.';load(true);return;}
   }
   var tries=0;(function boot(){var tabs=document.getElementById('trv2-tabs');

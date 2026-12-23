@@ -1,3 +1,4 @@
+/* v1.5.0 · 2026-12-23 SYS · 대표 「권장 진행」(시안 B-3 2판) — ③ 검증된 것: 장점 대장(자동 판정 결과) · 교체 시험(유튜브 판정·시청 시간 점유율) · 요소별 성과 비교 · 처방 대장 · 롤백 = _백업\\20261223_유튜브운영3단계 */
 /* v1.4.1 · 2026-12-23 SYS · 대표 「권장 진행해」(시안 A 2판) — 첫 화면: 성장 단계 한 줄 · ① 지금 데이터가 말하는 것(4칸) · ② 편 성적표(조회순 · 포장·도입·본편 신호등 · 홈 방문·문의 · 판정 · 다음 할 일) · 편별 진단 카드 · 롤백 = 04_시스템\\화면\\_백업\\20261223_유튜브운영2단계 */
 /* v1.3.0 · 2026-12-23 SYS · 대표 「전체 승인」 — 로드맵 표: 측정값 1,000줄 제한 수리(끝까지 읽기) · 배수·판정을 데이터 판정(직전 10편 중앙값)과 한 기준으로 · 28일 조회·제목 열 · 판정 뜻 표시 · 쇼츠 판정 표시 · 롤백 = 04_시스템\화면\_백업\20261223_유튜브운영수리 */
 /* v1.2.0 · 2026-12-01 동영상 방 · 대표 승인(23:43 「필수하고 권장 진행」) — ⑧ 성과 진단·개선 탭에 ⑦ 새 편 벤치 해부 칸(mk_youtube_anatomy · 공통 구조 · 해부 연결표) · 롤백 = 커밋 41d7928 판 */
@@ -28,10 +29,10 @@ async function ytFill(){
       r2.data=r2.data.concat(rp.data||[]);
       if((rp.data||[]).length<1000)break;
     }
-    var r3=await sb.from('mk_youtube_strengths').select('상태');
+    var r3=await sb.from('mk_youtube_strengths').select('id,요소,장점,쓴슬롯,상태,검증').limit(400);
     var ver=r3.error?null:(r3.data||[]).filter(function(x){return x['상태']==='검증됨';}).length;
-    var V2={},MED={},AUD={},LOG=[];
-    try{var rv=await sb.rpc('rpc_yt_ops_plus');if(!rv.error&&rv.data){(rv.data.eps||[]).forEach(function(e){V2[e.no]=e;});MED=rv.data.med||{};AUD=rv.data.aud||{};LOG=rv.data.log||[];}}catch(_e){}
+    var V2={},MED={},AUD={},LOG=[],ELEM=[],PRESK=[];
+    try{var rv=await sb.rpc('rpc_yt_ops_plus');if(!rv.error&&rv.data){(rv.data.eps||[]).forEach(function(e){V2[e.no]=e;});MED=rv.data.med||{};AUD=rv.data.aud||{};LOG=rv.data.log||[];ELEM=rv.data.elem||[];PRESK=rv.data.presk||[];}}catch(_e){}
     var FN={};try{var rf=await sb.from('v_yt_ep_funnel').select('슬롯번호,홈a방문,문의');if(!rf.error)(rf.data||[]).forEach(function(x){FN[x['슬롯번호']]=x;});}catch(_e){}
     var SG=[];try{var rs=await sb.from('v_yt_segment_board').select('슬롯번호,장소,구간종류,상대유지').not('상대유지','is',null).order('상대유지',{ascending:false}).limit(60);if(!rs.error)SG=rs.data||[];}catch(_e){}
     var M={};(r2.data||[]).forEach(function(m){(M[m['슬롯id']]=M[m['슬롯id']]||[]).push(m);});
@@ -163,6 +164,48 @@ async function ytFill(){
     h+='<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:0 0 6px"><span style="font-size:.86rem;font-weight:700">② 편 성적표</span><span style="font-size:.72rem;color:#64748b">조회 많은 순 · 편을 누르면 진단 카드가 열림</span><span style="margin-left:auto">'+tab('롱폼',RL.length)+tab('쇼츠',RS.length)+'</span></div>';
     h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.76rem"><tr style="background:#f8fafc;text-align:left"><th style="padding:6px">편 · 제목</th><th style="padding:6px;text-align:right">28일 조회</th><th style="padding:6px;text-align:right">직전 10편 대비</th><th style="padding:6px">포장 (클릭률 · 평소 대비)</th><th style="padding:6px">도입 (30초)</th><th style="padding:6px">본편 ('+(isS?'평균 시청률':'만족')+')</th><th style="padding:6px">홈 방문 · 문의</th><th style="padding:6px">판정</th><th style="padding:6px">다음 할 일</th></tr>'+list.map(function(r){return tr1(r,isS);}).join('')+'</table></div>';
     h+='<div style="font-size:.7rem;color:#94a3b8;margin-top:6px;line-height:1.6">직전 10편 대비 = 광고 뺀 28일 조회 ÷ 그 편 직전 10편 중앙값(초록 1.5배 이상 · 빨강 0.8배 미만) · 포장 = 우리 롱폼 클릭률 중앙값('+(CTRM==null?'—':CTRM.toFixed(1)+'%')+') 대비 1.2배 이상 초록 · 0.5배 이하 빨강 · 노출 1만 미만은 판단 보류 · 도입 = 30초 유지 50% 이상 초록(유튜브 기준) · 본편 = 구간 상대 유지가 직전 10편 기준 이상이면 초록 · 배수 기준은 이 방 제안값 · 판정은 28일 값이 차면 매일 10:23 자동</div>';
+
+    /* ── ③ 검증된 것 (v1.5) ── */
+    function th(a){return '<tr style="background:#f8fafc;text-align:left">'+a.map(function(x){return '<th style="padding:6px">'+x+'</th>';}).join('')+'</tr>';}
+    function sub(t,n){return '<div style="font-size:.8rem;font-weight:700;margin:12px 0 5px">'+t+(n?' <span style="font-weight:400;font-size:.72rem;color:#64748b">'+n+'</span>':'')+'</div>';}
+    var STR=r3.error?[]:(r3.data||[]);
+    var sm=STR.map(function(x){var g=x['검증']||{};return {x:x,up:+g['위']||0,dn:+g['아래']||0,mix:+g['섞임']||0,pre:+g['측정전']||0,p:g['우연확률'],n:(x['쓴슬롯']||[]).length};});
+    var shown=sm.filter(function(a){return a.up+a.dn+a.mix>=3;}).sort(function(a,b){var pa=a.p==null?9:+a.p,pb=b.p==null?9:+b.p;return pa-pb||b.n-a.n;}).slice(0,8);
+    function verdict(a){
+      if(a.x['상태']==='검증됨')return '<b style="color:#15803d">검증됨</b> — '+a.up+' 대 '+a.dn+(a.p!=null?' · 우연일 확률 '+Math.round(a.p*100)+'%':'');
+      if(a.up+a.dn<3)return '<span style="color:#64748b">표본 부족 — 잘된 '+a.up+' 대 안된 '+a.dn+' (갈린 편 3편부터 판정)</span>';
+      return '<span style="color:#b45309">시험 계속 — '+a.up+' 대 '+a.dn+(a.p!=null?' · 우연일 확률 '+Math.round(a.p*100)+'%':'')+'</span>';
+    }
+    var p3='<div style="border-top:2px solid #e2e8f0;margin-top:16px;padding-top:10px"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:.86rem;font-weight:700">③ 검증된 것</span><span style="font-size:.72rem;color:#64748b">무엇이 통했는지 — 장점 대장 · 교체 시험 · 요소별 비교 · 처방</span></div>';
+    p3+=sub('장점 대장','총 '+N(STR.length)+'건 · 검증됨 '+N(ver||0)+'/5(L2 조건) · 매일 13:53 자동 판정 · 통과 기준 = 잘된 편 대 안된 편 부호 검정에서 우연일 확률 10% 미만');
+    p3+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.76rem">'+th(['장점','요소','쓴 편','잘됨 · 섞임 · 안됨 · 측정 전','판정'])
+      +(shown.length?shown.map(function(a){return '<tr style="border-top:1px solid #eef2f7"><td style="padding:6px">'+E(String(a.x['장점']||'').split(' — ')[0].slice(0,46))+'</td><td style="padding:6px;color:#475569">'+E(a.x['요소'])+'</td><td style="padding:6px">'+a.n+'편</td><td style="padding:6px;white-space:nowrap"><b style="color:#15803d">'+a.up+'</b> · <span style="color:#64748b">'+a.mix+'</span> · <b style="color:#b91c1c">'+a.dn+'</b> · <span style="color:#94a3b8">'+a.pre+'</span></td><td style="padding:6px">'+verdict(a)+'</td></tr>';}).join(''):'<tr><td colspan="5" style="padding:8px;color:#94a3b8">측정된 편이 3편 이상인 장점이 아직 없습니다.</td></tr>')+'</table></div>';
+    p3+='<div style="font-size:.7rem;color:#94a3b8;margin-top:4px">잘됨 = 판정 A · 안됨 = 판정 D · 섞임 = B·C(세지 않음) · 나머지 '+N(Math.max(0,STR.length-shown.length))+'건은 측정된 편이 3편 미만이라 접어 둠</div>';
+    /* 교체 시험 */
+    function parseRes(t){var m=/^\[([^\]]+)\]\s*(?:점유율\s*([^|]*?))?\s*(?:\|\s*(.*))?$/.exec(t||'');return m?{v:m[1],share:m[2]||'',learn:m[3]||''}:{v:'',share:'',learn:t||''};}
+    p3+=sub('제목·썸네일 교체 시험','결과 = 유튜브 「테스트 및 비교」 판정과 시청 시간 점유율 · 클릭률 전·후 14일은 참고값');
+    p3+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.76rem">'+th(['편','무엇을','근거(등록 때)','상태','기간','클릭률 전 → 후 (참고)','결과 · 시청 시간 점유율'])
+      +(LOG.length?LOG.map(function(l){var b=l['근거']||{},r=parseRes(l['결과']),low=b.imp!=null&&+b.imp<10000;
+        var res=r.v?'<b style="color:'+(r.v==='차이 없음'?'#64748b':'#15803d')+'">'+E(r.v)+'</b>'+(r.share?' · '+E(r.share):'')+(r.learn?' <span style="color:#475569">— '+E(r.learn)+'</span>':''):(r.learn?E(r.learn):(l['상태']==='후보'?(low?'<span style="color:#64748b">보류 — 노출 부족(1만 미만)</span>':'<span style="color:#94a3b8">시작 전</span>'):'<span style="color:#b45309">결과 기록 대기</span>'));
+        return '<tr style="border-top:1px solid #eef2f7"><td style="padding:6px"><b style="color:#1d4ed8">'+E(l['슬롯번호'])+'</b></td><td style="padding:6px">'+E(l['종류'])+'</td><td style="padding:6px;color:#475569">'+(b.imp!=null?'노출 '+N(b.imp)+' · ':'')+(b.ctr!=null?'클릭률 '+b.ctr+'%':'')+(b['기준']?' ('+E(b['기준'])+')':'')+'</td><td style="padding:6px">'+E(l['상태'])+'</td><td style="padding:6px;white-space:nowrap">'+(l['시작일']?md2(l['시작일'])+' ~ '+(l['종료일']?md2(l['종료일']):''):'—')+'</td><td style="padding:6px;white-space:nowrap">'+(l.pre!=null?l.pre+'%':(l.last14!=null?'<span style="color:#94a3b8">최근 14일 '+l.last14+'%</span>':'—'))+(l.post!=null?' → '+l.post+'%':'')+'</td><td style="padding:6px">'+res+'</td></tr>';}).join(''):'<tr><td colspan="7" style="padding:8px;color:#94a3b8">기록 없음</td></tr>')+'</table></div>';
+    p3+='<div style="font-size:.7rem;color:#94a3b8;margin-top:4px">시험 시작은 유튜브 스튜디오 · 시작일·끝난 날·결과 입력은 ④ 성과·판정 › 데이터 판정 › 교체 대장 · 유튜브는 클릭률이 아니라 안별 시청 시간 점유율로 승자를 정함</div>';
+    /* 요소별 성과 */
+    var EL=ELEM.filter(function(k){return (k.groups||[]).length>=2;}),EL1=ELEM.filter(function(k){return (k.groups||[]).length<2;});
+    function bestOf(gs,k,hi){var v=gs.map(function(g){return g[k];}).filter(function(x){return x!=null;});if(v.length<2)return null;return hi?Math.max.apply(null,v):null;}
+    p3+=sub('요소별 성과 비교','롱폼 · 광고편 제외 · 묶음별 중앙값 · 굵은 초록 = 그 요소 안에서 가장 높은 값');
+    p3+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.76rem">'+th(['요소','묶음','편수','클릭률','30초 유지','본편 만족','직전 10편 대비','편'])
+      +EL.map(function(k){var gs=k.groups,bc=bestOf(gs,'ctr',1),bh=bestOf(gs,'h30',1),bs=bestOf(gs,'sat',1),bx=bestOf(gs,'x',1);
+        function c(v,b,suf){return v==null?'<span style="color:#94a3b8">—</span>':(b!=null&&v===b?'<b style="color:#15803d">'+v+suf+'</b>':v+suf);}
+        return gs.map(function(g,i){return '<tr style="border-top:1px solid '+(i?'#f1f5f9':'#e2e8f0')+'">'+(i?'':'<td rowspan="'+gs.length+'" style="padding:6px;font-weight:700;vertical-align:top">'+E(k.key)+'</td>')+'<td style="padding:6px">'+E(g.g)+'</td><td style="padding:6px;color:'+(g.n<3?'#b45309':'#334155')+'">'+g.n+'편'+(g.n<3?' ⚠':'')+'</td><td style="padding:6px">'+c(g.ctr,bc,'%')+'</td><td style="padding:6px">'+c(g.h30,bh,'%')+'</td><td style="padding:6px">'+c(g.sat,bs,'')+'</td><td style="padding:6px">'+c(g.x,bx,'배')+(g.x!=null&&g.nx<g.n?' <span style="color:#94a3b8;font-size:.68rem">('+g.nx+'편)</span>':'')+'</td><td style="padding:6px;color:#94a3b8;font-size:.7rem">'+E(g.eps)+'</td></tr>';}).join('');}).join('')+'</table></div>';
+    p3+='<div style="font-size:.7rem;color:#94a3b8;margin-top:4px">참고용 — 편수가 적어(⚠ = 3편 미만) 방향만 봅니다. 요소가 겹쳐 있어(예: 제주 밖 편은 제목도 김) 한 요소의 효과로 단정하지 않습니다 · 컷·전환·길이는 측정된 7편만'+(EL1.length?' · 나눌 수 없는 요소: '+EL1.map(function(k){return E(k.key)+'(전부 '+E(((k.groups||[])[0]||{}).g||'')+')';}).join(', '):'')+'</div>';
+    /* 처방 */
+    var PK={},PKO=['클릭률낮음','종료화면급락','문의0','댓글','구간빠짐','구간좋음','검색어'],PKN={'클릭률낮음':['클릭률 낮음','위 교체 시험으로'],'종료화면급락':['종료 화면 급락','다음 편 끝 장면 시험'],'문의0':['조회 많은데 문의 없음','설명란·고정 댓글·끝 장면 점검'],'댓글':['댓글 질문','다음 편 댓글 질문 오프닝 후보'],'구간빠짐':['구간 이탈','② 다음 편 「피할 것」(4단계에서 연결)'],'구간좋음':['잘 본 구간','② 다음 편 「쓸 것」(4단계에서 연결)'],'검색어':['유입 검색어','② 다음 편 「제목 맨 앞 후보」(4단계에서 연결)']};
+    PRESK.forEach(function(x){(PK[x.k]=PK[x.k]||{})[x.st]=x.n;});
+    Object.keys(PK).forEach(function(k){if(PKO.indexOf(k)<0)PKO.push(k);});
+    var pt=0;PRESK.forEach(function(x){pt+=+x.n||0;});
+    p3+=sub('처방 대장','총 '+N(pt)+'건 · 종류별로 묶어 어디에 쓰는지');
+    p3+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.76rem">'+th(['종류','진단','적용','폐기','어디에 쓰나'])+PKO.filter(function(k){return PK[k];}).map(function(k){var o=PK[k],nm=PKN[k]||[k,'—'];return '<tr style="border-top:1px solid #eef2f7"><td style="padding:6px">'+E(nm[0])+'</td><td style="padding:6px">'+N(o['진단']||0)+'</td><td style="padding:6px;color:#15803d">'+N(o['적용']||0)+'</td><td style="padding:6px;color:#94a3b8">'+N(o['폐기']||0)+'</td><td style="padding:6px;color:#475569">'+E(nm[1])+'</td></tr>';}).join('')+'</table></div></div>';
+    h+=p3;
     el.innerHTML=h;el.style.color='';
     if(!el.__ytBound){el.__ytBound=1;el.addEventListener('click',function(ev){
       var f=ev.target.closest&&ev.target.closest('[data-ytfmt]');

@@ -96,8 +96,7 @@
       +'</div>';
     /* 3 할 일 */
     var T=(D['할일']||[]).slice(0,3),TR=D['추적할일']||[];
-    o+='<div class="lb">3 · 이번 주 할 일</div><div class="td">'+(T.length?T.map(function(t){return '<div class="tr">'+tagT(t['종류'])+'<span>'+E(t['내용'])+'</span></div>';}).join(''):'<div class="tr"><span class="mu">자동으로 고른 할 일이 없습니다.</span></div>')+'</div>';
-    if(TR.length)o+='<div class="nt2">추적 중인 할 일 '+TR.length+'건 — '+TR.slice(0,3).map(function(x){return E(x['할일'])+' ('+E(x['상태']||'')+(x['기한']?' · 기한 '+E(x['기한']):'')+(x['판정']?' · '+E(x['판정']):'')+')';}).join(' / ')+'</div>';
+    o+='<div class="lb">3 · 손볼 검색어 <span class="mu" style="font-weight:500">— 할 일 관리는 피드백·보완에서</span></div><div class="td">'+(T.length?T.map(function(t){return '<div class="tr">'+tagT(t['종류'])+'<span>'+E(t['내용'])+'</span></div>';}).join(''):'<div class="tr"><span class="mu">자동으로 고른 할 일이 없습니다.</span></div>')+'</div>';
     /* 4 블로그별 — 28일 · 순위 구간 */
     var C=D['채널']||[],C28=D['채널28']||{},RC=D['순위구간_채널']||{},has28=!!D['채널28'];
     o+='<div class="lb">4 · 블로그별 한 줄 <span class="mu" style="font-weight:500">— '+(has28?'최근 28일':'이번 달')+'</span></div><div class="tw"><table><tr><th class="l">블로그</th><th>방문·조회</th><th class="l">블로그탭 순위 구간 (고정 묶음)</th><th>검색 유입</th><th>구글 클릭</th><th>홈으로</th><th>주력 글</th></tr>'

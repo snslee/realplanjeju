@@ -102,7 +102,8 @@ function pYt(){
 }
 function mYt(){var p=$('t13'),s=$('sns-youtube');if(!p||!s)return false;css();var h=$('rps-yt');if(!h){h=document.createElement('div');h.id='rps-yt';h.className='rps';p.insertBefore(h,p.children[1]||null);}
   var f=$('rps-yt-fold');if(!f){f=document.createElement('details');f.id='rps-yt-fold';f.className='rps-fold';f.innerHTML='<summary>자세한 상태 (데이터 수집 · 피크 주제 · 정본 · 다음 측정)</summary>';s.insertBefore(f,s.firstChild);}
-  ['lb-t13','mv2-st-t13','rpband-t13','trv-band','trv2-ver','trv2-next'].forEach(function(i){var x=$(i);if(x&&x.parentNode!==f)f.appendChild(x);});return true;}
+  function pull(){['lb-t13','mv2-st-t13','rpband-t13','trv-band','trv2-ver','trv2-next'].forEach(function(i){var x=$(i);if(x&&x.parentNode!==f)f.appendChild(x);});}
+  pull();var tv=$('ytc-travel');if(tv&&!tv.__rps){tv.__rps=1;new MutationObserver(pull).observe(tv,{childList:true});}return true;}
 
 var T={tchan:[mCh,pCh,'rps-ch'],tsns:[mSns,pSns,'rps-sns'],t13:[mYt,pYt,'rps-yt']};
 function show(id,force){var t=T[id];if(!t)return;var n=0;(function go(){var ok=false;try{ok=t[0]();}catch(e){console.warn('rp-spread',e);}if(!ok){if(n++<25)setTimeout(go,300);return;}

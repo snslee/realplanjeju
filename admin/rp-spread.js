@@ -35,12 +35,12 @@ function per(a,b){if(!a||b==null)return '';var v=b/a*10000;return '1만 번 보�
 function flow(k){var x=M&&M[k];return x?N(x['노출'])+'회 → '+N(x['방문'])+'명':'—';}
 
 /* 공용 표 */
-function bridge(){
-  var A=alone(),L=ALL?B.rows:A,r=L.map(function(x){var u=bu(x),yt=u==='여행',todo=[];
+function bridge(yt1){
+  var A=alone(),T1=B.rows.filter(function(x){return bu(x)==='여행'&&!x.yt;}),L=ALL?B.rows:yt1?T1:A,r=L.map(function(x){var u=bu(x),yt=u==='여행',todo=[];
     if(!x.sns)todo.push(u==='마케팅'?'SNS(대표 계정)':u==='행사'?'SNS 실사례·순서':'SNS 코스');if(!x.ch)todo.push('채널 소식('+(u==='마케팅'?'구글·당근':'플레이스·카카오')+')');if(yt&&!x.yt)todo.push('유튜브');
     function c(n){return n?P('g',n+'건'):P('r','없음');}
     return '<tr><td class="nw"><b>'+E(x.g)+'</b></td><td class="t"><span class="nw">'+md(x.f)+'</span>'+(x.n>1?' 외 '+(x.n-1)+'편':'')+' · '+E(x.blog[0].kw)+'</td><td>'+c(x.sns)+'</td><td>'+c(x.ch)+'</td><td>'+(yt?c(x.yt):'<span class="m">여행만</span>')+'</td><td>'+(todo.length?E(todo.join(' · ')):'이어짐')+'</td><td class="nw">'+(PH[x.g]==null?'—':N(PH[x.g])+'장')+'</td></tr>';}).join('');
-  return H('주제 이어 만들기','블로그 '+B.rows.length+'묶음 가운데 다른 채널로 이어진 것 '+(B.rows.length-A.length)+' · 블로그에만 있는 것 '+A.length+' <button class="bt" data-rps="all">'+(ALL?'블로그에만 있는 것만':'전체 보기')+'</button>')
+  return H('주제 이어 만들기','블로그 '+B.rows.length+'묶음 가운데 다른 채널로 이어진 것 '+(B.rows.length-A.length)+' · 블로그에만 있는 것 '+A.length+' <button class="bt" data-rps="all">'+(ALL?(yt1?'유튜브에 없는 여행 주제만':'블로그에만 있는 것만'):'전체 보기')+'</button>')
    +tbl(['주제 묶음','블로그','SNS','채널 소식','유튜브','이어서 만들 것','안 쓴 사진'],r||'<tr><td colspan="7">모든 주제가 다른 채널로 이어졌습니다</td></tr>',md(B.from)+' ~ '+md(B.to)+' 편성 기준 · 묶음이 비어 있는 SNS 칸은 세지 않습니다');
 }
 /* ── 채널 소식 ── */
@@ -69,7 +69,7 @@ function mCh(){var p=$('tchan');if(!p)return false;css();var h=$('rps-ch');if(!h
 
 /* ── SNS 운영 ── */
 function sug(){
-  var used={};return B.sns_blank.map(function(s){var best=null;B.rows.forEach(function(g){if(g.sns||used[g.g]||bu(g)!==s.bu)return;g.blog.forEach(function(y){var d=Math.abs(gap(y.d,s.d));if(d<=21&&(!best||d<best.x))best={x:d,g:g.g,y:y};});});if(best)used[best.g]=1;return {s:s,b:best};});}
+  var used={};return B.sns_blank.map(function(s){var best=null;B.rows.forEach(function(g){if(g.sns||used[g.g]||bu(g)!==s.bu||PH[g.g]===0)return;g.blog.forEach(function(y){var d=Math.abs(gap(y.d,s.d));if(d<=21&&(!best||d<best.x))best={x:d,g:g.g,y:y};});});if(best)used[best.g]=1;return {s:s,b:best};});}
 var KD={info:'사진 여러 장',case:'실사례',reel:'릴스',poster:'포스터'};
 function pSns(){
   var h=$('rps-sns');if(!h)return;var bl=B.sns_blank,w=B.sns_wait,wd={},x=M&&M['SNS'];w.forEach(function(d){wd[d]=1;});var S=sug(),mk=B.rows.filter(function(g){return bu(g)==='마케팅'&&!g.sns;});
@@ -77,8 +77,8 @@ function pSns(){
    +card(w.length?'o':'g','승인 기다리는 게시물',w.length+'건',Object.keys(wd).map(md).join(' · ')||'없음')
    +card('r','조회에서 방문까지 (4주)',flow('SNS'),x?per(x['노출'],x['방문']):'')
    +card(mk.length?'o':'g','SNS에 없는 마케팅 대행 주제',mk.length+'묶음',mk.slice(0,4).map(function(g){return E(g.g);}).join(' · ')||'없음')+'</div>'
-   +(bl.length?H('비어 있는 칸에 넣을 주제','블로그에는 있는데 SNS에는 없는 주제를 날짜가 가까운 순으로 맞춤')+tbl(['날짜','형식','추천 주제','이어지는 블로그 글','안 쓴 사진',''],S.map(function(z){var s=z.s,b=z.b;
-     return '<tr><td class="nw">'+md(s.d)+'</td><td class="nw">'+E(s.bu)+' · '+(KD[s.k]||E(s.k))+'</td>'+(b?'<td><b>'+E(b.g)+'</b> · '+E(b.y.kw)+'</td><td class="t">'+E(b.y.t)+' <span class="m nw">'+md(b.y.d)+'</span></td><td class="nw">'+(PH[b.g]==null?'—':N(PH[b.g])+'장')+'</td><td><button class="bt" data-cp="'+E('SNS '+md(s.d)+' '+s.bu+' '+(KD[s.k]||s.k)+' 칸 주제를 「'+b.y.kw+'」('+b.g+')로 채택')+'">채택 문장 복사</button></td>':'<td colspan="4" class="m">날짜가 가까운 블로그 주제가 없습니다 — 시즌 주제로 정합니다</td>')+'</tr>';}).join(''),'「채택 문장 복사」를 누르고 Claude에게 붙여 넣으면 그 칸에 주제를 넣습니다. 제작 전 점검과 문안 승인은 그대로 거칩니다'):'')+bridge();
+   +(bl.length?H('비어 있는 칸에 넣을 주제','블로그에는 있는데 SNS에는 없고, 쓸 사진이 있는 주제를 날짜가 가까운 순으로 맞춤')+tbl(['날짜','형식','추천 주제','이어지는 블로그 글','안 쓴 사진',''],S.map(function(z){var s=z.s,b=z.b;
+     return '<tr><td class="nw">'+md(s.d)+'</td><td class="nw">'+E(s.bu)+' · '+(KD[s.k]||E(s.k))+'</td>'+(b?'<td><b>'+E(b.g)+'</b> · '+E(b.y.kw)+'</td><td class="t">'+E(b.y.t)+' <span class="m nw">'+md(b.y.d)+'</span></td><td class="nw">'+(PH[b.g]==null?'—':N(PH[b.g])+'장')+'</td><td><button class="bt" data-cp="'+E('SNS '+md(s.d)+' '+s.bu+' '+(KD[s.k]||s.k)+' 칸 주제를 「'+b.y.kw+'」('+b.g+')로 채택')+'">채택 문장 복사</button></td>':'<td colspan="4" class="m">날짜가 가깝고 쓸 사진이 있는 블로그 주제가 없습니다 — 시즌 주제로 정합니다</td>')+'</tr>';}).join(''),'「채택 문장 복사」를 누르고 Claude에게 붙여 넣으면 그 칸에 주제를 넣습니다. 제작 전 점검과 문안 승인은 그대로 거칩니다'):'')+bridge();
 }
 function mSns(){var p=$('tsns'),v=$('sv3');if(!p||!v)return false;css();var h=$('rps-sns')||window.__rpsSns;if(!h){h=document.createElement('div');h.id='rps-sns';h.className='rps';window.__rpsSns=h;}
   function put(){var t=v.querySelector('.sv3-tabs'),on=t&&t.querySelector('.sv3-tab.on');if(!t)return;if(on&&on.getAttribute('data-sv3-tab')==='1'){if(h.previousSibling!==t)v.insertBefore(h,t.nextSibling);}else if(h.parentNode)h.parentNode.removeChild(h);}
@@ -98,10 +98,10 @@ function pYt(){
    +card(gs.length<2?'o':'b','앞으로 나갈 편의 주제',top?E(top)+' '+G[top]+' / '+Y.length+'편':'편성 없음',tr.length?'유튜브에 없는 여행 주제: '+tr.slice(0,4).map(function(g){return E(g.g);}).join(' · '):'')+'</div>'
    +H('조회를 방문으로 잇는 점검','최근 4주 · 업로드 기록 기준 · 유튜브 공식 안내: 쇼츠 설명란과 댓글의 링크는 눌리지 않습니다')
    +tbl(['무엇을','기록된 것','아직 기록이 없는 편'],'<tr><td>쇼츠 「관련 동영상」으로 롱폼 연결</td><td class="nw">'+P(so<sh.length?'o':'g',so+' / '+sh.length+'편')+'</td><td>'+(sh.filter(function(z){return !z.rel;}).map(t).join('<br>')||'없음')+'</td></tr><tr><td>롱폼 설명란에 문의 링크</td><td class="nw">'+P(lk<lo.length?'o':'g',lk+' / '+lo.length+'편')+'</td><td>'+(lo.filter(function(z){return !(/넣음/.test(z.q||'')&&!/넣지/.test(z.q||''));}).map(t).join('<br>')||'없음')+'</td></tr>','기록이 없다는 뜻이지 연결이 안 됐다는 뜻은 아닙니다. 유튜브 스튜디오에서 확인한 뒤 알려 주시면 기록합니다')
-   +bridge();
+   +bridge(1);
 }
 function mYt(){var p=$('t13'),s=$('sns-youtube');if(!p||!s)return false;css();var h=$('rps-yt');if(!h){h=document.createElement('div');h.id='rps-yt';h.className='rps';p.insertBefore(h,p.children[1]||null);}
-  var f=$('rps-yt-fold');if(!f){f=document.createElement('details');f.id='rps-yt-fold';f.className='rps-fold';f.innerHTML='<summary>자세한 상태 (데이터 수집 · 피크 주제 · 정본 · 다음 측정)</summary>';p.insertBefore(f,s);}
+  var f=$('rps-yt-fold');if(!f){f=document.createElement('details');f.id='rps-yt-fold';f.className='rps-fold';f.innerHTML='<summary>자세한 상태 (데이터 수집 · 피크 주제 · 정본 · 다음 측정)</summary>';s.insertBefore(f,s.firstChild);}
   ['lb-t13','mv2-st-t13','rpband-t13','trv-band','trv2-ver','trv2-next'].forEach(function(i){var x=$(i);if(x&&x.parentNode!==f)f.appendChild(x);});return true;}
 
 var T={tchan:[mCh,pCh,'rps-ch'],tsns:[mSns,pSns,'rps-sns'],t13:[mYt,pYt,'rps-yt']};

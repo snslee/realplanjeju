@@ -3,7 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>리얼플랜제주 마케팅 운영 v1.82.0</title><style>.rp-off{display:none!important}</style>
+<title>리얼플랜제주 마케팅 운영 v1.83.0</title><style>.rp-off{display:none!important}
+.csc-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.csc-kpi div,.csc-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:13px 16px}.csc-kpi span{display:block;font-size:.85rem;color:#64748b}.csc-kpi b{font-size:1.45rem;color:#1e293b}
+.csc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.csc-tabs button{padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#475569;font-size:.9rem;font-weight:600;cursor:pointer}.csc-tabs .on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.csc-alert{background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:11px 15px;margin-bottom:12px;font-size:.9rem}.csc-alert a,.csc-top a{color:#2563eb;white-space:nowrap}
+.csc-card{margin-bottom:12px}.csc-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:#64748b}.csc-top b{color:#1e293b}.csc-top .csc-k{padding:2px 9px;border-radius:6px;background:#f1f5f9;color:#475569}.csc-top .kq{background:#dbeafe;color:#1d4ed8}.csc-top .kqj{background:#fee2e2;color:#b91c1c}.csc-post{flex:1 1 200px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csc-q{font-size:1.02rem;font-weight:600;line-height:1.55;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}.csc-d,.csc-warn{display:flex;gap:10px;align-items:center;background:#f8fafc;border-radius:8px;padding:8px 12px;margin-bottom:6px;font-size:.92rem}.csc-d p{flex:1;margin:0;line-height:1.55}.csc-warn{background:#fef9c3;justify-content:space-between}.csc-err,.csc-m{font-size:.85rem;color:#b91c1c;margin-top:4px}
+.csc-card button{padding:7px 13px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#334155;font-size:.86rem;font-weight:600;white-space:nowrap;cursor:pointer}.csc-card button.g{background:#15803d;border-color:#15803d;color:#fff}.csc-card button:disabled{opacity:.5}.csc-act{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.csc-act input{flex:1 1 200px;min-width:0;border:1px solid #cbd5e1;border-radius:7px;padding:7px 11px;font-size:.92rem}.csc-none{color:#15803d;padding:8px 0}
+@media(max-width:640px){.csc-d{flex-wrap:wrap}.csc-d p{flex:1 1 80%}}
+</style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.48.1/dist/umd/supabase.js"></script>
@@ -480,41 +488,19 @@ html #t14 details.mv-old>summary{font-size:14px}
   </nav>
   <!-- mobile-nav 제거: 사이드바 아이콘 축소형으로 통일(A안 v1.8.1) — 전 탭 모바일 접근 -->
   <main class="main">
-    <!-- ══ 고객소통 받은편지함 — 2026-08-19 신설 ══════════════════════════
-         v_cs_inbox 를 그대로 그린다. 이 탭의 지표는 발송 건수가 아니라 미응답 시간이다.
-         방을 분리한 기준이 「블로그냐 SNS냐」가 아니라 「답을 기다리는 사람이 있느냐」이기 때문. -->
     <div class="tab-panel" id="tcs">
-      <div style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
         <div>
-          <h2 style="font-size:1.2rem;font-weight:700">📮 고객소통 받은편지함</h2>
-          <p style="font-size:.78rem;color:#64748b;margin-top:4px">답을 기다리는 사람이 있는 일만 모읍니다. 지표는 건수가 아니라 <b>미응답 시간</b>입니다.<br><span style="color:#1d4ed8">💬 SNS(인스타그램·페이스북·쓰레드)는 <b>구독자 댓글에 답하는 방식</b>입니다 — 게시 당일 댓글은 그날 안에, 그 외 24시간 안에. 금액·견적은 DM으로. (자문자답·되묻기는 2026-09-17 폐지)</span></p>
+          <h2 style="font-size:1.2rem;font-weight:700">📮 고객소통</h2>
+          <p style="font-size:.85rem;color:#64748b;margin-top:4px">답을 기다리는 댓글을 여기서 바로 답합니다. 인스타 · 쓰레드 · 유튜브 · 티스토리</p>
         </div>
-        <button onclick="loadCS()" style="padding:7px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:.8rem;cursor:pointer">새로고침</button>
+        <button onclick="loadCS()" style="padding:7px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:.85rem;cursor:pointer">새로고침</button>
       </div>
-      <div id="cs-kpi" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px"></div>
+      <div id="cs-kpi" class="csc-kpi"></div>
+      <div id="cs-tabs" class="csc-tabs"></div>
+      <div id="cs-alert"></div>
       <div id="cs-list"></div>
-      <!-- ★2026-09-11 — 한 목록에 쓰레드·지식인이 번갈아 섞여 있어 탭으로 나눴다.
-           분류는 구분 문자열 하나로만 한다 — v_cs_inbox 는 손대지 않는다. -->
-      <div id="cs-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px"></div>
-      <div id="cs-pane-thread"><div id="cs-list-thread"></div>
-      <h3 style="font-size:.95rem;font-weight:700;margin:26px 0 8px;padding-top:16px;border-top:2px solid #e2e8f0">🧵 쓰레드 발행 관리 <span style="color:#94a3b8;font-weight:400;font-size:.8rem">· SNS 운영에서 옮겨옴(2026-09-11)</span></h3>
-      <div id="cs-threads">
-      <div id="t13-kpi" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:14px"></div>
-      <div style="background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;font-size:.76rem;padding:9px 12px;border-radius:8px;margin-bottom:14px">🧵 예정 시각에 텔레그램으로 복붙 카드가 자동 발송됩니다(플레이스 소식과 동일). 게시 후 좋아요·댓글·저장·답글완료를 입력하면 역제안 엔진이 학습합니다. 쓰레드는 해시태그가 아닌 <b>본문 키워드</b>로 노출돼요.</div>
-      <div style="overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px">
-        <table style="width:100%;border-collapse:collapse;font-size:.8rem">
-          <thead><tr style="background:#f8fafc;text-align:left"><th style="padding:9px">예정(KST)</th><th>사업부</th><th>유형</th><th>등급</th><th>상태</th><th>반응/답글</th></tr></thead>
-          <tbody id="t13-body"><tr><td colspan="6" style="padding:12px;color:#64748b">새로고침을 눌러주세요</td></tr></tbody>
-        </table>
-      </div>
-      <script>
-      async function loadThreadsSlots(){var box=document.getElementById('t13-body');if(!box)return;box.innerHTML='<tr><td colspan="6" style="padding:12px;color:#64748b">로딩 중...</td></tr>';try{var r=await sb.from('mk_sns_slots').select('예정일시,사업부,유형,홍보등급,핵심키워드,상태,좋아요,댓글,저장,공유,답글완료').eq('플랫폼','쓰레드').order('예정일시');if(r.error)throw r.error;var rows=r.data||[];var pub=rows.filter(function(x){return x.상태==='발행'}).length;var wt=rows.filter(function(x){return x.상태==='대기'||x.상태==='카드발송'}).length;document.getElementById('t13-kpi').innerHTML=t13kpi('전체',rows.length)+t13kpi('발행',pub)+t13kpi('대기/발송',wt);box.innerHTML=rows.map(function(x){var dt=x.예정일시?new Date(x.예정일시).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'-';var react=(x.좋아요||0)+'♥ '+(x.댓글||0)+'💬 '+(x.저장||0)+'🔖';var reply=x.답글완료?'✅':'—';return '<tr style="border-top:1px solid #f1f5f9"><td style="padding:8px">'+dt+'</td><td>'+(x.사업부||'')+'</td><td>'+(x.유형||'')+'</td><td>'+(x.홍보등급||'')+'</td><td>'+(x.상태||'')+'</td><td>'+react+' / 답글'+reply+'</td></tr>';}).join('')||'<tr><td colspan="6" style="padding:12px;color:#64748b">카드 없음</td></tr>';}catch(e){box.innerHTML='<tr><td colspan="6" style="padding:12px;color:#dc2626">오류: '+(e&&e.message||e)+'</td></tr>';}}
-      function t13kpi(l,v){return '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px"><div style="font-size:.72rem;color:#64748b">'+l+'</div><div style="font-size:1.4rem;font-weight:700">'+v+'</div></div>';}
-      </script>
-      </div>
-      </div>
-      <div id="cs-pane-kin" style="display:none"><div id="cs-list-kin"></div><div id="cs-kin-ex"></div></div>
-      <div id="cs-pane-etc" style="display:none"><div id="cs-list-etc"></div></div>
+      <div id="cs-kin" class="csc-card" style="margin-top:20px"><div id="cs-kin-line" style="font-size:.88rem;color:#475569"></div><div id="cs-list-kin"></div><div id="cs-kin-ex"></div></div>
     </div>
     <!-- ══ CTR·색인 진단 — 2026-08-20 신설 ══════════════════════════════
          v_ctr_diagnosis(앵커 합산) + v_index_status_now(URL Inspection 실측).
@@ -541,12 +527,6 @@ html #t14 details.mv-old>summary{font-size:14px}
       <div id="funnel-strip" data-sec="🎯 퍼널" style="margin:0 0 16px;padding:12px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:12px">
         <div style="font-size:.78rem;color:#64748b;margin-bottom:8px">🎯 <b>목적</b> — 블ABC·4채널·쓰레드의 글과 사진을 지속 개선해 <b>홈페이지 유입 → 문의</b>로 잇는다 <span id="fs-time" style="color:#94a3b8"></span></div>
         <div id="fs-cells" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.8rem">로딩 중...</div>
-      </div>
-      <!-- A-3 (2026-08-31 대표 승인 묶음A) 지식인 답변 현황 — 데이터는 rpc_kin_status 하나만 쓴다 -->
-      <div id="kin-strip" data-sec="🧩 지식인" style="margin:0 0 16px;padding:12px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:12px">
-        <div style="font-size:.78rem;color:#64748b;margin-bottom:8px">🧩 <b>지식인</b> — 고객이 실제로 올린 질문에 답해 <b>조회 → 프로필 → 문의</b>로 잇는다 <span id="kin-time" style="color:#94a3b8"></span></div>
-        <div id="kin-cells" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.8rem">로딩 중...</div>
-        <div id="kin-wait" style="margin-top:10px"></div>
       </div>
       <div class="kpi-grid" data-sec="📌 KPI">
         <div class="kpi-card"><div class="kpi-label">📈 티스토리 총노출</div><div class="kpi-value" id="kpi-노출">--</div><div class="kpi-sub" id="kpi-노출-sub">8일 합계 · 구글 서치콘솔</div></div>
@@ -1679,100 +1659,72 @@ async function loadIndexNow(ibox){
   if(weak.length)h+='<details><summary style="cursor:pointer;font-size:.85rem;font-weight:700;margin:6px 0">🔎 색인됨·노출 약함 '+weak.length+'건 — 네이버 제목 검색 1면 밖</summary>'+tbl(weak)+'</details>';
   ibox.innerHTML=h;
 }
+/* RP-CS-V3 v1.83.0 · 2026-12-24 고객소통 = 댓글 답하기(대표 A안: 관리자만 · 확인 1번). 읽기 rpc_cs_comment_list · 쓰기 rpc_cs_comment_act · 지식인은 v_cs_inbox */
+var CSC={tab:'q',open:[],closed:[]};
+var CSC_ACC={co:'회사 @realplan_travel',ceo:'대표 @snslee',yt:'리얼플랜여행',blA:'블A',blB:'블B',blC:'블C'};
+function cscTab(r){return (r.kind==='질문'||r.kind==='지적')?'q':(r.kind==='광고'?'s':'o');}
+function cscAge(t){return Math.max(0,Math.floor((Date.now()-new Date(t).getTime())/864e5));}
+function cscAgeT(t){var d=cscAge(t);return d?d+'일 전':'오늘';}
+function cscUrl(u){return /^https?:\/\//i.test(u||'')?u:'#';}
 async function loadCS(){
-  var box=document.getElementById('cs-list'), kpi=document.getElementById('cs-kpi');
-  if(!box) return;
-  box.innerHTML='<p style="color:#94a3b8;font-size:.85rem">불러오는 중…</p>';
-  var res=await sb.from('v_cs_inbox').select('*').order('경과시간',{ascending:false});
-  if(res.error){box.innerHTML='<p style="color:#dc2626;font-size:.85rem">조회 실패: '+esc(res.error.message)+'</p>';return;}
-  var rows=res.data||[];
-  var over=rows.filter(function(r){return r.경과시간>r.sla시간;});
-  var mx=rows.length?Math.max.apply(null,rows.map(function(r){return r.경과시간||0;})):0;
-  kpi.innerHTML=csTile('최장 미응답',csDur(mx),mx>0?'#dc2626':'#16a34a')
-    +csTile('기준 초과',over.length+'건',over.length?'#dc2626':'#16a34a')
-    +csTile('전체 대기',rows.length+'건','#334155');
-  csBadgePaint(rows);
-  box.innerHTML='';
-  /* ★2026-09-11 — 쓰레드·지식인 탭 분리. 쓰레드 탭 아래에는
-     SNS 운영에서 옮겨온 「쓰레드 발행 관리」가 붙는다. */
-  var CSB=[{k:'thread',label:'💬 SNS 댓글',test:function(g){return /SNS|쓰레드|자문자답/.test(g);}},
-           {k:'kin',label:'🧩 지식인',test:function(g){return /지식인/.test(g);}},
-           {k:'etc',label:'📎 기타',test:function(){return true;}}];
-  var bkt={thread:[],kin:[],etc:[]};
-  rows.forEach(function(r){var g=String(r.구분||'');
-    for(var i=0;i<CSB.length;i++){ if(CSB[i].test(g)){ bkt[CSB[i].k].push(r); break; } }});
-  var csRender=function(list){
-  if(!list.length) return '<p style="color:#16a34a;font-size:.9rem;padding:6px 0">대기 중인 건이 없습니다.</p>';
-  var grp={};list.forEach(function(r){(grp[r.구분]=grp[r.구분]||[]).push(r);});
-  var h='';
-  Object.keys(grp).forEach(function(k){
-    var g=grp[k], go=g.filter(function(r){return r.경과시간>r.sla시간;}).length;
-    h+='<h3 style="font-size:.95rem;font-weight:700;margin:20px 0 8px">'+esc(k)+' <span style="color:#94a3b8;font-weight:400">'+g.length+'건</span>'+(go?' <span style="color:#dc2626;font-weight:400">· 초과 '+go+'</span>':'')+'</h3>';
-    h+='<table style="width:100%;border-collapse:collapse;font-size:.82rem"><thead><tr style="background:#f8fafc;text-align:left"><th style="padding:8px">경과</th><th style="padding:8px">사업부</th><th style="padding:8px">내용</th><th style="padding:8px">할 일</th><th style="padding:8px">처리</th></tr></thead><tbody>';
-    g.forEach(function(r){
-      var o=r.경과시간>r.sla시간;
-      h+='<tr style="border-top:1px solid #e2e8f0'+(o?';background:#fef2f2':'')+'">'
-       +'<td style="padding:8px;white-space:nowrap;font-weight:700;color:'+(o?'#dc2626':'#334155')+'">'+csDur(r.경과시간)+(o?' ⚠':'')+'<div style="font-size:.68rem;font-weight:400;color:#94a3b8">기준 '+r.sla시간+'시간</div></td>'
-       +'<td style="padding:8px;white-space:nowrap">'+esc(r.사업부||'-')+'</td>'
-       +'<td style="padding:8px">'+esc(r.내용||'')+'</td>'
-       +'<td style="padding:8px;color:#475569">'+esc(r.할일||'')+'</td>'
-       +'<td style="padding:8px;white-space:nowrap">'+csLinkCell(r)+'</td></tr>';
-    });
-    h+='</tbody></table>';
-  });
-  return h;
-  };
-  CSB.forEach(function(b){var el=document.getElementById('cs-list-'+b.k);if(el)el.innerHTML=csRender(bkt[b.k]);});
-  var tb=document.getElementById('cs-tabs');
-  if(tb){ tb.innerHTML=CSB.filter(function(b){return b.k!=='etc'||bkt.etc.length;}).map(function(b){
-      var g=bkt[b.k], go=g.filter(function(r){return r.경과시간>r.sla시간;}).length;
-      return '<button id="cs-tabbtn-'+b.k+'" onclick="csTab(\''+b.k+'\')" '
-       +'style="padding:8px 15px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#334155;font-size:.85rem;font-weight:700;cursor:pointer">'
-       +b.label+' <span style="color:#64748b;font-weight:500">'+g.length+'</span>'
-       +(go?' <span style="color:#dc2626;font-weight:700">⚠'+go+'</span>':'')+'</button>';}).join(''); }
-  csTab(window._csTab||'thread');
+  var box=document.getElementById('cs-list'); if(!box) return;
+  cscKin();
+  var res=await sb.rpc('rpc_cs_comment_list'), d=res.data||{};
+  if(res.error||!d.ok){box.innerHTML='<p style="color:#dc2626">댓글을 불러오지 못했습니다: '+esc((res.error&&res.error.message)||d.error||'')+'</p>';return;}
+  CSC.open=d.open||[]; CSC.closed=d.closed||[];
+  cscDraw(); csBadgeRefresh();
+}
+function cscDraw(){
+  var n={q:0,o:0,s:0},old=0;
+  CSC.open.forEach(function(r){var t=cscTab(r);n[t]++;if(t==='q')old=Math.max(old,cscAge(r.at));});
+  var tile=function(l,v,c){return '<div><span>'+l+'</span><b'+(c?' style="color:'+c+'"':'')+'>'+v+'</b></div>';};
+  document.getElementById('cs-kpi').innerHTML=tile('먼저 볼 것 (질문·지적)',n.q+'건',n.q?'#dc2626':'#15803d')+tile('의견',n.o+'건')+tile('광고·비방 의심',n.s+'건')+tile('가장 오래된 질문·지적',n.q?old+'일':'없음');
+  document.getElementById('cs-tabs').innerHTML=[['q','질문·지적 '+n.q],['o','의견 '+n.o],['s','광고·비방 의심 '+n.s],['c','최근 7일 닫은 것 '+CSC.closed.length]].map(function(t){return '<button class="'+(CSC.tab===t[0]?'on':'')+'" onclick="CSC.tab=\''+t[0]+'\';cscDraw()">'+t[1]+'</button>';}).join('');
+  var al='';
+  if(CSC.tab==='q'){var g={};CSC.open.forEach(function(r){if(r.kind==='지적'&&r.pid)(g[r.pid]=g[r.pid]||[]).push(r);});
+    Object.keys(g).forEach(function(k){var a=g[k];if(a.length>1)al+='<div class="csc-alert"><b>같은 게시물에 지적 '+a.length+'건</b> · '+esc(a[0].p)+' 「'+esc(a[0].post||'')+'」 표기를 확인하세요. <a href="'+esc(cscUrl(a[0].url))+'" target="_blank" rel="noopener">게시물 열기</a></div>';});}
+  document.getElementById('cs-alert').innerHTML=al;
+  var box=document.getElementById('cs-list');
+  if(CSC.tab==='c'){box.innerHTML=CSC.closed.length?CSC.closed.map(cscClosed).join(''):'<p class="csc-none">최근 7일 동안 닫은 댓글이 없습니다.</p>';return;}
+  var rows=CSC.open.filter(function(r){return cscTab(r)===CSC.tab;});
+  if(CSC.tab==='q')rows.sort(function(a,b){return (a.kind==='지적'?0:1)-(b.kind==='지적'?0:1)||new Date(b.at)-new Date(a.at);});
+  box.innerHTML=rows.length?rows.map(cscCard).join(''):'<p class="csc-none">답할 댓글이 없습니다.</p>';
+}
+function cscHead(r,k){return '<div class="csc-top">'+(k?'<b class="csc-k k'+cscTab(r)+(k==='지적'?'j':'')+'">'+(k==='광고'?'광고·비방 의심':esc(k))+'</b>':'')+'<b>'+esc(r.p)+'</b><span>'+esc(CSC_ACC[r.acc]||r.acc||'')+'</span><span>'+cscAgeT(r.at)+'</span><span class="csc-post">'+(r.post?'게시물 「'+esc(r.post)+'」':'')+'</span><a href="'+esc(cscUrl(r.url))+'" target="_blank" rel="noopener">원문 보기</a></div>';}
+function cscCard(r){
+  var h='<div class="csc-card" id="csc-'+r.no+'">'+cscHead(r,r.kind)+'<div class="csc-q">'+esc(r.text||'')+'</div>';
+  if(r.wait)return h+'<div class="csc-warn">답글을 올리는 중입니다. 완료되면 목록에서 내려갑니다.</div></div>';
+  [['a','①'],['b','②']].forEach(function(x){if(r[x[0]])h+='<div class="csc-d"><span>'+x[1]+'</span><p>'+esc(r[x[0]])+'</p><button class="g" onclick="cscAct('+r.no+',\''+x[0]+'\')">'+x[1]+'안 달기</button></div>';});
+  if(!r.a&&!r.b)h+='<div class="csc-warn"><span>'+(r.kind==='광고'?esc(r.flag||''):'초안이 없는 댓글입니다')+'</span>'+(r.kind==='광고'?'':'<button onclick="cscAct('+r.no+',\'r\')">초안 만들기</button>')+'</div>';
+  if(r.err)h+='<div class="csc-err">지난번 답글이 올라가지 않았습니다. 원문을 확인한 뒤 다시 달아 주세요.</div>';
+  return h+'<div class="csc-act"><input maxlength="500" placeholder="직접 쓰기"><button onclick="cscAct('+r.no+',\'t\')">이 문구로 달기</button><button onclick="cscAct('+r.no+',\'x\')">답글 안 함</button></div><div class="csc-m"></div></div>';
+}
+function cscClosed(r){return '<div class="csc-card" id="csc-'+r.no+'">'+cscHead(r,'')+'<div class="csc-q">'+esc(r.text||'')+'</div><div class="csc-d"><p>'+(r.st==='답변완료'?'답글: '+esc(r.reply||'(앱에서 직접 답함)'):'답글 없이 닫음'+(/자동 닫기/.test(r.memo||'')?' · 인사·이모지 자동':''))+'</p>'+(r.undo?'<button onclick="cscAct('+r.no+',\'u\')">되돌리기</button>':'')+'</div><div class="csc-m"></div></div>';}
+async function cscAct(no,k){
+  var c=document.getElementById('csc-'+no),r=CSC.open.filter(function(x){return x.no===no;})[0]||{}; if(!c)return;
+  var m=c.querySelector('.csc-m'),inp=c.querySelector('input'),t=k==='t'?(inp.value||'').trim():(r[k]||null);
+  var say=function(x,col){m.textContent=x;m.style.color=col||'#64748b';};
+  if(k==='t'&&!t){say('달 문구를 써 주세요','#dc2626');inp.focus();return;}
+  if((k==='a'||k==='b'||k==='t')&&!window.confirm((r.p||'')+' '+(CSC_ACC[r.acc]||'')+' 계정으로 이 문구를 답니다.\n\n'+t))return;
+  var bs=c.querySelectorAll('button');bs.forEach(function(b){b.disabled=true;});say(k==='r'?'초안을 만드는 중…':'처리 중…');
+  try{
+    var q=await sb.rpc('rpc_cs_comment_act',{p_no:no,p_kind:k,p_text:(k==='a'||k==='b'||k==='t')?t:null});
+    if(q.error)throw q.error;
+    var d=q.data||{};
+    if(!d.ok){say(d.error||'처리하지 못했습니다','#dc2626');bs.forEach(function(b){b.disabled=false;});return;}
+    say(d.msg||'처리했습니다','#15803d');setTimeout(loadCS,900);
+  }catch(e){say('응답을 받지 못했습니다. 원문에서 답글이 올라갔는지 먼저 확인해 주세요. ('+((e&&e.message)||e)+')','#dc2626');}
+}
+async function cscKin(){
+  var ln=document.getElementById('cs-kin-line'),bx=document.getElementById('cs-list-kin'); if(!ln)return;
+  var s=await sb.rpc('rpc_kin_status'),d=s.data||{},v=await sb.from('v_cs_inbox').select('*').like('구분','지식인%').order('경과시간',{ascending:false}),rows=v.data||[];
+  ln.innerHTML='<b>🧩 지식인</b> · 게시 '+(d['게시_누계']||0)+' · 조회 '+Number(d['조회_누계']||0).toLocaleString()+' · 채택 '+(d['채택']||0)+' · 최근 게시 '+esc(d['최근게시일']||'-')+' · 답할 질문 <b>'+rows.length+'건</b>';
+  bx.innerHTML=rows.map(function(r){return '<div class="csc-d" style="margin-top:8px"><p><b>'+esc(r.구분)+'</b> · '+esc(r.사업부||'-')+' · '+esc(r.내용||'')+'<br><span style="color:#64748b;font-size:.82rem">'+esc(r.할일||'')+'</span></p><div>'+csLinkCell(r)+'</div></div>';}).join('');
   if(typeof csKinEx==='function')csKinEx();
 }
-/* ★탭 전환. 이 화면은 상태를 바꾸지 않는다 — 보이는 패널만 바꾼다. */
-function csTab(k){
-  window._csTab=k;
-  ['thread','kin','etc'].forEach(function(x){
-    var p=document.getElementById('cs-pane-'+x); if(p)p.style.display=(x===k?'':'none');
-    var b=document.getElementById('cs-tabbtn-'+x);
-    if(b){ b.style.background=(x===k?'#e8effe':'#fff');
-           b.style.borderColor=(x===k?'#2563eb':'#cbd5e1');
-           b.style.color=(x===k?'#1d4ed8':'#334155'); }
-  });
-  if(k==='thread'&&typeof loadThreadsSlots==='function'&&!window._csThOnce){window._csThOnce=1;loadThreadsSlots();}
-}
-/* ★2026-08-25 C — 「확인필요」를 끊는 유일한 출구.
-   Threads 공식 API 는 계정 단위로 막혀 있고(실측 400 "API access blocked"), 프로필은 JS 렌더라
-   서버가 못 읽는다(rpc_sns_autoclose v2 · 2026-08-20 대표 지시). 그래서 사람이 눈으로 대조한 뒤
-   URL 을 여기 넣는 길밖에 없다. 넣는 순간 상태가 '발행'이 되고, 자문자답이 남아 있으면
-   같은 목록에 「자문자답 미완료」로 다시 떠서 답글까지 이어진다.
-   ★DB 는 직접 UPDATE 하지 않고 반드시 rpc_sns_link_url 을 탄다(편성 오염 방지 관행). */
 function csLinkCell(r){
-  /* ★2026-10-06 v1.66.0 — 지식인 초안·보류 줄에 「답변 완료 / 제외」 (대표 승인). rpc_kin_reply_close 를 탄다. */
-  if((r.출처==='초안'||r.출처==='대조') && /^지식인/.test(String(r.구분||''))) return csKinCell(r);
-  /* ★2026-09-02 sql122 — 「자문자답 완료」 출구.
-     이 버튼이 없어서 실물로 답글을 달아도 받은편지함이 최장 12일간 안 내려갔다
-     (자문자답_완료 를 true 로 바꾸는 경로가 시스템 전체에 0개였다). */
-  if(String(r.구분||'')==='자문자답 미완료' && r.출처==='슬롯'){
-    var did='csd_'+String(r.원본_id||'').replace(/[^a-zA-Z0-9]/g,'');
-    return (r.링크?'<a href="'+esc(r.링크)+'" target="_blank" rel="noopener" style="color:#2563eb">열기</a> ':'')
-      +'<button onclick="csSelfDone(\''+esc(r.원본_id)+'\',\''+did+'\',this)" style="padding:4px 11px;border:1px solid #16a34a;background:#16a34a;color:#fff;border-radius:6px;font-size:.73rem;cursor:pointer">자문자답 완료</button>'
-      +'<div id="'+did+'_m" style="font-size:.68rem;color:#94a3b8;margin-top:3px"></div>';
-  }
-  if(r.링크) return '<a href="'+esc(r.링크)+'" target="_blank" rel="noopener" style="color:#2563eb">열기</a>';
-  if(r.출처==='슬롯' && /^쓰레드 (발행 확인필요|미발행 대기)$/.test(String(r.구분||''))){
-    var iid='csu_'+String(r.원본_id||'').replace(/[^a-zA-Z0-9]/g,'');
-    return '<input id="'+iid+'" placeholder="https://www.threads.com/@…/post/…" '
-      +'style="border:1px solid #cbd5e1;border-radius:6px;padding:4px 7px;font-size:.73rem;width:200px">'
-      +' <button onclick="csLinkSave(\''+esc(r.원본_id)+'\',\''+iid+'\',this)" '
-      +'style="padding:4px 11px;border:1px solid #2563eb;background:#2563eb;color:#fff;border-radius:6px;font-size:.73rem;cursor:pointer">연결</button>'
-      +'<div id="'+iid+'_m" style="font-size:.68rem;color:#94a3b8;margin-top:3px"></div>';
-  }
-  return '-';
+  if((r.출처==='초안'||r.출처==='대조')&&/^지식인/.test(String(r.구분||'')))return csKinCell(r);
+  return r.링크?'<a href="'+esc(r.링크)+'" target="_blank" rel="noopener" style="color:#2563eb">열기</a>':'-';
 }
 /* ★2026-10-06 v1.66.0 RP-KIN-CLOSE — 지식인 처리 버튼(대표 승인).
    답변 완료 = 게시 주소 필수(답변 사라짐 추적용) → 게시완료 / 제외 = 이유 4종 → 제외 / 최근 7일 제외 목록에서 되돌리기.
@@ -1864,47 +1816,9 @@ async function csKinReopen(id,rid,btn){
     if(m){m.textContent='되돌렸습니다'; m.style.color='#16a34a';} setTimeout(loadCS,700);
   }catch(e){ if(m){m.textContent='되돌리기 실패 — '+((e&&e.message)||e); m.style.color='#dc2626';} btn.disabled=false; btn.textContent=old; }
 }
-async function csLinkSave(id,iid,btn){
-  var el=document.getElementById(iid), msg=document.getElementById(iid+'_m');
-  if(!el) return;
-  var u=(el.value||'').trim();
-  var say=function(t,c){ if(msg){msg.textContent=t; msg.style.color=c||'#94a3b8';} };
-  if(!u){ say('쓰레드 게시물 주소를 붙여넣으세요','#dc2626'); el.focus(); return; }
-  btn.disabled=true; var old=btn.textContent; btn.textContent='연결 중…'; say('확인 중…');
-  try{
-    var res=await sb.rpc('rpc_sns_link_url',{p_id:id,p_url:u});
-    if(res.error) throw res.error;
-    var d=res.data||{};
-    if(!d.ok){ say(d.error||'연결 실패','#dc2626'); btn.disabled=false; btn.textContent=old; return; }
-    say('연결됨 — '+(d['다음']||''),'#16a34a');
-    setTimeout(loadCS,900);
-  }catch(e){
-    say('연결 실패 — '+((e&&e.message)||e),'#dc2626');
-    btn.disabled=false; btn.textContent=old;
-  }
-}
-/* ★2026-09-02 — 자문자답 종결. DB 직접 UPDATE 하지 않고 rpc_sns_selfreply_done 을 탄다.
-   되돌리기는 DB 에서 p_완료=false 로 다시 부르면 된다(받은편지함에 되살아난다). */
-async function csSelfDone(id,did,btn){
-  var msg=document.getElementById(did+'_m');
-  var say=function(t,c){ if(msg){msg.textContent=t; msg.style.color=c||'#94a3b8';} };
-  if(!window.confirm('쓰레드에 자문자답 답글을 실제로 다셨습니까?\n\n실물을 보지 않고 누르면, 답글이 안 달린 글이 목록에서 사라집니다.')) return;
-  btn.disabled=true; var old=btn.textContent; btn.textContent='처리 중…'; say('처리 중…');
-  try{
-    var res=await sb.rpc('rpc_sns_selfreply_done',{p_id:id});
-    if(res.error) throw res.error;
-    var d=res.data||{};
-    if(!d.ok){ say(d.error||'처리 실패','#dc2626'); btn.disabled=false; btn.textContent=old; return; }
-    say('종결됨 — '+(d['다음']||''),'#16a34a');
-    setTimeout(loadCS,900);
-  }catch(e){
-    say('처리 실패 — '+((e&&e.message)||e),'#dc2626');
-    btn.disabled=false; btn.textContent=old;
-  }
-}
 function csBadgePaint(rows){
   var b=document.getElementById('cs-badge'); if(!b) return;
-  var n=(rows||[]).filter(function(r){return r.경과시간>r.sla시간;}).length;
+  var n=(rows||[]).length;
   b.textContent=n?String(n):'';
 }
 async function csBadgeRefresh(){
@@ -3672,7 +3586,7 @@ function renderDraftPhotoPanel(){
     +'</div>';
 }
 /* 퍼널 v1.0 (2026-07-31 승인분) — 목적: 플랫폼→유입→문의→계약 */
-async function loadFunnel(){ loadKinStatus();
+async function loadFunnel(){
   try{
   const{data}=await sb.rpc('rpc_funnel_kpi');if(!data)return;
   /* v1.52.0 (2026-09-29 대표 승인) — 자동 수집 숫자만. 방문은 봇 제외 · 문의는 홈페이지 문의폼만 */
@@ -3682,27 +3596,6 @@ async function loadFunnel(){ loadKinStatus();
   var chm=data['채널유입_28일']||{};var chTxt=['place','kakao','gbp','karrot','threads'].map(function(k){var v=chm[k]||chm['naver_place']&&k==='place'||0;return k+' <b>'+(chm[k]||0)+'</b>';}).join(' · ');
   document.getElementById('fs-cells').innerHTML+='<span style="background:#eef2ff;color:#3730a3;border-radius:8px;padding:4px 10px">채널유입 28일 '+chTxt+'</span>';
 }catch(e){console.error('funnel',e);}}
-async function loadKinStatus(){try{
-  const{data:d}=await sb.rpc('rpc_kin_status');if(!d)return;
-  const cell=(lb,v,bg,fg)=>'<span style="background:'+(bg||'#f1f5f9')+';'+(fg?'color:'+fg+';':'')+'border-radius:8px;padding:4px 10px"><b>'+((v??0).toLocaleString?(v??0).toLocaleString():v)+'</b> '+lb+'</span>';
-  var arrow='<span style="color:#cbd5e1">→</span>';
-  var html=[cell('재고',d['재고_미처리']),arrow,cell('대기',d['대기_초안'],(d['대기_초안']>0?'#fef3c7':'#f1f5f9')),arrow,
-            cell('게시',d['게시_누계']),arrow,cell('조회',d['조회_누계']),arrow,
-            cell('채택',d['채택'],(d['채택']>0?'#dcfce7':'#fee2e2')),arrow,
-            cell('문의',d['문의_지식인'],(d['문의_지식인']>0?'#dcfce7':'#fee2e2'))].join('');
-  if(d['삭제됨']>0)html+=cell('삭제됨',d['삭제됨'],'#fee2e2','#991b1b');
-  (d['사업부별']||[]).forEach(function(b){html+='<span style="background:#eef2ff;color:#3730a3;border-radius:8px;padding:4px 10px">'+b['사업부']+' 게시<b>'+b['게시']+'</b>·조회<b>'+b['조회']+'</b></span>';});
-  document.getElementById('kin-cells').innerHTML=html;
-  var t=document.getElementById('kin-time');if(t)t.textContent='· '+(d['기준시각']||'')+' · 최근게시 '+(d['최근게시일']||'-');
-  var w=d['대기목록']||[],box=document.getElementById('kin-wait');
-  if(!w.length){box.innerHTML='<div style="font-size:.76rem;color:#94a3b8">게시 대기 0건 — 다음 초안 크론(월·수·금 09:55)을 기다립니다</div>';}
-  else{box.innerHTML='<div style="font-size:.76rem;color:#b45309;margin-bottom:6px">✍️ <b>지금 게시할 수 있는 초안 '+w.length+'건</b> — 텔레그램 카드의 본문을 복사해 아래 질문에 답니다</div>'+
-    w.map(function(x){return '<div style="display:flex;gap:8px;align-items:center;padding:5px 0;border-top:1px solid #f1f5f9;font-size:.78rem">'+
-      '<span style="background:#f1f5f9;border-radius:6px;padding:2px 7px;font-size:.72rem">'+x['사업부']+'</span>'+
-      '<span style="flex:1">'+(x['제목']||'')+'</span>'+
-      '<span style="color:#64748b">'+x['점수']+'점</span>'+
-      '<a href="'+x['링크']+'" target="_blank" rel="noopener" style="background:#0f172a;color:#fff;border-radius:6px;padding:3px 9px;text-decoration:none">열기</a></div>';}).join('');}
-}catch(e){console.error('kin',e);}}
 async function loadFunnelRecon(){try{
   const el=document.getElementById('funnel-recon');if(!el)return;
   const{data:r}=await sb.rpc('rpc_funnel_reconcile');if(!r){el.innerHTML='';return;}
@@ -5400,7 +5293,7 @@ document.addEventListener('change',function(e){
 'use strict';
 if(window.__rpMenuV2)return;
 window.__rpMenuV2='v1.35.1';
-var VER='v1.82.0'; /* v1.82.0 유튜브 운영 탭 5개 재편(yt-roadmap.js RP-YT5) · v1.81.0 유튜브 운영 「다음 편」 · v1.80.0 유튜브 운영 ③ 검증된 것 · v1.79.0 뒤쪽 불러오기에도 같은 수리 · v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
+var VER='v1.83.0'; /* v1.83.0 고객소통 댓글 답하기(RP-CS-V3) · v1.82.0 유튜브 운영 탭 5개 재편(yt-roadmap.js RP-YT5) · v1.81.0 유튜브 운영 「다음 편」 · v1.80.0 유튜브 운영 ③ 검증된 것 · v1.79.0 뒤쪽 불러오기에도 같은 수리 · v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
 function $(id){return document.getElementById(id);}
 function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function warn(tag,e){try{console.warn('[menu-v2]',tag,e&&e.message?e.message:e);}catch(_){}}
@@ -5796,8 +5689,6 @@ function ymdKst(){return kst();}
 async function one(q){try{var r=await q;return r&&r.data&&r.data[0]?r.data[0]:null;}catch(e){return null;}}
 async function cnt(q){try{var r=await q;return r&&typeof r.count==='number'?r.count:null;}catch(e){return null;}}
 var ST={
-  tcs:async function(){var r=await one(sb.from('v_cs_inbox').select('발생시각').order('발생시각',{ascending:true}).limit(1));var n=await cnt(sb.from('v_cs_inbox').select('*',{count:'exact',head:true}));
-    var d=r?daysAgo(r.발생시각):null;return [chipLv(n?'wn':'ok','답 기다리는 일 '+(n||0)+'건'),d!=null?chipLv(d>7?'bad':d>3?'wn':'ok','가장 오래 기다린 건 '+d+'일'):''];},
   t5:async function(){var a=await cnt(sb.from('mk_blog_publish_log').select('*',{count:'exact',head:true}).eq('진입판정','측정중'));var r=await one(sb.from('mk_blog_publish_log').select('현재순위_측정일').order('현재순위_측정일',{ascending:false,nullsFirst:false}).limit(1));
     var d=r?daysAgo(r.현재순위_측정일):null;return [chipLv(d==null||d>2?'bad':'ok','현재 순위 측정 '+(r?String(r.현재순위_측정일).slice(5):'없음')),chipLv(a>100?'wn':'ok','D+N 측정중 '+(a||0)+'건'),chipLv('ok','네이버 순위 자 = SERP 실측')];},
   t12:async function(){var a=await cnt(sb.from('mk_improvement_suggestions').select('*',{count:'exact',head:true}).in('상태',['제안','open','열림','대기']));var b=await cnt(sb.from('mk_draft_feedback').select('*',{count:'exact',head:true}).in('상태',['open','재발']));
@@ -6920,103 +6811,6 @@ if(typeof _lc==='function'){
 })();
 </script>
 <!-- RP-SNS-SET end -->
-<!-- RP-SNS-REPLY start · v1.0 · 2026-09-17 고객소통 › SNS 댓글 답변함(인스타·페북·쓰레드) — 자문자답·되묻기 폐지 후 「구독자 댓글에 답하는 방식」 (회사 시스템 방 · 대표 승인) -->
-<script>
-/* 원천 = v_cs_inbox v2 의 「SNS 댓글」 갈래(mk_sns_replies 미응답).
-   쓰기는 화면이 직접 하지 않고 P5-B 소유 함수 rpc_sns_reply_add / rpc_sns_reply_mark 만 부른다(없으면 안내만 띄움).
-   롤백 = 이 블록(RP-SNS-REPLY start~end) 제거 + 탭 라벨·분류식·설명문·VER 역패치. */
-(function(){
-'use strict';
-if(window.__rpSnsReply)return; window.__rpSnsReply='v1.0';
-var PL=['인스타그램','페이스북','쓰레드'];
-function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
-function $(id){return document.getElementById(id);}
-function say(el,t,c){if(el){el.textContent=t;el.style.color=c||'#64748b';}}
-function safeUrl(u){u=String(u||'');return /^https?:\/\//i.test(u)?u:'';}
-function missing(e){var m=String((e&&(e.code||''))+' '+(e&&(e.message||''))||'');return /PGRST202|42883|Could not find the function|does not exist/i.test(m);}
-var inp='border:1px solid #cbd5e1;border-radius:6px;padding:5px 8px;font-size:.78rem';
-function arrange(){
-  var pane=$('cs-pane-thread');if(!pane)return;
-  if(!$('cs-old-threads')){
-    var hs=pane.querySelectorAll('h3'),h=null;
-    for(var i=0;i<hs.length;i++){if(/쓰레드 (발행 관리|소통 글)/.test(hs[i].textContent)){h=hs[i];break;}}
-    var body=$('cs-threads');
-    if(h&&body){
-      var d=document.createElement('details');d.id='cs-old-threads';d.style.margin='28px 0 0';
-      d.innerHTML='<summary style="cursor:pointer;font-size:.82rem;color:#64748b">📦 옛 쓰레드 편성 기록 — 참여설계(자문자답·되묻기) · 2026-09-17 폐지 · 조회만</summary>';
-      h.parentNode.insertBefore(d,h);d.appendChild(h);d.appendChild(body);
-      h.textContent='옛 쓰레드 슬롯 (mk_sns_slots · 새 편성 없음)';h.style.borderTop='0';h.style.marginTop='10px';h.style.paddingTop='0';
-    }
-  }
-  if(!$('cs-reply-form')){
-    var f=document.createElement('div');f.id='cs-reply-form';
-    f.style.cssText='background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin:14px 0 6px';
-    f.innerHTML='<h3 style="font-size:.95rem;font-weight:700;margin:0 0 4px">💬 댓글 넣기 <span style="color:#94a3b8;font-weight:400;font-size:.78rem">인스타그램·페이스북·쓰레드 · 회사 계정</span></h3>'
-      +'<p style="font-size:.74rem;color:#64748b;margin:0 0 8px">인스타·페북은 <b>Meta 비즈니스 스위트 받은편지함</b>, 쓰레드는 <b>앱 「활동」 탭</b>에서 새 댓글을 보고 붙여 넣습니다. 넣은 댓글은 위 목록에 뜨고, 답글을 달면 <b>답변완료</b>를 누릅니다. 기준 = 게시 당일 댓글은 그날 안에 · 그 외 24시간. 금액·견적은 DM으로, 협력사 제안은 리드 대장으로.</p>'
-      +'<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">'
-      +'<select id="csr-pl" style="'+inp+'">'+PL.map(function(p){return '<option>'+p+'</option>';}).join('')+'</select>'
-      +'<input id="csr-url" placeholder="댓글 또는 게시물 주소(선택)" style="'+inp+';width:230px">'
-      +'<input id="csr-who" placeholder="작성자(선택)" style="'+inp+';width:110px">'
-      +'<input id="csr-at" type="datetime-local" title="댓글 단 시각(비우면 지금)" style="'+inp+'">'
-      +'<button id="csr-btn" style="padding:6px 13px;border:1px solid #2563eb;background:#2563eb;color:#fff;border-radius:6px;font-size:.78rem;cursor:pointer">대장에 넣기</button></div>'
-      +'<textarea id="csr-txt" rows="2" placeholder="댓글 내용" style="'+inp+';width:100%;margin-top:6px;box-sizing:border-box"></textarea>'
-      +'<div id="csr-msg" style="font-size:.72rem;margin-top:4px;color:#64748b"></div>';
-    var list=$('cs-list-thread');
-    if(list&&list.parentNode===pane)pane.insertBefore(f,list.nextSibling);else pane.appendChild(f);
-    $('csr-btn').onclick=add;
-  }
-}
-async function add(){
-  var msg=$('csr-msg'),btn=$('csr-btn');
-  var txt=($('csr-txt').value||'').trim();
-  if(!txt){say(msg,'댓글 내용을 넣어 주세요','#dc2626');$('csr-txt').focus();return;}
-  var at=$('csr-at').value,ts=at?new Date(at).toISOString():new Date().toISOString();
-  btn.disabled=true;say(msg,'넣는 중…');
-  try{
-    var r=await sb.rpc('rpc_sns_reply_add',{'p_플랫폼':$('csr-pl').value,'p_퍼머링크':($('csr-url').value||'').trim()||null,'p_작성자':($('csr-who').value||'').trim()||null,'p_내용':txt,'p_작성시각':ts});
-    if(r.error)throw r.error;
-    var d=r.data||{};
-    if(!d.ok)say(msg,d.error||'넣지 못했습니다','#dc2626');
-    else{say(msg,d['중복']?'이미 들어 있는 댓글입니다':'넣었습니다 — 위 목록에 뜹니다','#16a34a');$('csr-txt').value='';$('csr-url').value='';$('csr-who').value='';$('csr-at').value='';setTimeout(function(){window.loadCS();},700);}
-  }catch(e){say(msg,missing(e)?'저장 함수가 아직 없습니다 — P5-B 방 요청(SYS_to_P5B_요청_20260917b) 처리 후 열립니다':'실패 — '+((e&&e.message)||e),'#dc2626');}
-  btn.disabled=false;
-}
-async function mark(id,st,btn){
-  var m=$('csm_'+String(id).replace(/[^a-zA-Z0-9]/g,''));
-  var memo=null;
-  if(st==='답변완료'){memo=window.prompt('단 답글을 붙여 넣어 두면 나중에 문안 학습에 씁니다(선택 — 비워도 됩니다)','');if(memo===null)return;memo=memo.trim()||null;}
-  else if(!window.confirm('답할 필요 없는 댓글(스팸·이모지만 등)로 닫을까요?'))return;
-  btn.disabled=true;say(m,'처리 중…');
-  try{
-    var r=await sb.rpc('rpc_sns_reply_mark',{'p_id':id,'p_상태':st,'p_응답내용':memo});
-    if(r.error)throw r.error;
-    var d=r.data||{};
-    if(!d.ok){say(m,d.error||'처리 실패','#dc2626');btn.disabled=false;return;}
-    say(m,st+' 처리됨','#16a34a');setTimeout(function(){window.loadCS();},700);
-  }catch(e){say(m,missing(e)?'처리 함수가 아직 없습니다(P5-B 요청 대기)':'실패 — '+((e&&e.message)||e),'#dc2626');btn.disabled=false;}
-}
-window.csReplyMark=mark;
-var _cl=window.csLinkCell;
-if(typeof _cl==='function'){
-  window.csLinkCell=function(r){
-    if(r&&String(r['구분']||'')==='SNS 댓글'){
-      var id=String(r['원본_id']||''),k='csm_'+id.replace(/[^a-zA-Z0-9]/g,''),u=safeUrl(r['링크']);
-      var b='padding:4px 10px;border-radius:6px;font-size:.73rem;cursor:pointer;';
-      return (u?'<a href="'+E(u)+'" target="_blank" rel="noopener" style="color:#2563eb">열기</a> ':'')
-        +'<button onclick="csReplyMark(\''+E(id)+'\',\'답변완료\',this)" style="'+b+'border:1px solid #16a34a;background:#16a34a;color:#fff">답변완료</button> '
-        +'<button onclick="csReplyMark(\''+E(id)+'\',\'응답불요\',this)" style="'+b+'border:1px solid #cbd5e1;background:#fff;color:#475569">응답불요</button>'
-        +'<div id="'+k+'" style="font-size:.68rem;color:#94a3b8;margin-top:3px">'+E(r['채널']||'')+'</div>';
-    }
-    return _cl.apply(this,arguments);
-  };
-}
-var _lc=window.loadCS;
-if(typeof _lc==='function'){
-  window.loadCS=async function(){var r;try{r=await _lc.apply(this,arguments);}finally{try{arrange();}catch(e){}}return r;};
-}
-})();
-</script>
-<!-- RP-SNS-REPLY end -->
 <!-- RP-SNS-OPS start · v1.1 · 2026-09-21 좌측 메뉴 「📱 SNS 운영」 신설 — 이달의 상품 SNS 게시 세트 표를 고객소통에서 이 메뉴로 옮김 · 조회 전용 · DB 쓰기 0 (회사 시스템 방 · 대표 지시) -->
 <script>
 /* 롤백 = 이 블록(RP-SNS-OPS start~end)만 걷어내면 세트 표는 고객소통 › SNS 칸으로 돌아간다. */
@@ -8730,29 +8524,6 @@ try{var a=document.querySelector('.nav-item.active');if(a){if(/키워드/.test(a
 </script>
 <!-- RP-KW-V2 end -->
 <!-- RP-CS-V2 start · v1.49.0 · 2026-09-28 고객소통 SNS 댓글 탭 삭제(지식인만) + 사실관계DB 가독성 개편 (회사 시스템 방 · 대표 「권장 번들 진행」) -->
-<script>
-/* RP-CS-V2 — 고객소통: SNS 댓글 탭·댓글 넣기 폼·옛 쓰레드 기록 숨김(코드 보존). 롤백 = 이 블록 제거 + 제목·VER v1.48.2 */
-(function(){
-'use strict';
-if(window.__rpCsV2)return; window.__rpCsV2='v1.49.0';
-function $(id){return document.getElementById(id);}
-function tidy(){
-  try{
-    var pane=$('cs-pane-thread'); if(pane){pane.style.display='none';}
-    var kin=$('cs-pane-kin'); if(kin){kin.style.display='';}
-    var tabs=$('cs-tabs'); if(tabs){tabs.style.display='none';}
-    var old=$('cs-old-threads'); if(old){old.style.display='none';}
-    var p=document.querySelector('#tcs p');
-    if(p&&!p.__rpDone){p.__rpDone=true;p.innerHTML='답을 기다리는 사람이 있는 일만 모읍니다. 지표는 건수가 아니라 <b>미응답 시간</b>입니다. <span style="color:#1d4ed8">지식인 답변만 봅니다 — SNS 댓글은 인스타·페북·쓰레드 앱에서 직접 답합니다(2026-09-28 탭 삭제).</span>';}
-    var h2=document.querySelector('#tcs h2'); if(h2&&h2.textContent.indexOf('지식인')<0){h2.textContent='📮 고객소통 — 지식인 답변';}
-  }catch(e){}
-}
-var _o=window.loadCS;
-if(typeof _o==='function'){window.loadCS=function(){var r=_o.apply(this,arguments);if(r&&r.then){r.then(tidy,tidy);}else{tidy();}setTimeout(tidy,800);return r;};}
-document.addEventListener('DOMContentLoaded',function(){setTimeout(tidy,300);});
-setTimeout(tidy,1500);
-})();
-</script>
 <script>
 /* RP-FACTS-V2 — 사실관계DB 가독성 개편: KPI 필터·사업부 탭·카테고리 드롭다운·내용 접기·URL 분리·정렬·50행 넘김.
    원본 renderFactKpi/renderFactCats/renderFacts 를 덮어쓴다(전역 함수 = window 속성). 데이터·DB는 손대지 않는다. */

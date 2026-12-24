@@ -1,10 +1,10 @@
-/* rp-standards.js v1.0 · 2026-12-25 SYS (대표 「권장 승인」 01:02 · 시안 H)
+/* rp-standards.js v1.1 · 2026-12-25 SYS (대표 「권장 승인」 01:02 · 시안 H)
    기준·알고리즘 화면 = 기준마다 우리 실제 숫자를 붙이고, 안 되는 것부터 보여 준다
    원천 = rpc_standards_board (읽기만) · 「반영 / 해당 없음」만 mk_algo_signals 상태를 바꾼다
    옛 화면은 지우지 않음 — 「작성 가이드·옛 화면」 단추 · 조회가 실패하면 옛 화면이 그대로 보인다
    롤백 = marketing.html 의 이 스크립트 한 줄 제거 */
 (function(){
-if(window.RP_STD)return;window.RP_STD='1.0';
+if(window.RP_STD)return;window.RP_STD='1.1';
 var B=null,W='일월화수목금토';
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function $(i){return document.getElementById(i);}
@@ -31,9 +31,10 @@ function rows(){
   var L=['인스타','쓰레드','유튜브','티스토리'].filter(function(k){return R[k]&&R[k].a;}),a=0,s=0,w=0;L.forEach(function(k){a+=R[k].a;s+=R[k].s;});(B.reply||[]).forEach(function(x){w+=x.w||0;});
   if(a)add('','댓글 답하기','댓글은 그날 답한다','그날 답한 것 '+L.map(function(k){return k+' '+R[k].s+'/'+R[k].a;}).join(' · ')+(w?' · 아직 안 한 답 '+w+'건':''),s/a>=0.8&&!w?'g':'o',s/a>=0.8&&!w?'정상':Math.round(s/a*100)+'%','고객소통');
   if(B.yt&&B.yt.n)add('','유튜브 쇼츠','관련 동영상으로 롱폼을 연결한다',B.yt.n+'편 중 '+B.yt.l+'편 연결 기록 있음',B.yt.l<B.yt.n?'o':'g',B.yt.l<B.yt.n?(B.yt.n-B.yt.l)+'편 확인':'정상','유튜브 운영');
-  var n=0,nb=0;(B.sns||[]).forEach(function(x){n+=x.n;nb+=x.nb;});
-  if(n)add('no','SNS 문안','해시태그 5개 이하 · 쓰레드 500자 이내',nb?'올린 게시물 '+n+'건 중 '+nb+'건은 문안이 저장돼 있지 않아 잴 수 없음':'올린 게시물 '+n+'건 모두 문안 저장됨',nb?'r':'g',nb?'기록 없음':'기록 있음','SNS 운영');
-  var M=(B.sns||[]).filter(function(x){return x.m<x.n*0.9;});if(M.length)add('no',M.map(function(x){return x['플랫폼'];}).join(' · ')+' 조회','성과로 판단한다','조회 기록 '+M.map(function(x){return x['플랫폼']+' '+x.m+'/'+x.n+'건';}).join(' · '),'r','기록 부족','SNS 운영');
+  var X=(B.sns||[]).filter(function(x){return x['플랫폼']!=='틱톡';}),n=0,nb=0,ov=0;X.forEach(function(x){n+=x.n;nb+=x.nb;ov+=(x.h5||0)+(x.t5||0);});
+  if(n){var ck=n-nb,few=nb>n*0.1;add(few?'no':'','SNS 문안','해시태그 5개 이하 · 쓰레드 500자 이내','올린 게시물 '+n+'건 중 '+ck+'건 대조 · 넘긴 것 '+ov+'건'+(nb?' · 문안 없는 '+nb+'건은 못 잼':''),ov?'r':few?'o':'g',ov?ov+'건 넘김':few?'일부 못 잼':'정상','SNS 운영');}
+  var Y=B.sns||[],lk=Y.filter(function(x){return x.m<x.n*0.9;});if(Y.length)add(lk.length?'no':'','SNS 조회 기록','올린 것은 모두 성과로 판단한다',Y.map(function(x){return x['플랫폼']+' '+x.m+'/'+x.n;}).join(' · '),lk.length?'o':'g',lk.length?lk.map(function(x){return x['플랫폼'];}).join('·')+' 부족':'정상','SNS 운영');
+  if(B.fbp)add('no','대표 개인 페북','성과로 판단한다','올린 '+B.fbp+'건 · 메타가 개인 프로필 조회수를 내주지 않음 → 대표 계정은 인스타·쓰레드로 판단','','잴 수 없음','SNS 운영');
   var N={place:'플레이스',kakao:'카카오',gbp:'구글',karrot:'당근'},K=Object.keys(N),lw=K.filter(function(k){return !C[k]||C[k].w<4;});
   add('','채널 소식 4곳','소식을 매주 이어 간다',K.map(function(k){return N[k]+' '+(C[k]?C[k].n:0)+'장';}).join(' · '),lw.length?'o':'g',lw.length?lw.map(function(k){return N[k];}).join('·')+' 빠진 주':'정상','채널 소식');
   var T=(B.algo||[]).filter(function(x){return x.p==='티스토리';})[0],m=T&&String(T.k||'').match(/[^·=]*진행 중[^·.]*/);

@@ -7,59 +7,26 @@
 <title>피드백·보완 — 리얼플랜제주 admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-  :root{--navy:#1e3a5f;--bg:#f2f5f8;--card:#fff;--ink:#22303f;--sub:#5b6b7c;--line:#e2e8ef;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--amber:#d97706;--violet:#7c3aed;}
-  *{box-sizing:border-box;margin:0;padding:0;font-family:'Pretendard','Malgun Gothic',sans-serif;}
-  body{background:var(--bg);color:var(--ink);padding:18px 22px;}
-  .top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  :root{--ink:#22303f;--sub:#5b6b7c;--line:#e2e8ef;--blue:#2563eb;--green:#15803d;--red:#b91c1c;--amber:#b45309;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#f2f5f8;color:var(--ink);padding:18px 22px;font-size:14px;line-height:1.6;}
+  body.in{padding:14px;}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:12px;} .in .top{display:none;}
   .top a{font-size:13px;color:var(--blue);text-decoration:none;font-weight:700;}
-  h1{font-size:19px;}
-  .sub{font-size:12.5px;color:var(--sub);}
-  /* 성장 스코어보드 */
-  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:6px;}
-  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
-  .kpi .t{font-size:11.5px;color:var(--sub);font-weight:700;}
-  .kpi .v{font-size:26px;font-weight:800;line-height:1.25;margin:2px 0;}
-  .kpi .v small{font-size:13px;font-weight:700;color:var(--sub);}
-  .kpi .c{font-size:10.5px;color:#8896a6;line-height:1.45;}
-  .kpi.good .v{color:var(--green);} .kpi.warn .v{color:var(--amber);} .kpi.bad .v{color:var(--red);} .kpi.info .v{color:var(--blue);}
-  .legend{font-size:11px;color:#64748b;background:#fff;border:1px dashed #cbd5e1;border-radius:10px;padding:7px 12px;margin-bottom:12px;line-height:1.7;}
-  .legend b{color:var(--ink);}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;}
-  .card h2{font-size:14px;margin-bottom:2px;}
-  .src{font-size:10.5px;color:#8896a6;margin-bottom:8px;}
-  .how{font-size:11.5px;color:#475569;background:#f8fafc;border-left:3px solid var(--blue);padding:6px 9px;border-radius:0 6px 6px 0;margin-bottom:8px;line-height:1.6;}
-  table{width:100%;border-collapse:collapse;font-size:12px;}
-  th{color:var(--sub);font-weight:600;text-align:left;padding:5px;border-bottom:1px solid var(--line);white-space:nowrap;}
-  td{padding:5px;border-bottom:1px solid #f1f4f8;vertical-align:top;}
-  .b{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;}
-  .b1{background:#dcfce7;color:var(--green);}.b2{background:#fee2e2;color:var(--red);}.b3{background:#fef3c7;color:var(--amber);}.b4{background:#ede9fe;color:var(--violet);}.b5{background:#dbeafe;color:var(--blue);}
-  .full{grid-column:1/-1;}
-  .err{color:var(--red);font-size:12px;}
-  .load{color:var(--sub);font-size:12px;}
-  .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
-  .act{border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65;border:1px solid var(--line);background:#f8fafc;}
-  .act.on{background:#fff7ed;border-color:#fdba74;}
-  .act .n{font-size:22px;font-weight:800;}
-  .act .say{display:inline-block;margin-top:5px;background:#1e3a5f;color:#fff;border-radius:6px;padding:2px 9px;font-size:11.5px;font-weight:700;}
-  .ok{color:var(--green);font-weight:700;}.no{color:var(--red);font-weight:700;}.na{color:#94a3b8;}
-  details summary{cursor:pointer;font-size:12px;color:var(--blue);font-weight:700;margin:6px 0;}
-  .misstable td{background:#fff8f8;}
-  /* 미션 트랙 */
-  .mtracks{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .mtrack{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#f8fafc;}
-  .mtrack h3{font-size:12.5px;margin-bottom:6px;}
-  .mnow{background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:9px 11px;margin-bottom:6px;}
-  .mnow .nm{font-size:13px;font-weight:800;}
-  .mnow .cond{font-size:11.5px;color:#475569;margin:3px 0;line-height:1.55;}
-  .mnow .say{display:inline-block;margin-top:3px;background:#1e3a5f;color:#fff;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700;}
-  .mrow{font-size:11.5px;padding:3px 2px;color:#475569;display:flex;gap:6px;align-items:center;}
-  .mrow.done{color:var(--green);} .mrow.lock{color:#94a3b8;}
-  .msteps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
-  .mstep{flex:1;min-width:120px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:11px;background:#fff;line-height:1.5;}
-  .mstep.now{border-color:#fdba74;background:#fff7ed;} .mstep.done{border-color:#bbf7d0;background:#f0fdf4;} .mstep.lock{opacity:.55;}
-  @media(max-width:1200px){.kpis{grid-template-columns:repeat(3,1fr);}}
-  @media(max-width:980px){.grid{grid-template-columns:1fr;}.acts{grid-template-columns:1fr;}.kpis{grid-template-columns:repeat(2,1fr);}}
+  h1{font-size:17px;} h2{font-size:16px;margin-bottom:8px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px;}
+  .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;}
+  .k>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;}
+  .k small{display:block;font-size:13px;color:var(--sub);} .k b{display:block;font-size:27px;line-height:1.3;}
+  .m{font-size:13px;color:var(--sub);} .g{color:var(--green);} .r{color:var(--red);} .o{color:var(--amber);}
+  .tw{overflow-x:auto;} table{width:100%;border-collapse:collapse;font-size:14px;}
+  th{font-size:13px;color:var(--sub);text-align:left;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap;}
+  td{padding:9px 8px;border-bottom:1px solid #eef2f7;vertical-align:top;} td.n{white-space:nowrap;} td.w{min-width:230px;}
+  td a{color:#1d4ed8;text-decoration:none;}
+  .c{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 10px;white-space:nowrap;background:#f1f5f9;color:#475569;}
+  .c.g{background:#dcfce7;} .c.r{background:#fee2e2;} .c.o{background:#fef3c7;}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 18px;} details[open]{padding-bottom:14px;}
+  summary{cursor:pointer;padding:12px 0;font-size:15px;font-weight:700;} summary span{font-size:13px;font-weight:500;color:var(--sub);margin-left:6px;}
 </style>
 <!-- Google Analytics 4 (G-0FXLKQML99) — 2026-07-30 신설.
      체류시간·이탈률 측정용. 티스토리 3채널(블A·블B·블C)도 같은 속성에 물려
@@ -74,119 +41,31 @@
 <!-- RP-TYPE v1 blog : 홈A·B 글자 정본(Noto Sans KR · 계단 12·13·14·15·16·17·21·27px · 22px 이상 예외) 2026-10-01 -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style id="rp-type">body{font-family:'Noto Sans KR','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif}
-button,input,select,textarea{font-family:inherit}
-:where(button,input,select,textarea){font-size:13px}
-html .top a{font-size:13px}
-html h1{font-size:17px}
-html .sub{font-size:12px}
-html .kpi .t{font-size:12px}
-html .kpi .v{font-size:26px}
-html .kpi .v small{font-size:13px}
-html .kpi .c{font-size:12px}
-html .legend{font-size:12px}
-html .card h2{font-size:14px}
-html .src{font-size:12px}
-html .how{font-size:12px}
-html table{font-size:12px}
-html .b{font-size:12px}
-html .err{font-size:12px}
-html .load{font-size:12px}
-html .act{font-size:12px}
-html .act .n{font-size:22px}
-html .act .say{font-size:12px}
-html details summary{font-size:12px}
-html .mtrack h3{font-size:12px}
-html .mnow .nm{font-size:13px}
-html .mnow .cond{font-size:12px}
-html .mnow .say{font-size:12px}
-html .mrow{font-size:12px}
-html .mstep{font-size:12px}
-[style*="font-size:10px"],[style*="font-size: 10px"]{font-size:12px!important}
-[style*="font-size:10.5px"],[style*="font-size: 10.5px"]{font-size:12px!important}
-[style*="font-size:11px"],[style*="font-size: 11px"]{font-size:12px!important}
-[style*="font-size:11.5px"],[style*="font-size: 11.5px"]{font-size:12px!important}
-[style*="font-size:12px"],[style*="font-size: 12px"]{font-size:12px!important}
-[style*="font-size:12.5px"],[style*="font-size: 12.5px"]{font-size:12px!important}
-[style*="font-size:13px"],[style*="font-size: 13px"]{font-size:13px!important}
-[style*="font-size:14px"],[style*="font-size: 14px"]{font-size:14px!important}
-[style*="font-size:15px"],[style*="font-size: 15px"]{font-size:15px!important}
-[style*="font-size:19px"],[style*="font-size: 19px"]{font-size:17px!important}</style>
+button,input,select,textarea{font-family:inherit;font-size:13px}</style>
 </head>
 <body>
-<div class="top">
-  <a href="admin/marketing.html">← 마케팅 운영</a>
-  <h1>🔧 피드백·보완 — 블로그 성장 관리</h1>
-  <span class="sub" id="asof"></span>
-</div>
-
-<!-- 0. 성장 스코어보드: 이 6개 숫자가 "블로그가 크고 있는가"의 전부 -->
-<div id="reconcile"></div>
-<div class="kpis" id="kpi">
-  <div class="kpi info"><div class="t">🏆 상위노출(1페이지) 글</div><div class="v load">…</div><div class="c"><b>현재순위 기준</b> 1~10위 글 수 — 「상위노출 진입」 탭은 <b>D+7 시점</b>이라 숫자가 다릅니다</div></div>
-  <div class="kpi info"><div class="t">📈 티스토리 검색성과 (8일 누적)</div><div class="v load">…</div><div class="c">구글 노출·클릭(GSC) · <b>1행=8일 누적치라 합산하지 않습니다</b> — 7일 전 같은 창과 비교</div></div>
-  <div class="kpi info"><div class="t">🔗 블로그발 홈페이지 방문 30일</div><div class="v load">…</div><div class="c">글 속 CTA·UTM 링크를 타고 넘어온 수 — 매출 다리 1단</div></div>
-  <div class="kpi info"><div class="t">📩 블로그발 문의 누적</div><div class="v load">…</div><div class="c">문의 귀속(utm=blog) — 최종 KPI, 매출 다리 2단</div></div>
-  <div class="kpi info"><div class="t">💰 매출 키워드</div><div class="v load">…</div><div class="c">B2B 키워드 1페이지 수 / 리퍼브리시 대기</div></div>
-  <div class="kpi info"><div class="t">🧯 품질 미달·미보완</div><div class="v load">…</div><div class="c">이번 주 게이트 미달 글 / open 결함 — 0이 목표</div></div>
-</div>
-<div class="legend"><b>이 화면이 재는 성장 필수요소</b> — 글자수·H2 목차=<b>구글(티스토리) 명시 요건</b> · FAQ=<b>네이버 AI브리핑 인용(AEO)</b> · 경험어미=<b>네이버 D.I.A.+ 경험·구글 E-E-A-T</b> · 정체성=<b>C-Rank 주제 일관성</b> · CTA·UTM=<b>문의 전환(매출 브릿지)</b>. 전 항목이 매 글 자동 채점되고, 미달은 아래 ②에, 개선안은 ⑦에 자동으로 올라옵니다.</div>
-
-<div class="grid">
-  <div class="card full"><h2>⓪ 오늘의 미션 — 하나 끝내야 다음이 열립니다</h2>
-    <div class="how">네이버·티스토리 <b>각 1개씩만</b> 진행합니다. 완료 판정은 자동(채점·발행 감지) — 완료되면 다음 미션이 자동 해금됩니다. 아래 잠금 미션은 지금 신경 쓰지 않으셔도 됩니다.</div>
-    <div id="c0" class="load">불러오는 중…</div></div>
-
-  <div class="card full"><h2>① 이번 주 대표 지시 — 여기 뜬 것만 지시하면 됩니다</h2>
-    <div class="how">1~4단계(채점→결함기록→자동경보→교정확인)는 전부 자동으로 돕니다. 칸에 숫자가 뜨면 <b>지시 문구를 채팅에 그대로</b> 말씀하세요. 셋 다 0이면 이번 주는 지시 없이 종료.</div>
-    <div id="c1" class="load">불러오는 중…</div></div>
-
-  <div class="card full"><h2>② 보강할 글 — 미달 항목만 바로 보기</h2>
-    <div class="src">이번 주 적재분 중 게이트 미달 글만 표시 · '–'=측정 안 된 항목(불합격 아님) · 통과분은 아래 접힘</div>
-    <div id="c2" class="load">불러오는 중…</div></div>
-
-  <div class="card"><h2>③ 매출 키워드 순위 (B2B) — 피드백이 돈이 되는가</h2>
-    <div class="how"><span class="b b3">리퍼브리시 후보</span>가 보이면 ①에 자동 집계됩니다. 1페이지 키워드가 늘어나는 것이 이 화면의 성공 지표.</div>
-    <div id="c6" class="load">불러오는 중…</div></div>
-
-  <div class="card"><h2>④ 피드백 — 미해결 (여기만 줄이면 됩니다)</h2>
-    <div class="how">상태 <b>open·재발</b>만 표시. 다음 글 착수 때 자동 경보됩니다. 대표님은 <span class="b b2">재발</span> 배지만 질책하시면 됩니다.</div>
-    <div id="c3" class="load">불러오는 중…</div></div>
-
-  <div class="card"><h2>⑤ 보완 완료 → 검증 중 → 정착</h2>
-    <div class="how"><b>교정완료</b>는 아직 끝이 아닙니다 — 이후 발행 2일치에서 같은 결함이 안 나와야 자동으로 <span class="b b1">정착</span> 처리되고, 다시 나오면 <span class="b b2">재발</span>로 ④에 복귀합니다. 이 흐름이 "피드백이 진짜 반영되는가"의 증거입니다.</div>
-    <div id="c4" class="load">불러오는 중…</div></div>
-
-  <div class="card"><h2>⑥ 주간 성적표 (4주 추이)</h2>
-    <div class="src">주차별 편수·게이트 통과율·평균 글자수·신규 결함·교정</div>
-    <div id="c5" class="load">불러오는 중…</div></div>
-
-  <div class="card full"><h2>⑦ 역제안 — 데이터가 거꾸로 제안하는 개선안</h2>
-    <div class="how">순위 격차·승리글 패턴·주간 재평가·정체성 누락·외부 벤치마크(월 1회)를 근거로 시스템이 개선안을 올립니다. 채택은 <b>"역제안 승인: (격차 내용)"</b> — <b>승인된 것만</b> 작성 규칙에 반영됩니다.</div>
-    <div id="c7" class="load">불러오는 중…</div></div>
-</div>
-
+<!-- RP-FB-V2 2026-12-24 SYS(대표 승인 21:07) 이번 주 할 일 → 4주 뒤 판정. 옛 미션·지시 문구·매출 순위·제안 목록 칸을 대신한다. 읽기만 한다. 완료 기록은 web_유입_할일.완료일 · 판정은 fn_blog_todo_judge · 채우기는 fn_week_todo_pick(월 07:43) -->
+<div class="top"><a href="admin/marketing.html">← 마케팅 운영</a><h1>🔧 피드백·보완</h1></div>
+<div class="k" id="k"></div>
+<div class="card"><h2>이번 주 할 일</h2><div id="todo" class="m">불러오는 중…</div></div>
+<div class="card"><h2>한 일의 효과</h2><div id="res" class="m">불러오는 중…</div></div>
+<details id="d-next"><summary>다음에 할 것 <span></span></summary><div></div></details>
+<details id="d-miss"><summary>발행 전에 채울 글 <span></span></summary><div></div></details>
+<details id="d-fb"><summary>반복 실수 기록 <span></span></summary><div></div></details>
+<details id="d-wk"><summary>주간 작성 성적 <span>4주</span></summary><div></div></details>
+<details id="d-old"><summary>지난 제안 <span></span></summary><div class="m">열면 불러옵니다.</div></details>
+<details id="d-sys"><summary>데이터 점검 <span></span></summary><div></div></details>
 <script>
 const SUPABASE_URL='https://iodfqlkeiwxyuojwcozv.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_vtCzH1F4Kk2-qj0YuH7qHQ_9EFmyext';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{detectSessionInUrl:false,persistSession:true,autoRefreshToken:true,flowType:'pkce',lock:(n,t,fn)=>fn()}});
-async function loadReconcile(){
- try{
-  const {data,error}=await sb.rpc('rpc_feedback_reconcile');
-  const el=document.getElementById('reconcile'); if(!el) return;
-  if(error||!data){el.innerHTML='<div class="load">정합 신호등 로드 실패</div>';return;}
-  const col=s=>s==='RED'?'var(--red)':s==='AMBER'?'var(--amber)':'var(--green)';
-  const dot=s=>s==='RED'?'🔴':s==='AMBER'?'🟡':'🟢';
-  const chip=(n,o)=>`<span style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid var(--line);border-radius:16px;font-size:13px;margin:2px;background:#fff"><b style="color:${col(o['신호'])}">${dot(o['신호'])} ${n}</b></span>`;
-  const t=data['종합'],f=data['①피드백정합'],g=data['②역제안정합'],r=data['③순위정합'],m=data['④슬롯매출정합'],l=data['⑤라이브보완'];
-  el.innerHTML=`<div style="background:var(--card);border:1px solid var(--line);border-left:4px solid ${col(t)};border-radius:10px;padding:12px 16px;margin:0 0 14px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:15px">🩺 데이터 정합 신호등</b><b style="color:${col(t)}">종합 ${t}</b><span class="sub" style="margin-left:auto">전수 대사 · 주간 자동점검(월 07:30)</span></div><div style="margin-top:8px">${chip('피드백',f)}${chip('역제안',g)}${chip('순위',r)}${chip('슬롯매출',m)}${chip('라이브보완',l)}</div><div class="sub" style="margin-top:6px;font-size:12px">① 미표식 ${f['감시규칙_미표식']} · 완료조치일누락 ${f['완료_조치일누락']} · 중복 ${f['중복']} ｜ ② 적체 ${g['제안_14일적체']} · 중복 ${g['중복']} · 반영완료 조치일누락 ${g['반영완료_조치일누락']} ｜ ③ 중복측정 ${r['중복측정']} ｜ ④ 고아 ${m['고아_metrics']} · 중복 ${m['중복_metrics']} · 측정대기 ${m['측정대기_참고']} ｜ ⑤ 라이브보완 ${l['발행완료_게이트미달_14일']}</div></div>`;
- }catch(e){ const el=document.getElementById('reconcile'); if(el) el.innerHTML='<div class="load">정합 신호등 오류</div>'; }
-}
-loadReconcile();
+if(window.self!==window.top)document.body.classList.add('in');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function tbl(rows,cols,cls){if(!rows||!rows.length)return '<div class="load">데이터 없음</div>';
- let h='<table class="'+(cls||'')+'"><tr>'+cols.map(c=>'<th>'+esc(c.h)+'</th>').join('')+'</tr>';
- for(const r of rows){h+='<tr>'+cols.map(c=>'<td>'+(c.f?c.f(r):esc(r[c.k]))+'</td>').join('')+'</tr>';}
- return h+'</table>';}
+const $=id=>document.getElementById(id);
+const md=d=>d?String(d).slice(5,10).replace('-','/'):'';
+const add=(d,n)=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return ymd(x);};
+function tbl(rows,cols){return rows.length?'<div class="tw"><table><tr>'+cols.map(c=>'<th>'+c.h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+cols.map(c=>'<td class="'+(c.c||'')+'">'+c.f(r)+'</td>').join('')+'</tr>').join('')+'</table></div>':'<div class="m">없음</div>';}
+function fold(id,sum,html){const d=$(id);d.querySelector('summary span').textContent=sum;if(html!=null)d.lastElementChild.innerHTML=html;}
 function monday(d){const x=new Date(d);const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);x.setHours(0,0,0,0);return x;}
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function wkLabel(m){const e=new Date(m);e.setDate(e.getDate()+6);return (m.getMonth()+1)+'/'+m.getDate()+'~'+(e.getMonth()+1)+'/'+e.getDate();}
@@ -195,7 +74,6 @@ function gate(r){const q=r.품질지표||{};const isT=(r.채널||'').includes('�
   {n:'글자수',ok:(q.공백제외||0)>=min,t:(q.공백제외||0).toLocaleString()},
   {n:'H2',ok:q.h2수>0?(q.h2수>=4):null,t:q.h2수>0?q.h2수:'–'},
   {n:'FAQ',ok:q.faq수>0?(q.faq수>=6):null,t:q.faq수>0?q.faq수:'–'},
-  {n:'경험어미',ok:(q.경험어미||0)>=3,t:q.경험어미||0},
   {n:'CTA',ok:(q.cta||0)>=1,t:q.cta?'✓':'✗'},
   {n:'정체성',ok:q.정체성?q.정체성.통과===true:null,
    t:q.정체성?(q.정체성.커버+'/'+q.정체성.총+(q.정체성.통과?'':' 빠짐:'+(q.정체성.미포함||[]).join('·'))):'–'},
@@ -204,194 +82,62 @@ function gate(r){const q=r.품질지표||{};const isT=(r.채널||'').includes('�
   {n:'저장공유',ok:(q.저장공유===undefined||q.저장공유===null)?null:(q.저장공유>=1),t:q.저장공유??'–'}
  ];}
 const passAll=r=>!gate(r).some(x=>x.ok===false);
-async function guard(){
- const {data}=await sb.auth.getSession();
- if(!data||!data.session){document.body.innerHTML='<p style="padding:40px;font-size:14px">로그인이 필요합니다. <a href="admin.html">admin에서 로그인</a> 후 다시 열어주세요.</p>';return false;}
- return true;}
-function kpiSet(i,html,cls){const el=document.querySelectorAll('#kpi .kpi')[i];el.querySelector('.v').innerHTML=html;if(cls){el.classList.remove('info');el.classList.add(cls);}}
-async function load(){
- if(!(await guard()))return;
- const now=new Date();
- document.getElementById('asof').textContent='기준: '+now.toLocaleString('ko-KR');
- const thisMon=monday(now), d28=new Date(thisMon); d28.setDate(d28.getDate()-21);
- const d7=new Date(now);d7.setDate(d7.getDate()-7);
- const d14=new Date(now);d14.setDate(d14.getDate()-14);
- const d30=new Date(now);d30.setDate(d30.getDate()-30);
- try{await sb.rpc('rpc_growth_refresh');}catch(e){}
- const [dr,fb,od,rk,sg,pub,met,vis,inq,ms]=await Promise.all([
-  sb.from('mk_blog_drafts').select('발행일,생성일,채널,핵심키워드,제목,품질지표,상태').not('품질지표','is',null).gte('생성일',d28.toISOString()).order('생성일',{ascending:false}),
-  sb.from('mk_draft_feedback').select('발생일,결함코드,결함분류,심각도,상태,조치내용,조치일,재발방지규칙,채널').order('발생일',{ascending:false}).limit(200),
-  sb.from('v_open_defects').select('*'),
-  sb.from('v_revenue_keyword_growth').select('*').not('최근순위','is',null).order('최근순위').limit(300),
-  sb.from('mk_improvement_suggestions').select('제안일,출처,채널,격차요약,제안내용,상태').eq('상태','제안').order('제안일',{ascending:false}).limit(100),
-  sb.from('mk_blog_publish_log').select('채널,진입판정').in('진입판정',['✅1~5위','⚠️6~10위']),
-  /* ★v1.1 정합교정(2026-08-18) — 종전: gte(측정_일자,d14) 후 7일 합산.
-     두 겹으로 틀렸다 ①Supabase 기본 1,000행 상한에 잘려 14일 중 496행 유실(전주 2,073→724)
-     ②blog-stats-collector는 GSC를 「8일 구간」으로 받아 그 누적치를 측정_일자 한 행에 넣는다.
-     7일을 더하면 같은 노출을 최대 7번 센다(화면 1,640 vs 정본 284 = 5.8배).
-     → 최신 측정일 1세트 vs 7일 전 1세트만 비교한다(대시보드 v1.8.4와 동일 정본). */
-  (async function(){
-   const L=await sb.from('mk_metrics').select('측정_일자').eq('데이터_소스','gsc').order('측정_일자',{ascending:false}).limit(1);
-   if(L.error) return {error:L.error};
-   if(!L.data||!L.data.length) return {error:{message:'GSC 적재 없음'}};
-   const last=String(L.data[0]['측정_일자']).slice(0,10);
-   const pd=new Date(last+'T00:00:00');pd.setDate(pd.getDate()-7);const prev=ymd(pd);
-   const A=await sb.from('mk_metrics').select('노출_수,클릭_수,측정_일자').eq('데이터_소스','gsc').in('측정_일자',[last,prev]).limit(2000);
-   if(A.error) return {error:A.error};
-   return {data:A.data||[],last:last,prev:prev};
-  })(),
-  sb.from('web_방문로그').select('utm_source,유입_출처').gte('방문_시각',d30.toISOString()),
-  sb.from('mk_inquiry_attribution').select('utm_source'),
-  sb.from('mk_growth_missions').select('*').order('순번')
- ]);
- if(dr.error||fb.error||od.error||rk.error){
-  const e=(dr.error||fb.error||od.error||rk.error).message;
-  for(const id of ['c1','c2','c3','c4','c5','c6','c7'])document.getElementById(id).innerHTML='<span class="err">'+esc(e)+'</span>';
-  return;}
- const drafts=dr.data||[], feeds=fb.data||[], opens=od.data||[], ranks=rk.data||[], suggs=(sg&&sg.data)||[];
- const wk=drafts.filter(r=>new Date(r.생성일)>=thisMon);
- const wkMiss=wk.filter(r=>!passAll(r));
- const refurb=ranks.filter(r=>r.최근순위>20);
- const page1=ranks.filter(r=>r.최근순위<=10);
- const relapse=opens.filter(o=>o.재발중);
-
- // ── 성장 스코어보드 ──
- (function(){
-  if(pub&&!pub.error){const rows=pub.data||[];const nv=rows.filter(r=>(r.채널||'').includes('네이버')).length;const ts=rows.filter(r=>(r.채널||'').includes('티스토리')).length;
-   kpiSet(0,'네 '+nv+' <small>·</small> 티 '+ts+'<small>편</small>', (nv+ts)>0?'good':'warn');}
-  else kpiSet(0,'–');
-  if(met&&!met.error){const rows=met.data||[];
-   const sum=(a,k)=>a.reduce((x,r)=>x+(r[k]||0),0);
-   const dof=r=>String(r['측정_일자']||'').slice(0,10);
-   const cur=rows.filter(r=>dof(r)===met.last), pv=rows.filter(r=>dof(r)===met.prev);
-   const n7=sum(cur,'노출_수'),c7=sum(cur,'클릭_수'),nP=sum(pv,'노출_수');
-   const ar=!pv.length?'→':(n7>nP?'⬆':(n7<nP?'⬇':'→'));
-   kpiSet(1,'노출 '+n7.toLocaleString()+' '+ar+'<br><small>클릭 '+c7.toLocaleString()+' · 기준일 '+met.last+' (7일 전 '+(pv.length?nP.toLocaleString():'측정없음')+')</small>', (!pv.length||n7>=nP)?'good':'warn');}
-  else kpiSet(1,'–');
-  if(vis&&!vis.error){const rows=vis.data||[];
-   const n=rows.filter(r=>r.utm_source==='blog'||['naver_blog','tistory'].includes(r.유입_출처)).length;
-   kpiSet(2,n+'<small>회</small>', n>0?'good':'bad');}
-  else kpiSet(2,'–');
-  if(inq&&!inq.error){const n=(inq.data||[]).filter(r=>r.utm_source==='blog').length;
-   kpiSet(3,n+'<small>건</small>', n>0?'good':'bad');}
-  else kpiSet(3,'–');
-  kpiSet(4,'1p '+page1.length+' <small>/</small> 리퍼브 '+refurb.length, refurb.length>0?'warn':'good');
-  kpiSet(5,'❌'+wkMiss.length+' <small>/</small> 결함 '+opens.length, (wkMiss.length+opens.length)>0?'warn':'good');
- })();
-
- // ── ⓪ 오늘의 미션 (트랙별 1개·완료 시 자동 해금) ──
- (function(){
-  const el=document.getElementById('c0');
-  if(!ms||ms.error){el.innerHTML='<span class="err">'+esc(ms&&ms.error?ms.error.message:'미션 데이터 없음')+'</span>';return;}
-  const rows=ms.data||[];
-  const track=t=>{
-   const list=rows.filter(r=>r.트랙===t);
-   const now=list.find(r=>r.상태==='진행중');
-   const icon={'완료':'✅','진행중':'🔶','잠금':'🔒'};
-   const nowHtml=now
-    ?'<div class="mnow"><div class="nm">🔶 '+esc(now.미션코드)+'. '+esc(now.미션명)+'</div><div class="cond">통과 조건: '+esc(now.통과조건)+' · 현재 <b>'+esc(now.현재값||'-')+'</b> / 목표 '+esc(now.목표||'-')+'</div>'+(now.지시문?'<span class="say">'+esc(now.지시문)+'</span>':'')+'</div>'
-    :'<div class="mnow"><div class="nm">🎉 이 트랙 미션 전부 완료</div></div>';
-   const others=list.filter(r=>r!==now).map(r=>'<div class="mrow '+(r.상태==='완료'?'done':'lock')+'">'+icon[r.상태]+' '+esc(r.미션코드)+'. '+esc(r.미션명)+(r.완료일?' <span style="font-size:10px">('+esc(r.완료일)+')</span>':'')+'</div>').join('');
-   return '<div class="mtrack"><h3>'+(t==='네이버'?'🟢 네이버 트랙':'🟠 티스토리 트랙')+'</h3>'+nowHtml+others+'</div>';
-  };
-  const macro=rows.filter(r=>r.트랙==='공통').map(r=>'<div class="mstep '+({'완료':'done','진행중':'now','잠금':'lock'}[r.상태])+'"><b>'+esc(r.미션코드)+' '+esc(r.미션명)+'</b><br>'+esc(r.통과조건)+'<br>현재 '+esc(r.현재값||'-')+' → 목표 '+esc(r.목표||'-')+'</div>').join('');
-  el.innerHTML='<div class="mtracks">'+track('네이버')+track('티스토리')+'</div><div class="msteps">'+macro+'</div>';
- })();
-
- // ── ① 대표 지시 4칸 ──
- (function(){
-  const cell=(on,title,n,desc,say)=>'<div class="act'+(on?' on':'')+'"><b>'+title+'</b><div class="n">'+n+'</div>'+desc+(on?'<br><span class="say">지시: "'+say+'"</span>':'<br><span class="na">지시 필요 없음</span>')+'</div>';
-  document.getElementById('c1').innerHTML='<div class="acts">'
-   +cell(refurb.length>0,'🔧 리퍼브리시(재작성) 대기',refurb.length+'건','순위 20위 밖으로 밀린 B2B 글: '+esc(refurb.slice(0,3).map(r=>r.핵심키워드).join(', '))+(refurb.length>3?' 외':''),'리퍼브리시 진행해')
-   +cell(relapse.length>0,'🚨 재발 결함 (질책 대상)',relapse.length+'건',relapse.length?esc(relapse.map(o=>o.결함코드).join(', '))+' — 같은 실수 반복':'60일 내 같은 결함 반복 없음','재발 결함 원인 보고해')
-   +cell(wkMiss.length>0,'✍️ 이번 주 게이트 미달 글',wkMiss.length+'편',wkMiss.length?esc(wkMiss.slice(0,3).map(r=>r.핵심키워드).join(', '))+' — 아래 ②에서 확인':'이번 주 작성분 전량 통과','미달분 보강해')
-   +cell(suggs.length>0,'💡 역제안 검토 대기',suggs.length+'건','데이터가 만든 개선안 — 아래 ⑦에서 내용 확인','역제안 검토 보고해')
-   +'</div>';
- })();
-
- // ── ② 보강할 글(미달만) + 통과분 접힘 ──
- (function(){
-  const base=wk.length?wk:drafts.slice(0,16);
-  const note=wk.length?'':'<div class="load" style="margin-bottom:6px">이번 주 작성분 없음 — 최근 작성분 기준</div>';
-  const miss=base.filter(r=>!passAll(r)), pass=base.filter(r=>passAll(r));
-  const missHtml=miss.length?tbl(miss,[
-    {h:'발행예정',f:r=>esc((r.발행일||'').slice(0,10))},{h:'채널',k:'채널'},
-    {h:'키워드',f:r=>esc((r.핵심키워드||'').slice(0,16))},
-    {h:'무엇이 미달인가',f:r=>gate(r).filter(g=>g.ok===false).map(g=>'<span class="no">❌ '+esc(g.n)+' '+esc(String(g.t))+'</span>').join(' · ')},
-    {h:'조치',f:r=>r.상태==='published'?'<span class="b b3">🔴 미완료·라이브수정</span>':(r.상태==='in_progress'||r.상태==='draft')?'<span class="b" style="background:#e2e8f0;color:#475569">✏️ 미발행·작성시반영</span>':'<span class="b b3">보강 대상</span>'}],'misstable')
-   :'<div style="font-size:13px;color:var(--green);font-weight:700;padding:4px 0">✅ 미달 없음 — 전량 게이트 통과</div>';
-  const passHtml=pass.length?('<details><summary>통과 '+pass.length+'편 채점 상세 펼쳐보기</summary>'+tbl(pass,[
-    {h:'발행예정',f:r=>esc((r.발행일||'').slice(0,10))},{h:'채널',k:'채널'},
-    {h:'키워드',f:r=>esc((r.핵심키워드||'').slice(0,16))},
-    ...['글자수','H2','FAQ','경험어미','CTA','정체성','키워드','태그','저장공유'].map((n,i)=>({h:n,f:r=>{const g=gate(r)[i];
-      return g.ok===null?'<span class="na">–</span>':(g.ok?'<span class="ok">✅ '+esc(String(g.t))+'</span>':'<span class="no">❌ '+esc(String(g.t))+'</span>');}}))
-   ])+'</details>'):'';
-  document.getElementById('c2').innerHTML=note+missHtml+passHtml;
- })();
-
- // ── ③(구⑥) 매출 키워드 ──
- (function(){
-  /* ★v1.1 — 종전 limit(14)라 리퍼브 후보가 뒤로 밀려 잘렸다(실제 5건→화면 2건).
-     집계는 전량(limit 300)으로 하고 표만 상위 14행을 보여준다. */
-  const _rkNote=ranks.length>14?'<div class="sub" style="font-size:12px;margin-bottom:4px">순위 보유 '+ranks.length+'건 중 상위 14건 표시 · 위 KPI(1p '+page1.length+' / 리퍼브 '+refurb.length+')는 전량 집계</div>':'';
-  document.getElementById('c6').innerHTML=_rkNote+tbl(ranks.slice(0,14),[
-   {h:'키워드',k:'핵심키워드'},{h:'채널',k:'채널'},{h:'순위',f:r=>'<b>'+esc(r.최근순위)+'위</b>'},
-   {h:'상태',f:r=>r.최근순위<=10?'<span class="b b1">1페이지</span>':(r.최근순위<=20?'<span class="b b5">2페이지</span>':'<span class="b b3">리퍼브리시 후보</span>')}]);
- })();
-
- // ── ④ 피드백 미해결 (open·재발) ──
- (function(){
-  const openRows=feeds.filter(f=>f.상태==='open'||f.상태==='재발').slice(0,12);
-  document.getElementById('c3').innerHTML=openRows.length?tbl(openRows,[
-   {h:'결함코드',k:'결함코드'},{h:'분류',k:'결함분류'},
-   {h:'심각도',f:r=>({'사고':'<span class="b b2">사고</span>','질책':'<span class="b b3">질책</span>'}[r.심각도]||'<span class="b b1">경미</span>')},
-   {h:'상태',f:r=>r.상태==='재발'?'<span class="b b2">재발</span>':'<span class="b b3">open</span>'},
-   {h:'재발방지규칙(자동 경보 내용)',f:r=>esc((r.재발방지규칙||'').slice(0,44))}])
-  :'<div style="font-size:13px;color:var(--green);font-weight:700;padding:4px 0">✅ 미해결 피드백 0건</div>';
- })();
-
- // ── ⑤ 보완 완료(검증 중) → 정착 ──
- (function(){
-  const fixed=feeds.filter(f=>f.상태==='교정완료').sort((a,b)=>(b.조치일||'').localeCompare(a.조치일||''));
-  const settled=feeds.filter(f=>f.상태==='정착').sort((a,b)=>(b.조치일||'').localeCompare(a.조치일||''));
-  const openN=feeds.filter(f=>f.상태==='open'||f.상태==='재발').length;
-  document.getElementById('c4').innerHTML=
-   '<div style="font-size:12px;margin-bottom:6px">검증 중 <b style="color:var(--amber)">'+fixed.length+'건</b> · <span class="b b1">정착</span> <b style="color:var(--green)">'+settled.length+'건</b> · 미해결 <b style="color:var(--red)">'+openN+'건</b></div>'
-   +(fixed.length?tbl(fixed.slice(0,8),[{h:'결함코드',k:'결함코드'},{h:'조치내용',f:r=>esc((r.조치내용||'').slice(0,40))},{h:'조치일',f:r=>esc(r.조치일||'')},{h:'검증',f:()=>'<span class="b b3">발행 2일치 무재발 대기</span>'}]):'<div class="load">검증 중인 건 없음</div>')
-   +(settled.length?('<details><summary>🏅 정착 아카이브 '+settled.length+'건 — 자산이 된 규칙</summary>'+tbl(settled.slice(0,20),[{h:'결함코드',k:'결함코드'},{h:'재발방지규칙',f:r=>esc((r.재발방지규칙||'').slice(0,48))},{h:'조치일',f:r=>esc(r.조치일||'')}])+'</details>'):'');
- })();
-
- // ── ⑥(구⑤) 주간 성적표 ──
- (function(){
-  const weeks={};
-  for(let i=3;i>=0;i--){const m=new Date(thisMon);m.setDate(m.getDate()-7*i);weeks[ymd(m)]={label:wkLabel(m),n:0,pass:0,chars:[],def:0,fix:0};}
-  for(const r of drafts){const k=ymd(monday(new Date(r.생성일)));if(weeks[k]){weeks[k].n++;if(passAll(r))weeks[k].pass++;if(r.품질지표?.공백제외)weeks[k].chars.push(r.품질지표.공백제외);}}
-  for(const f of feeds){if(f.발생일){const k=ymd(monday(new Date(f.발생일)));if(weeks[k])weeks[k].def++;}
-   if(f.조치일&&f.상태==='교정완료'){const k=ymd(monday(new Date(f.조치일)));if(weeks[k])weeks[k].fix++;}}
-  document.getElementById('c5').innerHTML=tbl(Object.values(weeks),[
-   {h:'작성 주',k:'label'},{h:'편수',k:'n'},
-   {h:'게이트 통과',f:r=>r.n?((100*r.pass/r.n>=100)?'<span class="b b1">100%</span>':Math.round(100*r.pass/r.n)+'%'):'-'},
-   {h:'평균 글자수',f:r=>r.chars.length?Math.round(r.chars.reduce((a,b)=>a+b,0)/r.chars.length).toLocaleString():'-'},
-   {h:'신규 결함',f:r=>r.def?'<span class="b b3">'+r.def+'건</span>':'0'},
-   {h:'교정',f:r=>r.fix?'<span class="b b1">'+r.fix+'건</span>':'0'}]);
- })();
-
- // ── ⑦ 역제안 (출처별 집계 + 최신 12) ──
- (function(){
-  const el=document.getElementById('c7');
-  if(sg&&sg.error){el.innerHTML='<span class="err">'+esc(sg.error.message)+'</span>';return;}
-  const byS={};suggs.forEach(s=>{byS[s.출처]=(byS[s.출처]||0)+1;});
-  const chips=Object.entries(byS).map(([k,v])=>'<span class="b '+({'순위격차':'b3','정체성격차':'b4','승리공식격차':'b5','승리글패턴':'b5','주간재평가':'b1','외부벤치마크':'b1'}[k]||'b5')+'" style="margin-right:6px">'+esc(k)+' '+v+'</span>').join('');
-  el.innerHTML='<div style="margin-bottom:8px">대기 총 <b>'+suggs.length+'건</b> — '+chips+'</div>'
-   +tbl(suggs.slice(0,12),[
-   {h:'제안일',f:r=>esc(r.제안일||'')},
-   {h:'출처',f:r=>({'순위격차':'<span class="b b3">순위격차</span>','정체성격차':'<span class="b b4">정체성격차</span>','승리공식격차':'<span class="b b5">승리공식</span>','승리글패턴':'<span class="b b5">승리글패턴</span>','주간재평가':'<span class="b b1">주간재평가</span>','외부벤치마크':'<span class="b b1">외부벤치마크</span>'}[r.출처]||esc(r.출처))},
-   {h:'채널',k:'채널'},
-   {h:'격차(무엇이 부족한가)',f:r=>esc((r.격차요약||'').slice(0,44))},
-   {h:'제안(어떻게 고칠까)',f:r=>esc((r.제안내용||'').slice(0,46))}]);
- })();
+const ROOM={'P5-A':'블로그·자료실','P5-B':'SNS','SYS':'회사 총괄','YT':'유튜브'};
+const cut=r=>{const t=String(r.할일||''),i=t.indexOf(' — ');return i<0?[t,'']:[t.slice(0,i),t.slice(i+3)];};
+const name=r=>{const u=String(r.대상||'').split('|')[1]||'';return u.startsWith('http')?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(cut(r)[0])+'</a>':esc(cut(r)[0]);};
+const AUTO=['post_clicks','page_click_inq','page_visits','blog_home_visits_30d'];
+async function loadTodo(){
+ const q=await sb.from('web_유입_할일').select('id,대상,할일,담당방,기한,지표,상태,판정,판정근거,완료일,우선').limit(500);
+ if(q.error){$('todo').innerHTML='<span class="r">'+esc(q.error.message)+'</span>';$('res').textContent='';return;}
+ const A=q.data||[],today=ymd(new Date()),lim=add(today,14);
+ const open=A.filter(r=>!r.완료일&&!r.판정&&['대기','진행'].includes(r.상태)).sort((a,b)=>String(a.기한).localeCompare(String(b.기한))||(b.우선||0)-(a.우선||0)||a.id-b.id);
+ const now=open.filter(r=>!r.기한||r.기한<=lim).slice(0,10),later=open.filter(r=>!now.includes(r));
+ const done=A.filter(r=>r.완료일&&(r.판정||AUTO.includes(r.지표))).sort((a,b)=>(b.판정?1:0)-(a.판정?1:0)||(b.판정==='올랐다'?1:0)-(a.판정==='올랐다'?1:0)||String(b.완료일).localeCompare(a.완료일));
+ const jd=done.filter(r=>r.판정),up=jd.filter(r=>r.판정==='올랐다'),wait=done.filter(r=>!r.판정),skip=A.filter(r=>!r.완료일&&r.판정);
+ $('k').innerHTML='<div><small>이번 주 할 일</small><b>'+now.length+'건</b><span class="m">'+(now.filter(r=>r.기한<today).length?'기한 지남 '+now.filter(r=>r.기한<today).length+'건':'기한 지난 것 없음')+'</span></div>'
+  +'<div><small>효과가 확인된 일</small><b class="g">'+up.length+' / '+jd.length+'건</b><span class="m">한 뒤 4주를 비교</span></div>'
+  +'<div><small>판정 기다리는 일</small><b>'+wait.length+'건</b><span class="m">'+(wait.length?'가장 빠른 판정 '+md(add(wait.map(r=>r.완료일).sort()[0],29)):'없음')+'</span></div>';
+ const cols=[{h:'번호',c:'n',f:r=>r.id},{h:'할 일',c:'w',f:r=>name(r)},{h:'근거',c:'w m',f:r=>esc(cut(r)[1])},{h:'맡은 곳',c:'n',f:r=>esc(ROOM[r.담당방]||r.담당방||'')},{h:'기한',c:'n',f:r=>r.기한<today?'<span class="c r">'+md(r.기한)+' 지남</span>':md(r.기한)}];
+ $('todo').className='';$('todo').innerHTML=tbl(now,cols)+'<div class="m" style="margin-top:8px">끝낸 일은 채팅에 「할 일 26번 했음」처럼 남기면 그날부터 4주 뒤 자동으로 판정합니다. 매주 월요일 10건이 되도록 채웁니다.</div>';
+ const chip=v=>'<span class="c '+({'올랐다':'g','내렸다':'r'}[v]||'')+'">'+esc(v)+'</span>';
+ $('res').className='';$('res').innerHTML=tbl(done,[{h:'한 일',c:'w',f:r=>name(r)},{h:'한 날',c:'n',f:r=>md(r.완료일)},{h:'앞 4주 → 뒤 4주',c:'w',f:r=>r.판정?esc(r.판정근거||''):'<span class="m">'+md(add(r.완료일,r.지표==='post_clicks'?32:29))+' 판정</span>'},{h:'결과',c:'n',f:r=>r.판정?chip(r.판정):'<span class="c o">기다림</span>'}])
+  +'<div class="m" style="margin-top:8px">2건 이상, 20% 이상 움직였을 때만 「올랐다·내렸다」로 봅니다. 숫자가 작아 참고용이며, 「올랐다」가 나온 방법만 작성 기준 후보로 올립니다.'+(skip.length?' 하지 않고 기한이 지난 일 '+skip.length+'건은 뺐습니다.':'')+'</div>';
+ fold('d-next',later.length+'건',tbl(later,cols));
 }
-load();
+async function loadRest(){
+ const mon=monday(new Date()),d28=new Date(mon);d28.setDate(d28.getDate()-21);
+ const [dr,fb,cnt]=await Promise.all([
+  sb.from('mk_blog_drafts').select('발행일,생성일,채널,핵심키워드,품질지표,상태').not('품질지표','is',null).gte('생성일',d28.toISOString()).order('생성일',{ascending:false}),
+  sb.from('mk_draft_feedback').select('발생일,결함코드,결함분류,상태,재발방지규칙,조치일').order('발생일',{ascending:false}).limit(1000),
+  sb.from('mk_improvement_suggestions').select('*',{count:'exact',head:true}).in('상태',['제안','open','대기','열림'])]);
+ if(dr.error)fold('d-miss','불러오지 못함',esc(dr.error.message));else{
+  const td=ymd(new Date()),miss=(dr.data||[]).filter(r=>r.상태!=='published'&&String(r.발행일||'').slice(0,10)>=td&&!passAll(r));
+  fold('d-miss',miss.length+'편',tbl(miss,[{h:'발행 예정',c:'n',f:r=>md(r.발행일)},{h:'블로그',c:'n',f:r=>esc(r.채널)},{h:'키워드',c:'w',f:r=>esc(r.핵심키워드)},{h:'모자란 것',c:'w',f:r=>gate(r).filter(g=>g.ok===false).map(g=>esc(g.n+' '+g.t)).join(' · ')}]));
+  const W=[];for(let i=0;i<4;i++){const m=new Date(mon);m.setDate(m.getDate()-7*i);const k=ymd(m),L=(dr.data||[]).filter(r=>ymd(monday(new Date(r.생성일)))===k),ch=L.map(r=>(r.품질지표||{}).공백제외||0).filter(Boolean);W.push({l:wkLabel(m),n:L.length,p:L.filter(passAll).length,c:ch.length?Math.round(ch.reduce((a,b)=>a+b,0)/ch.length):0});}
+  fold('d-wk','4주',tbl(W,[{h:'작성 주',c:'n',f:r=>r.l},{h:'편수',c:'n',f:r=>r.n},{h:'기준 통과',c:'n',f:r=>r.n?r.p+'편 ('+Math.round(100*r.p/r.n)+'%)':'—'},{h:'평균 글자 수',c:'n',f:r=>r.c?r.c.toLocaleString():'—'}]));}
+ if(fb.error)fold('d-fb','불러오지 못함',esc(fb.error.message));else{
+  const G={};(fb.data||[]).filter(f=>['open','재발'].includes(f.상태)).forEach(f=>{const g=G[f.결함코드]=G[f.결함코드]||{k:f.결함코드,n:0,d:f.발생일,b:f.결함분류,r:f.재발방지규칙};g.n++;});
+  const L=Object.values(G).sort((a,b)=>b.n-a.n||String(b.d).localeCompare(a.d)),t=L.reduce((a,x)=>a+x.n,0);
+  fold('d-fb',L.length+'가지 · 남은 기록 '+t+'건'+(L.length?' · 마지막 '+md(L.map(x=>x.d).sort().pop()):''),tbl(L,[{h:'종류',c:'n',f:r=>esc(r.b)},{h:'막는 규칙',c:'w',f:r=>esc(String(r.r||'').slice(0,140))},{h:'횟수',c:'n',f:r=>r.n},{h:'마지막',c:'n',f:r=>md(r.d)}]));}
+ fold('d-old',cnt.error?'불러오지 못함':(cnt.count||0).toLocaleString()+'건 · 보관만 합니다');
+}
+let oldOn=false;$('d-old').addEventListener('toggle',async function(){if(!this.open||oldOn)return;oldOn=true;
+ const q=await sb.from('mk_improvement_suggestions').select('제안일,출처,채널,격차요약').in('상태',['제안','open','대기','열림']).order('제안일',{ascending:false}).limit(30);
+ this.lastElementChild.innerHTML=q.error?esc(q.error.message):'<div class="m">최근 30건만 보여 줍니다. 여기에는 지금 쓰지 않는 방법(글 다시 쓰기·제목 바꾸기)이 섞여 있어 그대로 따르지 않습니다.</div>'+tbl(q.data||[],[{h:'날짜',c:'n',f:r=>md(r.제안일)},{h:'종류',c:'n',f:r=>esc(r.출처)},{h:'블로그',c:'n',f:r=>esc(r.채널)},{h:'내용',c:'w',f:r=>esc(r.격차요약)}]);});
+async function loadSys(){
+ const [a,b]=await Promise.all([sb.rpc('rpc_feedback_reconcile'),sb.rpc('rpc_funnel_reconcile')]);
+ const S={GREEN:['g','정상'],AMBER:['o','확인'],RED:['r','고칠 것']},rows=[];
+ const F={'①피드백정합':'실수 기록','②역제안정합':'제안 기록','③순위정합':'순위 측정','④슬롯매출정합':'성과 연결','⑤라이브보완':'발행 글 기준 미달'};
+ Object.keys(F).forEach(k=>{const o=(a.data||{})[k];if(o)rows.push([F[k],o.신호,o.조치&&o.조치!=='-'?o.조치:'']);});
+ [['UTM미부착','꼬리표 없는 링크'],['문의귀속','문의 유입 경로'],['D7공백','7일째 순위 빈칸'],['포트폴리오URL없음','주소 없는 실적'],['채널카드대기','보내지 않은 채널 소식'],['쓰레드미기입','쓰레드 미기입']].forEach(x=>{const o=(b.data||{})[x[0]];if(o)rows.push([x[1],o.신호,o.값!=null?o.값+'건':(o.귀속!=null?o.귀속+' / '+o.문의:'')]);});
+ const bad=rows.filter(r=>r[1]!=='GREEN'&&S[r[1]]);
+ fold('d-sys',(a.error||b.error)?'일부를 불러오지 못함':(bad.length?'확인할 것 '+bad.length+'가지':'모두 정상'),tbl(rows,[{h:'항목',c:'n',f:r=>esc(r[0])},{h:'상태',c:'n',f:r=>'<span class="c '+(S[r[1]]||[''])[0]+'">'+(S[r[1]]||['','참고'])[1]+'</span>'},{h:'내용',c:'w',f:r=>esc(r[2])}]));
+}
+(async function(){
+ const {data}=await sb.auth.getSession();
+ if(!data||!data.session){document.body.innerHTML='<p style="padding:40px;font-size:14px">로그인이 필요합니다. <a href="admin.html">관리자에서 로그인</a>한 뒤 다시 열어 주세요.</p>';return;}
+ loadTodo();loadRest();loadSys();
+})();
 </script>
 </body>
 </html>

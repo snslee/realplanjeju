@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>리얼플랜제주 마케팅 운영 v1.85.0</title><style>.rp-off{display:none!important}
+<title>리얼플랜제주 마케팅 운영 v1.86.0</title><style>.rp-off{display:none!important}
 .csc-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.csc-kpi div,.csc-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:13px 16px}.csc-kpi span{display:block;font-size:.85rem;color:#64748b}.csc-kpi b{font-size:1.45rem;color:#1e293b}
 .csc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.csc-tabs button{padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#475569;font-size:.9rem;font-weight:600;cursor:pointer}.csc-tabs .on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
 .csc-alert{background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:11px 15px;margin-bottom:12px;font-size:.9rem}.csc-alert a,.csc-top a{color:#2563eb;white-space:nowrap}
@@ -1311,10 +1311,9 @@ function loadChannelAll(){try{loadChannelRules()}catch(e){};loadChannelAlgo();lo
     </div>
   <div class="tab-panel" id="t12">
       <div style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-        <div><h2 style="font-size:1.2rem;font-weight:700">🔧 피드백·보완</h2><p style="font-size:.82rem;color:#64748b;margin-top:2px">글별 채점 · 결함 장부 · 보완 이행 · 매출 키워드 · 역제안</p></div>
+        <div><h2 style="font-size:1.2rem;font-weight:700">🔧 피드백·보완</h2><p style="font-size:.82rem;color:#64748b;margin-top:2px">이번 주에 고칠 것과, 고친 일의 4주 뒤 효과</p></div>
         <a href="/blog.html" target="_blank" class="filter-btn" style="text-decoration:none">↗ 새 창</a>
       </div>
-      <div id="funnel-recon" style="margin:0 0 10px"></div>
       <iframe id="fb-frame" style="width:100%;height:calc(100vh - 220px);border:1px solid #e2e8f0;border-radius:12px;background:#fff"></iframe>
     </div>
   </main>
@@ -5301,7 +5300,7 @@ document.addEventListener('change',function(e){
 'use strict';
 if(window.__rpMenuV2)return;
 window.__rpMenuV2='v1.35.1';
-var VER='v1.85.0'; /* v1.85.0 순위·클릭 진단 정리(RP-T5-V2) · v1.84.0 고객소통 댓글 답하기(RP-CS-V3) · v1.82.0 유튜브 운영 탭 5개 재편(yt-roadmap.js RP-YT5) · v1.81.0 유튜브 운영 「다음 편」 · v1.80.0 유튜브 운영 ③ 검증된 것 · v1.79.0 뒤쪽 불러오기에도 같은 수리 · v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
+var VER='v1.86.0'; /* v1.86.0 피드백·보완 = 이번 주 할 일·4주 뒤 판정(blog.html RP-FB-V2) · v1.85.0 순위·클릭 진단 정리(RP-T5-V2) · v1.84.0 고객소통 댓글 답하기(RP-CS-V3) · v1.82.0 유튜브 운영 탭 5개 재편(yt-roadmap.js RP-YT5) · v1.81.0 유튜브 운영 「다음 편」 · v1.80.0 유튜브 운영 ③ 검증된 것 · v1.79.0 뒤쪽 불러오기에도 같은 수리 · v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
 function $(id){return document.getElementById(id);}
 function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function warn(tag,e){try{console.warn('[menu-v2]',tag,e&&e.message?e.message:e);}catch(_){}}
@@ -5684,8 +5683,9 @@ async function cnt(q){try{var r=await q;return r&&typeof r.count==='number'?r.co
 var ST={
   t5:async function(){var a=await cnt(sb.from('mk_blog_publish_log').select('*',{count:'exact',head:true}).eq('진입판정','측정중'));var r=await one(sb.from('mk_blog_publish_log').select('현재순위_측정일').order('현재순위_측정일',{ascending:false,nullsFirst:false}).limit(1));
     var d=r?daysAgo(r.현재순위_측정일):null;return [chipLv(d==null||d>2?'bad':'ok','현재 순위 측정 '+(r?String(r.현재순위_측정일).slice(5):'없음')),chipLv(a>100?'wn':'ok','D+N 측정중 '+(a||0)+'건'),chipLv('ok','네이버 순위 자 = SERP 실측')];},
-  t12:async function(){var a=await cnt(sb.from('mk_improvement_suggestions').select('*',{count:'exact',head:true}).in('상태',['제안','open','열림','대기']));var b=await cnt(sb.from('mk_draft_feedback').select('*',{count:'exact',head:true}).in('상태',['open','재발']));
-    return [chipLv(a>100?'bad':a>20?'wn':'ok','미처리 개선 제안 '+(a||0)+'건'),chipLv(b>10?'wn':'ok','피드백 미해결·재발 '+(b||0)+'건'),'<span class="mv2-mut">개선 제안 상태값이 제안·open·열림·대기로 섞여 있습니다</span>'];},
+  t12:async function(){var r=await sb.from('web_유입_할일').select('기한,판정,완료일,상태').limit(500);if(r.error)return [chipLv('bad','할 일을 읽지 못함')];
+    var t=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),o=(r.data||[]).filter(function(x){return !x.완료일&&!x.판정&&(x.상태==='대기'||x.상태==='진행');}),l=o.filter(function(x){return x.기한&&x.기한<t;}).length;
+    return [chipLv('ok','열린 할 일 '+o.length+'건'),chipLv(l?'wn':'ok','기한 지남 '+l+'건')];},
   t8:async function(){var a=await one(sb.from('mk_inflow_keywords').select('생성일').eq('출처','creator_advisor').order('생성일',{ascending:false}).limit(1));var b=await one(sb.from('mk_top_posts').select('측정월').order('측정월',{ascending:false}).limit(1));var c=await one(sb.from('mk_revenue_keywords').select('수정일').order('수정일',{ascending:false}).limit(1));
     var da=a?daysAgo(a.생성일):null,lm=lastMonths(1)[0],bm=b?String(b.측정월).slice(0,7):null;
     return [chipLv(c&&daysAgo(c.수정일)<=7?'ok':'wn','매출 키워드 갱신 '+(c?String(c.수정일).slice(5,10):'없음')),chipLv(da==null||da>14?'bad':'ok','네이버 실검색어 TOP 수집 '+(a?String(a.생성일).slice(5,10):'없음')+(da!=null?' ('+da+'일 전)':'')),chipLv(bm&&bm>=lm?'ok':'bad','상위 글 마지막 월 '+(bm||'없음'))];},
@@ -9364,6 +9364,6 @@ try{var mo=new MutationObserver(function(){var t8=document.querySelector('.nav-i
 </script>
 <script src="/admin/yt-roadmap.js?v=20261223h" defer></script>
 <script src="/admin/rp-yt-ops.js?v=20261223a" defer></script>
-<script src="/admin/rp-blog-stats.js?v=20261223e" defer></script>
+<script src="/admin/rp-blog-stats.js?v=20261224a" defer></script>
 </body>
 </html>

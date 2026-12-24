@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>리얼플랜제주 마케팅 운영 v1.84.0</title><style>.rp-off{display:none!important}
+<title>리얼플랜제주 마케팅 운영 v1.85.0</title><style>.rp-off{display:none!important}
 .csc-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.csc-kpi div,.csc-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:13px 16px}.csc-kpi span{display:block;font-size:.85rem;color:#64748b}.csc-kpi b{font-size:1.45rem;color:#1e293b}
 .csc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.csc-tabs button{padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#475569;font-size:.9rem;font-weight:600;cursor:pointer}.csc-tabs .on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
 .csc-alert{background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:11px 15px;margin-bottom:12px;font-size:.9rem}.csc-alert a,.csc-top a{color:#2563eb;white-space:nowrap}
@@ -760,21 +760,8 @@ html #t14 details.mv-old>summary{font-size:14px}
         <button onclick="loadRankEntries()" class="filter-btn active" style="border-radius:8px">🔄 새로고침</button>
       </div>
       
-      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px 16px;margin-bottom:18px" data-sec="🎯 성과 진단">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-          <div><div style="font-weight:800;font-size:1.02rem">🎯 채널 성과 진단</div><div style="font-size:.78rem;color:#166534">우리 글 <b>D+7 시점</b> 실성과 (mk_blog_publish_log 실시간 집계) · <span style="color:#b45309">「현재 순위」가 아닙니다 — 지금 1페이지 글 수는 피드백·보완 탭</span></div></div>
-          <button class="filter-btn" onclick="loadChannelDiagnosis()">🔄</button>
-        </div>
-        <div style="background:#fff;border:0.5px solid #bbf7d0;border-radius:10px;padding:10px 12px;margin-bottom:12px">
-          <div style="font-size:.74rem;color:#64748b;margin-bottom:8px">데이터 파이프라인 (E2E 연결 — 끊김 없음)</div>
-          <div id="cd-pipeline" style="display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:.74rem"></div>
-        </div>
-        <div style="font-weight:700;font-size:.82rem;color:#166534;margin:4px 0 6px">📗 네이버 채널 <span style="font-weight:500;font-size:.7rem;color:#94a3b8">· 네이버 검색 순위 (핵심키워드 기준)</span></div>
-        <div id="cd-naver" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px"></div>
-        <div style="font-weight:700;font-size:.82rem;color:#9a3412;margin:4px 0 6px">📙 티스토리 채널 <span style="font-weight:500;font-size:.7rem;color:#94a3b8">· <b style="color:#b45309">D+N 추적기가 네이버 검색만 봅니다</b> — 티스토리 D+7은 아직 측정 배선이 없습니다(네이버 검색으로 잘못 잰 54건은 2026-08-18 초기화)</span></div>
-        <div id="cd-tistory" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px"></div>
-        <div id="cd-weak" style="font-size:.8rem;color:#334155;background:#fff;border:0.5px solid #bbf7d0;border-radius:8px;padding:10px 12px;line-height:1.6"></div>
-      </div>
+      <div id="rp5"></div>
+      <details class="rp5-d"><summary>잘된 글 모음 <span>역대 상위노출 글 — 쓰기 전에 참고</span></summary>
       <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;margin-bottom:18px" data-sec="🏆 명예의전당">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
           <div><div style="font-weight:800;font-size:1.02rem">🏆 상위노출 명예의전당</div><div style="font-size:.78rem;color:#92400e">mk_winning_posts · 역대 상위노출 글 학습 코퍼스</div></div>
@@ -790,7 +777,8 @@ html #t14 details.mv-old>summary{font-size:14px}
         <div id="winning-pager" style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:12px 0"></div>
         <div id="winning-reader" style="margin-top:12px"></div>
       </div>
-      <div style="font-weight:700;font-size:.95rem;margin:0 0 8px;color:#334155">📊 D+N 순위 추적 로그</div>
+      </details>
+      <details class="rp5-d"><summary>발행 뒤 순위 기록 <span>7·14·30·90일째 · 월별</span></summary>
       <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><button class="btn-sm btn-copy" onclick="rankMonthNav(-1)">‹ 이전달</button><button class="btn-sm btn-copy" onclick="rankMonthNav(0)">오늘</button><button class="btn-sm btn-copy" onclick="rankMonthNav(1)">다음달 ›</button><span id="rank-month-label" style="font-weight:700;margin-left:8px;font-size:.9rem;color:#334155"></span></div>
       <div class="filter-bar" id="rank-filters">
         <button class="filter-btn active" onclick="filterRank('all',this)">전체</button>
@@ -804,6 +792,7 @@ html #t14 details.mv-old>summary{font-size:14px}
         <tbody id="rank-body"><tr><td colspan="9" class="loading">로딩 중...</td></tr></tbody></table>
         <div id="rank-pager" style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding:12px"></div>
       </div></div>
+      </details>
     </div>
     <div class="tab-panel" id="t6">
       <div style="margin-bottom:16px"><h2 style="font-size:1.2rem;font-weight:700">🎨 작성 가이드</h2><p style="font-size:.82rem;color:#64748b;margin-top:2px">채널 역할 · SEO·GEO·AEO 3축 · 상위노출 알고리즘 · 엔진/스킬 맵 · 6채널 톤 · 공통 SEO — 작성 전 기준</p></div>
@@ -1595,9 +1584,9 @@ async function loadCTR(){
   var mult=function(a){var e=sum(a,'기대클릭');return e?(sum(a,'클릭')/e).toFixed(2):'-';};
   var fix=rows.filter(function(r){return /^(A|B) /.test(r.진단||'');});
   var anchors=sum(rows,'앵커_url수');
-  kpi.innerHTML=ctrTile('대장 안 달성배수',mult(inLedger),'#16a34a',inLedger.length+'개 글')
-    +ctrTile('옛 글 달성배수',mult(old),'#334155',old.length+'개 글')
-    +ctrTile('손질 확정(A·B)',fix.length+'건','#dc2626','손실 '+sum(fix,'손실클릭').toFixed(1)+'클릭/90일')
+  kpi.innerHTML=ctrTile('새 글 · 기대 대비 클릭',mult(inLedger),'#16a34a',inLedger.length+'개 글')
+    +ctrTile('옛 글 · 기대 대비 클릭',mult(old),'#334155',old.length+'개 글')
+    +ctrTile('먼저 손볼 글',fix.length+'편','#dc2626','놓친 클릭 약 '+Math.round(sum(fix,'손실클릭'))+'회/90일')
     +ctrTile('흡수한 앵커 URL',anchors+'건','#2563eb','합치기 전엔 클릭 0으로 잡혔다');
   var show=rows.filter(function(r){return /^(A|B|C|D) /.test(r.진단||'');})
               .sort(function(a,b){return num(b.손실클릭)-num(a.손실클릭);});
@@ -5312,7 +5301,7 @@ document.addEventListener('change',function(e){
 'use strict';
 if(window.__rpMenuV2)return;
 window.__rpMenuV2='v1.35.1';
-var VER='v1.84.0'; /* v1.84.0 고객소통 댓글 답하기(RP-CS-V3) · v1.82.0 유튜브 운영 탭 5개 재편(yt-roadmap.js RP-YT5) · v1.81.0 유튜브 운영 「다음 편」 · v1.80.0 유튜브 운영 ③ 검증된 것 · v1.79.0 뒤쪽 불러오기에도 같은 수리 · v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
+var VER='v1.85.0'; /* v1.85.0 순위·클릭 진단 정리(RP-T5-V2) · v1.84.0 고객소통 댓글 답하기(RP-CS-V3) · v1.82.0 유튜브 운영 탭 5개 재편(yt-roadmap.js RP-YT5) · v1.81.0 유튜브 운영 「다음 편」 · v1.80.0 유튜브 운영 ③ 검증된 것 · v1.79.0 뒤쪽 불러오기에도 같은 수리 · v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
 function $(id){return document.getElementById(id);}
 function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function warn(tag,e){try{console.warn('[menu-v2]',tag,e&&e.message?e.message:e);}catch(_){}}
@@ -5366,7 +5355,7 @@ var T5SUB='entry',ctrLoaded=false;
 function buildT5(){
   var p=$('t5'),q=$('tctr');if(!p||!q)return false;
   var hdr=p.firstElementChild;
-  safe('t5hdr',function(){var h=hdr.querySelector('h2');if(h)h.textContent='🏆 순위·클릭 진단';var d=hdr.querySelector('p');if(d)d.textContent='진입 현황(D+7~90) · 클릭(CTR) · 색인 — 한 곳에서 봅니다';
+  safe('t5hdr',function(){var h=hdr.querySelector('h2');if(h)h.textContent='🏆 순위·클릭 진단';var d=hdr.querySelector('p');if(d)d.textContent='무엇이 되고 무엇이 안 되는지 — 지금 순위 · 눌리는 글 · 색인';
     var btn=hdr.querySelector('button');if(btn){btn.setAttribute('onclick','');btn.onclick=function(){mv2T5Refresh();};}});
   var entry=document.createElement('div');entry.id='t5-entry';
   var ctr=document.createElement('div');ctr.id='t5-ctr';ctr.style.display='none';
@@ -5376,7 +5365,7 @@ function buildT5(){
   p.querySelectorAll(':scope > .sec-nav').forEach(function(n){n.remove();});
   entry.querySelectorAll('.sec-off').forEach(function(n){n.classList.remove('sec-off');});
   var bar=document.createElement('div');bar.className='mv2-sub';bar.id='t5-subbar';
-  bar.innerHTML='<button class="filter-btn active" data-s="entry">📅 진입 현황</button><button class="filter-btn" data-s="ctr">📉 클릭(CTR)</button><button class="filter-btn" data-s="idx">🔎 색인</button>';
+  bar.innerHTML='<button class="filter-btn active" data-s="entry">📅 한눈에 보기</button><button class="filter-btn" data-s="ctr">📉 클릭 놓친 글</button><button class="filter-btn" data-s="idx">🔎 색인</button>';
   bar.querySelectorAll('button').forEach(function(b){b.onclick=function(){t5Sub(b.getAttribute('data-s'));};});
   p.appendChild(bar);p.appendChild(entry);p.appendChild(ctr);p.appendChild(idx);
   /* tctr 내용 옮기기: 설명·KPI·목록 → 클릭 / 색인 제목·설명·표 → 색인 */
@@ -5384,7 +5373,7 @@ function buildT5(){
   var desc=qhdr&&qhdr.querySelector('p');
   if(desc){var dd=document.createElement('p');dd.className='mv2-note';dd.innerHTML=desc.innerHTML;ctr.appendChild(dd);}
   var guard=document.createElement('div');guard.className='mv2-note';guard.id='ctr-guard-note';
-  guard.innerHTML='🛑 <b>4~10위 글은 제목을 바꾸지 않습니다</b>(realplan-blog TITLE §0-5-2). 이 구간에서 「제목 손질」로 진단된 행은 <b>본문·스니펫 보강</b>으로 바꿔 표시합니다. 오른쪽 끝 <b>리라이트</b> 칸이 「미편입」이면 대기열에 아직 안 들어간 글입니다. <span id="ctr-guard-cnt"></span>';
+  guard.innerHTML='🛑 <b>10위 안 글은 제목을 바꾸지 않습니다.</b> 첫 문장과 요약만 보강합니다. <span id="ctr-guard-cnt"></span>';
   ctr.appendChild(guard);
   var toIdx=false;
   qk.slice(1).forEach(function(c){if(c.tagName==='H3')toIdx=true;(toIdx?idx:ctr).appendChild(c);});
@@ -5399,7 +5388,7 @@ function t5Sub(s){
   if((s==='ctr'||s==='idx')&&!ctrLoaded){ctrLoaded=true;if(typeof window.loadCTR==='function')window.loadCTR();}
 }
 window.mv2T5Sub=t5Sub;
-window.mv2T5Refresh=function(){if(T5SUB==='entry'){if(window.loadRankEntries)window.loadRankEntries();if(window.loadWinning)window.loadWinning();if(window.loadChannelDiagnosis)window.loadChannelDiagnosis();}else if(window.loadCTR)window.loadCTR();};
+window.mv2T5Refresh=function(){if(T5SUB==='entry'){if(window.loadRankEntries)window.loadRankEntries();if(window.loadWinning)window.loadWinning();if(window.rp5Load)window.rp5Load(true);}else if(window.loadCTR)window.loadCTR();};
 
 /* D7 티스토리 카드 — 구글 순위는 참고치. 약세 문구는 네이버만으로 판정 */
 async function fixD7(){
@@ -5429,28 +5418,13 @@ async function fixD7(){
 async function fixCTR(){
   var box=$('ctr-list');if(!box)return;
   var tb=box.querySelector('table');if(!tb||tb.getAttribute('data-mv2'))return;tb.setAttribute('data-mv2','1');
-  var head=tb.querySelector('thead tr');if(head){var th=document.createElement('th');th.style.padding='8px';th.textContent='리라이트';head.appendChild(th);}
-  var rows=[].slice.call(tb.querySelectorAll('tbody tr'));var urls=[];var guarded=0;
+  var rows=[].slice.call(tb.querySelectorAll('tbody tr'));var guarded=0;
   rows.forEach(function(tr){
-    var td=tr.children;var a=td[0]&&td[0].querySelector('a');var u=a?a.getAttribute('href'):'';tr.setAttribute('data-url',u);if(u)urls.push(u);
-    var rank=parseFloat((td[4]&&td[4].textContent)||'');var diag=(td[9]&&td[9].textContent)||'';tr.setAttribute('data-diag',diag.slice(0,1));
-    if(rank>0&&rank<=10&&/제목\s*손질/.test(diag)){guarded++;
-      td[9].innerHTML='<b style="color:#b45309">본문·스니펫 보강</b> — 4~10위 제목 변경 금지<div style="color:#94a3b8;margin-top:2px">원래 진단: '+E(diag)+'</div>';
-      tr.style.background='#fffbeb';}
-  });
-  var st={};
-  if(urls.length){try{var r=await sb.from('v_rewrite_queue').select('외부_url,진행,순위').in('외부_url',urls);(r.data||[]).forEach(function(x){st[x.외부_url]=x;});}catch(e){warn('rwq',e);}}
-  var notIn=0;
-  rows.forEach(function(tr){
-    var td=document.createElement('td');td.style.cssText='padding:8px;white-space:nowrap;font-size:.72rem';
-    var u=tr.getAttribute('data-url'),q=st[u],act=/[ABD]/.test(tr.getAttribute('data-diag')||'');
-    if(q)td.innerHTML='<span class="mv2-chip mv2-ok">'+E(q.진행||'대기열')+'</span>';
-    else if(act){notIn++;td.innerHTML='<span class="mv2-chip mv2-bad">미편입</span>';}
-    else td.innerHTML='<span class="mv2-mut">-</span>';
-    tr.appendChild(td);
+    var td=tr.children;var rank=parseFloat((td[4]&&td[4].textContent)||'');var diag=(td[9]&&td[9].textContent)||'';
+    if(rank>0&&rank<=10&&/제목\s*손질/.test(diag)){guarded++;td[9].innerHTML='<b style="color:#b45309">첫 문장·요약 보강</b>';tr.style.background='#fffbeb';}
   });
   var g=$('ctr-guard-cnt');
-  if(g)g.innerHTML='<br>이번 목록: 제목 대신 본문 보강으로 바꾼 행 <b>'+guarded+'</b> · 대기열 미편입 <b style="color:#b91c1c">'+notIn+'</b>';
+  if(g)g.innerHTML='이번 목록에서 보강할 글 <b>'+guarded+'편</b>';
   try{var bz=await sb.from('v_ctr_diagnosis').select('기대클릭').not('기대클릭','is',null).limit(1);
     if(g&&!(bz.data||[]).length)g.innerHTML+='<br><b style="color:#b91c1c">⚠️ 기대 CTR 기준표를 읽지 못해 A·B·C·E 판정이 전부 빠져 있습니다</b> — 기준표(mk_ctr_baseline) 읽기 권한 수리가 필요합니다. 지금 보이는 목록은 D(순위 11위↓)만입니다.';}catch(e){warn('base',e);}
 }
@@ -9337,6 +9311,57 @@ try{var mo=new MutationObserver(function(){var t8=document.querySelector('.nav-i
 
 
 
+<script>
+/* RP-T5-V2 v1.85.0 · 2026-12-24 SYS (대표 승인 20:51) 순위·클릭 진단 「한눈에 보기」 — 읽기만: rpc_blog_stats_dashboard · v_ctr_diagnosis. 채널 성과 진단(7일째 누적 77%·우수/약세) 칸을 대신한다 */
+(function(){
+  var got=0,busy=false;
+  function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function N(v){return v==null||v===''?'—':Number(v).toLocaleString('ko-KR');}
+  function css(){if(document.getElementById('rp5-css'))return;var s=document.createElement('style');s.id='rp5-css';
+    s.textContent='#rp5{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin-bottom:14px;color:#1f2a3d;font-size:14px;line-height:1.6}'
+    +'#rp5 .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}#rp5 .k>div{border:1px solid #e2e8f0;background:#f8fafc;border-radius:10px;padding:12px 14px}#rp5 .k small{display:block;font-size:13px;color:#475569}#rp5 .k b.v{display:block;font-size:27px;line-height:1.3;font-weight:700}#rp5 .r{color:#b91c1c}#rp5 .o{color:#b45309}#rp5 .m{color:#64748b;font-size:13px}'
+    +'#rp5 h3{font-size:16px;font-weight:700;margin:20px 0 6px}#rp5 .bar{display:flex;height:22px;border-radius:6px;overflow:hidden}#rp5 .bar i{display:block}#rp5 .lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px}#rp5 .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}'
+    +'#rp5 .tw{overflow-x:auto}#rp5 table{width:100%;border-collapse:collapse;font-size:14px}#rp5 th{font-size:13px;color:#475569;text-align:right;padding:8px;border-bottom:2px solid #e2e8f0;white-space:nowrap}#rp5 td{padding:8px;border-bottom:1px solid #eef2f7;text-align:right;white-space:nowrap}#rp5 .l{text-align:left}#rp5 td.w{white-space:normal;min-width:240px}#rp5 a{color:#1d4ed8;text-decoration:none}'
+    +'#rp5 .b{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 14px;font-size:13px;color:#334155;cursor:pointer;margin:10px 8px 0 0}'
+    +'.rp5-d{border:1px solid #e2e8f0;border-radius:10px;background:#fff;margin-bottom:12px;padding:0 14px}.rp5-d>summary{padding:12px 0;font-size:15px;font-weight:700;color:#334155;cursor:pointer}.rp5-d>summary span{font-size:13px;font-weight:500;color:#64748b;margin-left:6px}.rp5-d[open]{padding-bottom:14px}';
+    document.head.appendChild(s);}
+  function paint(D,A,err){
+    var h=document.getElementById('rp5');if(!h)return;
+    var K=D.kpi||{},RC=D['순위구간_채널']||{},S=D['d7분리']||[],V=D['판정수']||{},o='';
+    var names=['블A','블B','블C'],d7=function(c){return S.filter(function(x){return x['채널']===c+'네이버';})[0]||{};};
+    var p=0,n=0,line=names.map(function(c){var x=d7(c),a=Number(x['최근_p1'])||0,b=Number(x['최근_편'])||0;p+=a;n+=b;return '<span'+(b>=5&&a===0?' class="r" style="font-weight:700"':'')+'>'+c+' '+a+'/'+b+'</span>';}).join(' · ');
+    var lost=0;A.forEach(function(x){lost+=Number(x['손실클릭'])||0;});
+    o+='<div class="k"><div><small>지금 네이버 1페이지</small><b class="v r">'+N(K['고정_1페이지'])+'개</b><span class="m">'+N(K['고정_전체'])+'개 키워드 중 · '+names.map(function(c){return c+' '+N((RC[c+'네이버']||{}).p1);}).join(' · ')+'</span></div>'
+      +'<div><small>최근 28일 새 글 · 7일째 1페이지</small><b class="v">'+p+' / '+n+'편</b><span class="m">'+line+'</span></div>'
+      +'<div><small>놓친 클릭 (구글 · 90일)</small><b class="v o">'+(err?'—':'약 '+N(Math.round(lost))+'회')+'</b><span class="m">'+(err?'불러오지 못함':'티스토리 '+A.length+'편에서')+'</span></div></div>'
+      +'<div class="m" style="margin-top:8px">순위 측정일 '+E(K['순위_측정일'])+' · 계산 '+E(D['계산시각'])+'</div>';
+    var G=[['주력','#15803d','문의·방문을 만드는 글'],['육성','#2563eb','노출은 있고 키울 글'],['점검','#d97706','밀렸거나 확인할 글'],['교체','#b91c1c','반응이 없는 글'],['대기','#94a3b8','발행 30일 안'],['미측정','#cbd5e1','순위 추적이 끝난 글']],T=0;
+    G.forEach(function(g){T+=Number(V[g[0]])||0;});
+    o+='<h3>글 '+N(T)+'편 판정</h3><div class="bar">'+G.map(function(g){return '<i title="'+g[0]+' '+N(V[g[0]]||0)+'" style="background:'+g[1]+';flex:'+(Number(V[g[0]])||0)+'"></i>';}).join('')+'</div><div class="lg">'+G.map(function(g){return '<span><i style="background:'+g[1]+'"></i><b>'+g[0]+' '+N(V[g[0]]||0)+'</b> <span class="m">'+g[2]+'</span></span>';}).join('')+'</div>';
+    o+='<h3>먼저 손볼 글</h3>';
+    if(err)o+='<div class="r">목록을 불러오지 못했습니다: '+E(err)+'</div>';
+    else if(!A.length)o+='<div class="m">지금 손볼 글이 없습니다.</div>';
+    else o+='<div class="tw"><table><tr><th class="l">글</th><th class="l">블로그</th><th>노출</th><th>클릭</th><th>구글 순위</th><th>놓친 클릭</th><th class="l">할 일</th></tr>'+A.slice(0,5).map(function(x){return '<tr><td class="l w"><a href="'+E(x['외부_url'])+'" target="_blank" rel="noopener">'+E(x['제목']||'(제목 미상)')+'</a></td><td class="l">'+E(String(x['채널']||'').replace('티스토리',''))+'</td><td>'+N(x['노출'])+'</td><td>'+N(x['클릭'])+'</td><td>'+E(x['평균순위'])+'</td><td><b>'+N(Math.round(Number(x['손실클릭'])||0))+'</b></td><td class="l">'+(Number(x['평균순위'])<=10?'첫 문장·요약 보강':'제목·첫 문장 보강')+'</td></tr>';}).join('')+'</table></div><div class="m" style="margin-top:6px">놓친 클릭 = 그 순위에서 보통 나오는 클릭 수보다 덜 눌린 횟수. 10위 안 글은 제목을 바꾸지 않습니다.</div>';
+    o+='<button class="b" data-go="ctr">손볼 글 전체 보기</button><button class="b" data-go="t1">글별 성적은 통계 대시보드에서</button>';
+    h.innerHTML=o;
+    h.querySelector('[data-go="ctr"]').onclick=function(){if(window.mv2T5Sub)window.mv2T5Sub('ctr');};
+    h.querySelector('[data-go="t1"]').onclick=function(){var e=document.querySelector('.nav-item[onclick*="\'t1\'"]');if(e)e.click();};
+  }
+  window.rp5Load=async function(force){
+    var h=document.getElementById('rp5');if(!h||busy)return;if(!force&&Date.now()-got<300000)return;
+    css();busy=true;if(!got)h.innerHTML='<div class="m">불러오는 중…</div>';
+    try{var r=await Promise.all([sb.rpc('rpc_blog_stats_dashboard'),sb.from('v_ctr_diagnosis').select('채널,제목,외부_url,노출,클릭,평균순위,손실클릭,진단')]);
+      if(r[0].error)throw r[0].error;
+      var A=(r[1].data||[]).filter(function(x){return /^[AB] /.test(x['진단']||'');}).sort(function(a,b){return Number(b['손실클릭'])-Number(a['손실클릭']);});
+      paint(r[0].data||{},A,r[1].error?r[1].error.message:null);got=Date.now();
+    }catch(e){h.innerHTML='<div class="r">자료를 불러오지 못했습니다: '+E(e.message||e)+'</div>';}
+    busy=false;
+  };
+  css();
+  function hook(){var p=document.getElementById('t5');if(!p)return;var f=function(){if(p.classList.contains('active'))window.rp5Load();};new MutationObserver(f).observe(p,{attributes:true,attributeFilter:['class']});f();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else hook();
+})();
+</script>
 <script src="/admin/yt-roadmap.js?v=20261223h" defer></script>
 <script src="/admin/rp-yt-ops.js?v=20261223a" defer></script>
 <script src="/admin/rp-blog-stats.js?v=20261223e" defer></script>

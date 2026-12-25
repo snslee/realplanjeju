@@ -492,7 +492,7 @@ html #t14 details.mv-old>summary{font-size:14px}
       <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
         <div>
           <h2 style="font-size:1.2rem;font-weight:700">📮 고객소통</h2>
-          <p style="font-size:.85rem;color:#64748b;margin-top:4px">답을 기다리는 댓글을 여기서 바로 답합니다. 인스타 · 쓰레드 · 유튜브 · 티스토리</p>
+          <p style="font-size:.85rem;color:#64748b;margin-top:4px">답을 기다리는 댓글을 여기서 바로 답합니다. 인스타 · 페이스북 · 쓰레드 · 유튜브 · 티스토리</p>
         </div>
         <button onclick="loadCS()" style="padding:7px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:.85rem;cursor:pointer">새로고침</button>
       </div>
@@ -1651,6 +1651,7 @@ async function loadIndexNow(ibox){
 /* RP-CS-V3 v1.84.0 · 2026-12-24 고객소통 = 댓글 답하기(대표 A안: 관리자만 · 확인 1번). 읽기 rpc_cs_comment_list · 쓰기 rpc_cs_comment_act · 지식인은 v_cs_inbox */
 var CSC={tab:'q',open:[],closed:[]};
 var CSC_ACC={co:'회사 @realplan_travel',ceo:'대표 @snslee',yt:'리얼플랜여행',blA:'블A',blB:'블B',blC:'블C'};
+function cscAcc(r){return r.p==='페북'?'회사 페이지':(CSC_ACC[r.acc]||r.acc||'');} /* v1.94.2 페이스북 회사 페이지 댓글(대표 승인 12/25) */
 function cscTab(r){return (r.kind==='질문'||r.kind==='지적')?'q':(r.kind==='논쟁'?'h':(r.kind==='광고'?'s':'o'));}
 function cscAge(t){return Math.max(0,Math.floor((Date.now()-new Date(t).getTime())/864e5));}
 function cscAgeT(t){var d=cscAge(t);return d?d+'일 전':'오늘';}
@@ -1682,7 +1683,7 @@ function cscDraw(){
     return '<div class="csc-grp"><div class="csc-gh"><p><b>'+esc(r.p)+' 게시물 「'+esc(r.post||'')+'」</b><br>미응답 '+same.length+'건'+(same.length>here.length?' (이 칸 '+here.length+'건)':'')+(bad>1?' · <em>지적 '+bad+'건 — 게시물 표기를 확인하세요</em>':'')+'</p><button onclick="cscPost(\''+esc(r.pid)+'\',this)">이 게시물 '+same.length+'건 모두 답글 안 함</button></div>'+here.map(cscCard).join('')+'</div>';
   }).join('');
 }
-function cscHead(r,k){return '<div class="csc-top">'+(k?'<b class="csc-k k'+cscTab(r)+(k==='지적'?'j':'')+'">'+(k==='광고'?'광고 의심':(k==='논쟁'?'논쟁·비방':esc(k)))+'</b>':'')+'<b>'+esc(r.p)+'</b><span>'+esc(CSC_ACC[r.acc]||r.acc||'')+'</span><span>'+cscAgeT(r.at)+'</span><span class="csc-post">'+(r.post?'게시물 「'+esc(r.post)+'」':'')+'</span><a href="'+esc(cscUrl(r.url))+'" target="_blank" rel="noopener">원문 보기</a></div>';}
+function cscHead(r,k){return '<div class="csc-top">'+(k?'<b class="csc-k k'+cscTab(r)+(k==='지적'?'j':'')+'">'+(k==='광고'?'광고 의심':(k==='논쟁'?'논쟁·비방':esc(k)))+'</b>':'')+'<b>'+esc(r.p)+'</b><span>'+esc(cscAcc(r))+'</span><span>'+cscAgeT(r.at)+'</span><span class="csc-post">'+(r.post?'게시물 「'+esc(r.post)+'」':'')+'</span><a href="'+esc(cscUrl(r.url))+'" target="_blank" rel="noopener">원문 보기</a></div>';}
 function cscCard(r){
   var h='<div class="csc-card" id="csc-'+r.no+'">'+cscHead(r,r.kind)+'<div class="csc-q">'+esc(r.text||'')+'</div>';
   if(r.wait)return h+'<div class="csc-warn">답글을 올리는 중입니다. 완료되면 목록에서 내려갑니다.</div></div>';
@@ -1698,7 +1699,7 @@ async function cscAct(no,k){
   var m=c.querySelector('.csc-m'),inp=c.querySelector('input'),t=k==='t'?(inp.value||'').trim():(r[k]||null);
   var say=function(x,col){m.textContent=x;m.style.color=col||'#64748b';};
   if(k==='t'&&!t){say('달 문구를 써 주세요','#dc2626');inp.focus();return;}
-  if((k==='a'||k==='b'||k==='t')&&!window.confirm((r.p||'')+' '+(CSC_ACC[r.acc]||'')+' 계정으로 이 문구를 답니다.\n\n'+t))return;
+  if((k==='a'||k==='b'||k==='t')&&!window.confirm((r.p||'')+' '+cscAcc(r)+' 계정으로 이 문구를 답니다.\n\n'+t))return;
   if(k==='h'&&!window.confirm('이 댓글을 숨깁니다. 다른 사람에게 보이지 않습니다.\n\n'+(r.text||'')))return;
   if(k==='d'&&!window.confirm('이 댓글을 '+(r.p||'')+'에서 지웁니다. 되돌릴 수 없습니다.\n\n'+(r.text||'')))return;
   var bs=c.querySelectorAll('button');bs.forEach(function(b){b.disabled=true;});say(k==='r'?'초안을 만드는 중…':'처리 중…');
@@ -1711,7 +1712,7 @@ async function cscAct(no,k){
   }catch(e){say('응답을 받지 못했습니다. 원문에서 답글이 올라갔는지 먼저 확인해 주세요. ('+((e&&e.message)||e)+')','#dc2626');}
 }
 function cscDel(r){
-  if(r.p==='인스타')return '<button class="d" onclick="cscAct('+r.no+',\'h\')">숨기기</button><button class="d" onclick="cscAct('+r.no+',\'d\')">삭제</button>';
+  if(r.p==='인스타'||r.p==='페북')return '<button class="d" onclick="cscAct('+r.no+',\'h\')">숨기기</button><button class="d" onclick="cscAct('+r.no+',\'d\')">삭제</button>';
   if(r.p==='유튜브')return '<button class="d" onclick="cscAct('+r.no+',\'d\')">삭제</button>';
   return r.p==='쓰레드'&&!r.sub?'<button class="d" onclick="cscAct('+r.no+',\'h\')">숨기기</button>':'';
 }
@@ -5320,7 +5321,7 @@ document.addEventListener('change',function(e){
 'use strict';
 if(window.__rpMenuV2)return;
 window.__rpMenuV2='v1.35.1';
-var VER='v1.94.1'; /* v1.94.1 기준 화면 SNS 문안·조회 실제 대조 · v1.94.0 기준·알고리즘 화면 = 기준 × 우리 실제 — rp-standards.js · v1.93.0 퍼뜨리기 3화면(채널 소식·SNS·유튜브)을 「주제 이어 만들기」로 연결 — rp-spread.js · v1.92.0 만들기 4화면(초안 보관소·포트폴리오·사실관계DB·미디어 관리)을 「재료 준비표」로 연결 — rp-materials.js · v1.91.0 매출 키워드 = 단체여행·행사이벤트·온오프라인 마케팅 대행만 · 블A·블B·블C 모두 월·수·금(빈 블로그 이름 표시) · v1.90.1 빈 묶음은 석 달 안 성수기만 · SNS 자동 채움 전 주는 경고 안 함 · v1.90.0 편성 = 빈 곳 먼저·앞으로 4주·블로그 월·수·금(RP-SCH-V4 top4) · v1.89.0 트렌드·소재 = 우리 문의와 이어지는 소식 먼저·같은 소식 묶기·채택 뒤 사용 여부(RP-TREND-V2) · v1.88.1 키워드·기회 읽기 실패 표시·중복 호출 정리 · v1.88.0 키워드·기회 = 문의 많은 순·최근 4주·앞으로 편성·분류 안 된 문의(RP-KW-V3) · v1.87.0 유튜브 영상 목록 광고 구분(RP-YT-AD) · v1.86.0 피드백·보완 = 이번 주 할 일·4주 뒤 판정(blog.html RP-FB-V2) · v1.85.0 순위·클릭 진단 정리(RP-T5-V2) · v1.84.0 고객소통 댓글 답하기(RP-CS-V3) · v1.82.0 유튜브 운영 탭 5개 재편(yt-roadmap.js RP-YT5) · v1.81.0 유튜브 운영 「다음 편」 · v1.80.0 유튜브 운영 ③ 검증된 것 · v1.79.0 뒤쪽 불러오기에도 같은 수리 · v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
+var VER='v1.94.2'; /* v1.94.2 고객소통 페이스북 회사 페이지 댓글 · v1.94.1 기준 화면 SNS 문안·조회 실제 대조 · v1.94.0 기준·알고리즘 화면 = 기준 × 우리 실제 — rp-standards.js · v1.93.0 퍼뜨리기 3화면(채널 소식·SNS·유튜브)을 「주제 이어 만들기」로 연결 — rp-spread.js · v1.92.0 만들기 4화면(초안 보관소·포트폴리오·사실관계DB·미디어 관리)을 「재료 준비표」로 연결 — rp-materials.js · v1.91.0 매출 키워드 = 단체여행·행사이벤트·온오프라인 마케팅 대행만 · 블A·블B·블C 모두 월·수·금(빈 블로그 이름 표시) · v1.90.1 빈 묶음은 석 달 안 성수기만 · SNS 자동 채움 전 주는 경고 안 함 · v1.90.0 편성 = 빈 곳 먼저·앞으로 4주·블로그 월·수·금(RP-SCH-V4 top4) · v1.89.0 트렌드·소재 = 우리 문의와 이어지는 소식 먼저·같은 소식 묶기·채택 뒤 사용 여부(RP-TREND-V2) · v1.88.1 키워드·기회 읽기 실패 표시·중복 호출 정리 · v1.88.0 키워드·기회 = 문의 많은 순·최근 4주·앞으로 편성·분류 안 된 문의(RP-KW-V3) · v1.87.0 유튜브 영상 목록 광고 구분(RP-YT-AD) · v1.86.0 피드백·보완 = 이번 주 할 일·4주 뒤 판정(blog.html RP-FB-V2) · v1.85.0 순위·클릭 진단 정리(RP-T5-V2) · v1.84.0 고객소통 댓글 답하기(RP-CS-V3) · v1.82.0 유튜브 운영 탭 5개 재편(yt-roadmap.js RP-YT5) · v1.81.0 유튜브 운영 「다음 편」 · v1.80.0 유튜브 운영 ③ 검증된 것 · v1.79.0 뒤쪽 불러오기에도 같은 수리 · v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
 function $(id){return document.getElementById(id);}
 function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function warn(tag,e){try{console.warn('[menu-v2]',tag,e&&e.message?e.message:e);}catch(_){}}

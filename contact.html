@@ -426,7 +426,7 @@ small{font-size:12px}
 
         <!-- 3. 회사명 (라벨 자동 전환) -->
         <div class="field" data-field="회사명">
-          <label id="labelCompany">회사/단체명 <span class="required">*</span></label>
+          <label id="labelCompany" for="회사명">회사/단체명 <span class="required">*</span></label>
           <input type="text" id="회사명" name="회사명" maxlength="100" required placeholder="예: ○○ 주식회사">
           <div class="error-msg">이 항목은 필수입니다.</div>
         </div>
@@ -434,34 +434,34 @@ small{font-size:12px}
         <!-- 4-5. 담당자명 + 연락처 -->
         <div class="field-row">
           <div class="field" data-field="담당자명">
-            <label>담당자명<span class="required">*</span></label>
-            <input type="text" name="담당자명" maxlength="50" required placeholder="홍길동">
+            <label for="cf-담당자명">담당자명<span class="required">*</span></label>
+            <input type="text" id="cf-담당자명" name="담당자명" maxlength="50" required placeholder="홍길동">
             <div class="error-msg">담당자명을 입력해 주세요.</div>
           </div>
           <div class="field" data-field="연락처">
-            <label>연락처<span class="required">*</span></label>
-            <input type="tel" name="연락처" maxlength="20" required placeholder="010-0000-0000" pattern="[0-9\-]+">
+            <label for="cf-연락처">연락처<span class="required">*</span></label>
+            <input type="tel" id="cf-연락처" name="연락처" maxlength="20" required placeholder="010-0000-0000" pattern="[0-9\-]+">
             <div class="error-msg">연락처를 올바르게 입력해 주세요.</div>
           </div>
         </div>
 
         <!-- 6. 이메일 -->
         <div class="field" data-field="이메일">
-          <label>이메일<span class="required">*</span> <span class="hint">견적·안내 받으실 주소</span></label>
-          <input type="email" name="이메일" maxlength="100" required placeholder="example@email.com">
+          <label for="cf-이메일">이메일<span class="required">*</span> <span class="hint">견적·안내 받으실 주소</span></label>
+          <input type="email" id="cf-이메일" name="이메일" maxlength="100" required placeholder="example@email.com">
           <div class="error-msg">이메일 주소를 올바르게 입력해 주세요.</div>
         </div>
 
         <!-- 7-8. 시작일 + 종료일 -->
         <div class="field-row">
           <div class="field" data-field="시작일">
-            <label>시작일<span class="required">*</span></label>
-            <input type="date" name="시작일" required>
+            <label for="cf-시작일">시작일<span class="required">*</span></label>
+            <input type="date" id="cf-시작일" name="시작일" required>
             <div class="error-msg">시작일을 선택해 주세요.</div>
           </div>
           <div class="field" data-field="종료일">
-            <label>종료일<span class="required">*</span></label>
-            <input type="date" name="종료일" required>
+            <label for="cf-종료일">종료일<span class="required">*</span></label>
+            <input type="date" id="cf-종료일" name="종료일" required>
             <div class="error-msg">종료일은 시작일 이후여야 합니다.</div>
           </div>
         </div>
@@ -476,22 +476,22 @@ small{font-size:12px}
 
         <!-- 10. 희망지역 -->
         <div class="field" data-field="희망지역">
-          <label>희망 지역<span class="required">*</span> <span class="hint">자유롭게 적어주세요</span></label>
-          <input type="text" name="희망지역" maxlength="200" required placeholder="예: 제주 전 지역, 서귀포 중문 일대, 성산 주변 등">
+          <label for="cf-희망지역">희망 지역<span class="required">*</span> <span class="hint">자유롭게 적어주세요</span></label>
+          <input type="text" id="cf-희망지역" name="희망지역" maxlength="200" required placeholder="예: 제주 전 지역, 서귀포 중문 일대, 성산 주변 등">
           <div class="error-msg">희망 지역을 입력해 주세요.</div>
         </div>
 
         <!-- 11. 예산 -->
         <div class="field" data-field="예산">
-          <label>예산<span class="required">*</span> <span class="hint">대략적인 금액 또는 범위</span></label>
-          <input type="text" name="예산" maxlength="200" required placeholder="예: 1인당 20만원, 총 500만원, 미정 등">
+          <label for="cf-예산">예산<span class="required">*</span> <span class="hint">대략적인 금액 또는 범위</span></label>
+          <input type="text" id="cf-예산" name="예산" maxlength="200" required placeholder="예: 1인당 20만원, 총 500만원, 미정 등">
           <div class="error-msg">예산을 입력해 주세요.</div>
         </div>
 
         <!-- 12. 유입경로 -->
         <div class="field" data-field="유입경로">
-          <label>어떻게 알게 되셨나요?<span class="required">*</span></label>
-          <select name="유입경로" required>
+          <label for="cf-유입경로">어떻게 알게 되셨나요?<span class="required">*</span></label>
+          <select id="cf-유입경로" name="유입경로" required>
             <option value="">선택해 주세요</option>
             <option value="블로그">블로그</option>
             <option value="인스타그램">인스타그램</option>
@@ -510,8 +510,8 @@ small{font-size:12px}
 
         <!-- 13. 요청사항 -->
         <div class="field" data-field="요청사항">
-          <label>요청사항 <span class="hint">최대 200자 · 선택</span></label>
-          <textarea name="요청사항" maxlength="200" placeholder="참가 인원, 특별히 원하시는 컨셉, 참고 링크 등 자유롭게 적어주세요."></textarea>
+          <label for="cf-요청사항">요청사항 <span class="hint">최대 200자 · 선택</span></label>
+          <textarea id="cf-요청사항" name="요청사항" maxlength="200" placeholder="참가 인원, 특별히 원하시는 컨셉, 참고 링크 등 자유롭게 적어주세요."></textarea>
         </div>
 
         <!-- 14-16. 동의 사항 -->

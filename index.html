@@ -376,27 +376,27 @@ document.addEventListener('DOMContentLoaded',function(){add();try{var r=document
   <div class="sec-h"><div class="eng" style="color:#8fb4e8">CONTACT</div><h2>견적 문의</h2><p>제출 즉시 담당자 확인 — 영업일 기준 24시간 내 회신</p></div>
   <div class="form-card">
     <div class="frow" style="grid-template-columns:.6fr .8fr 1.2fr">
-      <div class="fld"><label>구분 *</label><select id="rpf-type"><option>학교</option><option>기업</option><option>단체</option><option>개인</option></select></div>
-      <div class="fld"><label>사업부 *</label><select id="rpf-dept"><option>국내여행</option><option>행사이벤트</option></select></div>
-      <div class="fld"><label>회사/단체명 *</label><input id="rpf-org" placeholder="예: ○○초등학교 / ○○주식회사"></div>
+      <div class="fld"><label for="rpf-type">구분 *</label><select id="rpf-type"><option>학교</option><option>기업</option><option>단체</option><option>개인</option></select></div>
+      <div class="fld"><label for="rpf-dept">사업부 *</label><select id="rpf-dept"><option>국내여행</option><option>행사이벤트</option></select></div>
+      <div class="fld"><label for="rpf-org">회사/단체명 *</label><input id="rpf-org" placeholder="예: ○○초등학교 / ○○주식회사"></div>
     </div>
     <div class="frow">
-      <div class="fld"><label>담당자명 *</label><input id="rpf-name"></div>
-      <div class="fld"><label>연락처 *</label><input id="rpf-tel" placeholder="010-0000-0000"></div>
+      <div class="fld"><label for="rpf-name">담당자명 *</label><input id="rpf-name"></div>
+      <div class="fld"><label for="rpf-tel">연락처 *</label><input id="rpf-tel" placeholder="010-0000-0000"></div>
     </div>
     <div class="frow">
-      <div class="fld"><label>이메일</label><input id="rpf-email"></div>
-      <div class="fld"><label>행사·여행 예정일 / 인원</label><input id="rpf-when" placeholder="예: 9월 중순, 120명 (일정 조율 가능)"></div>
+      <div class="fld"><label for="rpf-email">이메일</label><input id="rpf-email"></div>
+      <div class="fld"><label for="rpf-when">행사·여행 예정일 / 인원</label><input id="rpf-when" placeholder="예: 9월 중순, 120명 (일정 조율 가능)"></div>
     </div>
     <div class="frow">
-      <div class="fld"><label>희망 지역</label><input id="rpf-area" placeholder="예: 제주 / 부산 / 강원"></div>
-      <div class="fld"><label>예산 (선택)</label><input id="rpf-budget" placeholder="예: 1인 15만원 내외"></div>
+      <div class="fld"><label for="rpf-area">희망 지역</label><input id="rpf-area" placeholder="예: 제주 / 부산 / 강원"></div>
+      <div class="fld"><label for="rpf-budget">예산 (선택)</label><input id="rpf-budget" placeholder="예: 1인 15만원 내외"></div>
     </div>
     <div class="frow one">
-      <div class="fld"><label>요청 내용</label><textarea id="rpf-msg" rows="4" placeholder="목적·구성·특이사항을 적어주시면 딱 맞는 플랜으로 답하겠습니다."></textarea></div>
+      <div class="fld"><label for="rpf-msg">요청 내용</label><textarea id="rpf-msg" rows="4" placeholder="목적·구성·특이사항을 적어주시면 딱 맞는 플랜으로 답하겠습니다."></textarea></div>
     </div>
     <div class="frow one">
-      <div class="fld"><label>어떻게 알게 되셨나요? (선택)</label><select id="rpf-know" onchange="var v=this.value,w=document.getElementById('rpf-know-sub'),l=document.getElementById('rpf-know-lb'),e=document.getElementById('rpf-know-etc');if(v==='기타'){w.style.display='';l.textContent='어떻게 알게 되셨는지 적어주세요';e.placeholder='예: 지역 커뮤니티, 현수막';}else if(v==='지인 소개'){w.style.display='';l.textContent='소개해주신 분 (선택)';e.placeholder='예: 홍길동 님';}else{w.style.display='none';e.value='';}">
+      <div class="fld"><label for="rpf-know">어떻게 알게 되셨나요? (선택)</label><select id="rpf-know" onchange="var v=this.value,w=document.getElementById('rpf-know-sub'),l=document.getElementById('rpf-know-lb'),e=document.getElementById('rpf-know-etc');if(v==='기타'){w.style.display='';l.textContent='어떻게 알게 되셨는지 적어주세요';e.placeholder='예: 지역 커뮤니티, 현수막';}else if(v==='지인 소개'){w.style.display='';l.textContent='소개해주신 분 (선택)';e.placeholder='예: 홍길동 님';}else{w.style.display='none';e.value='';}">
         <option value="">선택 안 함</option>
         <optgroup label="블로그">
           <option>네이버 블로그</option>
@@ -432,7 +432,7 @@ document.addEventListener('DOMContentLoaded',function(){add();try{var r=document
       </select></div>
     </div>
     <div class="frow one" id="rpf-know-sub" style="display:none">
-      <div class="fld"><label id="rpf-know-lb">직접 입력</label><input id="rpf-know-etc" placeholder=""></div>
+      <div class="fld"><label id="rpf-know-lb" for="rpf-know-etc">직접 입력</label><input id="rpf-know-etc" placeholder=""></div>
     </div>
     <div class="agree">
       <label><input type="checkbox" id="rpf-ag1"> (필수) 개인정보 수집·이용 동의 — 견적 상담 목적</label><br>

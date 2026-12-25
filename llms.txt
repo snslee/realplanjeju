@@ -41,11 +41,11 @@
 - 문의(견적 요청 폼): https://realplanjeju.com/contact.html
 - 자료실(담당자가 계약 전에 확인할 것): https://realplanjeju.com/insight/
   - 회사 워크샵 30명·100명·300명, 어디서부터 막히나(단체 식사·버스 진입 → 세미나 공간 → 장소): https://realplanjeju.com/insight/workshop/
-  - 수학여행 여행사 선정, 학교가 서류로 확인할 것: https://realplanjeju.com/insight/school-trip/
+  - 제주 수학여행, 학교는 무엇을 언제까지 준비하나(학교 준비 일정표 · 안전관리 계획서·안전요원 배치표 출발 1개월 전 확정 · 보험 증서·전세버스 서류 확인): https://realplanjeju.com/insight/school-trip/
   - 단체여행 처음 맡은 담당자가 순서대로 확인할 것: https://realplanjeju.com/insight/group-trip/
   - 전세버스 수배, 대수 산정과 안전 확인 방법: https://realplanjeju.com/insight/charter-bus/
   - 행사 대행업체를 처음 맡길 때 어떻게 고르고 무엇을 확인하나: https://realplanjeju.com/insight/event-agency/
-  - 기업 체육대회 대행, 어디까지 맡기고 무엇을 직접 하나: https://realplanjeju.com/insight/sports-day/
+  - 기업 체육대회 종목·사회자·우천 대비는 언제 무엇부터 정하나(인원별 종목 구성표 · 사회자·안전요원 배치 · 실내 대체 장소를 같은 날짜로 확보 · 산재·배상책임 확인): https://realplanjeju.com/insight/sports-day/
   - 문의부터 정산까지 진행 순서: https://realplanjeju.com/insight/process/
   - 취소·인원 변경·환불: https://realplanjeju.com/insight/cancel-refund/
   - 무엇을 어디로 문의하나요: https://realplanjeju.com/insight/contact-guide/
@@ -54,14 +54,14 @@
   - 제주 여행사, 계약 전에 무엇을 확인해야 하나요: https://realplanjeju.com/insight/jeju-travel-agency/
   - 수학여행 여행사를 선정할 때 어떤 서류를 확인하나요: https://realplanjeju.com/insight/school-trip-agency-select/
   - 제주 수학여행 견적, 같은 일정인데 왜 업체마다 금액이 다른가(2박 3일 비용 8줄): https://realplanjeju.com/insight/school-trip-cost/
-  - 100명 워크숍 장소는 어떤 기준으로 고르나요: https://realplanjeju.com/insight/workshop-venue-100/
+  - 워크샵 장소, 30명·50명·100명은 무엇부터 다르게 보고 고르나(30명 객실·식당 · 50명 회의실 1곳 · 100명 회의실과 식당이 한 번에 받는지 · 겨울 실내 공간 · 답사 순서): https://realplanjeju.com/insight/workshop-venue-100/
   - 기업 인센티브 투어(포상관광)는 일반 워크숍과 무엇이 다른가요: https://realplanjeju.com/insight/incentive-tour/
   - 기업 단체 투어·단체관광은 여행사에 어디까지 맡기나요: https://realplanjeju.com/insight/corporate-tour/
   - 선진지 견학, 날짜부터 잡으면 왜 꼬이나(산업시찰·기관 견학 · 방문처 후보 3곳 · 회차 정원 · 공문): https://realplanjeju.com/insight/industrial-tour/
   - 역사탐방·문화답사 단체여행은 어떻게 맡기나요: https://realplanjeju.com/insight/heritage-tour/
-  - 가족·친목 단체여행, 패키지와 무엇이 다른가요: https://realplanjeju.com/insight/family-group-trip/
-  - 행사 업체·이벤트 대행사, 어떤 기준으로 고르나요: https://realplanjeju.com/insight/event-company/
-  - 기업 체육대회 대행업체는 어떻게 고르나요: https://realplanjeju.com/insight/sports-day-agency/
+  - 가족 단체여행, 10명 넘으면 패키지보다 단독이 나은 이유(10명·25명·45명 인원별 차량 · 연속 2시간 운전 후 휴식 · 5일 전 취소 기준 · 견적서 확인 항목): https://realplanjeju.com/insight/family-group-trip/
+  - 행사대행 업체 고르는 기준, 장비를 외주로 넘기면 사고 책임은 누가 지나(부분·전체 대행 범위 · 배상책임보험·인허가·재해대처계획 서류 3가지 · 실적 확인법): https://realplanjeju.com/insight/event-company/
+  - 체육대회 업체 선정, 어떤 서류로 비교하고 고르나(품목별 견적서·사업자등록증·보험 증권·진행 시나리오·실적 자료 5가지 · 공공기관 추가 서류 · D-8주 준비 일정): https://realplanjeju.com/insight/sports-day-agency/
   - 행사 음향·조명 시스템, 규모에 맞게 어떻게 잡나요: https://realplanjeju.com/insight/sound-light-system/
   - 교사 연수를 학교가 단체로 갈 때 무엇부터 정하나(연수 인정·복무·방학 일정·숙박·차량 · D-60 준비 순서): https://realplanjeju.com/insight/teacher-group-training/
   - 준공식·개관식 식순, 몇 분에 끝내고 테이프는 언제 자르나(40~60분 식순 · 테이프 커팅 25~30분쯤 · D-30 일정 · 초청장 10일 전): https://realplanjeju.com/insight/opening-ceremony-guide/

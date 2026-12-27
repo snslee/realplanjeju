@@ -9421,7 +9421,7 @@ try{var mo=new MutationObserver(function(){var t8=document.querySelector('.nav-i
 <script src="/admin/rp-materials.js?v=20261225a" defer></script>
 <script src="/admin/rp-spread.js?v=20261225c" defer></script>
 <script src="/admin/rp-standards.js?v=20261225b" defer></script>
-<!-- RP-TYPE-FIX v1 (2026-12-27 글자 기준: 본문·표 14 · 표 머리·보조 13 · 최소 12 · 버튼 36) -->
+<!-- RP-TYPE-FIX v1.1 (2026-12-27 글자 기준: 본문·표 14 · 표 머리·보조 13 · 최소 12 · 버튼 36) -->
 <style id="rp-type-fix-css">#t13 button,#t13 .btn{min-height:36px}</style>
 <script id="rp-type-fix-js">(function(){var PANELS=['t13'],BODY={td:1,p:1,li:1,div:1,b:1,a:1},tm=null;
 function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,L=[];
@@ -9432,7 +9432,7 @@ if(v)L.push([p,v]);}
 for(var i=0;i<L.length;i++)L[i][0].style.fontSize=L[i][1]+'px';}
 function run(){tm=null;for(var i=0;i<PANELS.length;i++){var el=document.getElementById(PANELS[i]);if(el&&el.offsetParent)try{fix(el)}catch(e){}}}
 function kick(){if(!tm)tm=setTimeout(run,180)}
-function start(){try{new MutationObserver(kick).observe(document.body,{childList:true,subtree:true})}catch(e){}document.addEventListener('click',function(){setTimeout(kick,60)},true);kick()}
+function start(){try{new MutationObserver(kick).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden','open']})}catch(e){}document.addEventListener('click',function(){setTimeout(kick,60)},true);kick()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();</script>
 </body>
 </html>

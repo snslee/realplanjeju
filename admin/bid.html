@@ -187,11 +187,13 @@ label{font-size:12px;color:#7C8698}select,input{font-size:14px}.btn{font-size:14
 .gy{color:#7C8698}.ng{color:#a3263a;font-weight:700}.ok2{color:#1E7A46;font-weight:700}.wt{color:#B45309;font-weight:700}
 .draft{white-space:pre-wrap;background:#F5F8FD;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.6;margin-top:6px}
 </style>
+<link rel="stylesheet" href="/admin/rp-ui.css?v=1.2">
 </head>
-<body>
-<div class="top"><b>📑 리얼플랜제주 · 입찰 조회</b><span class="sp"></span><span id="who" style="font-size:12px;color:#cfe0ff"></span><a href="../admin.html">← 관리자 홈</a></div>
+<body class="rp-bid">
+<div class="top"><span class="lg">R</span><b>리얼플랜제주 관리자</b><span class="sp"></span><span id="who" style="font-size:12px;color:#cfe0ff"></span></div>
+<nav class="rp-side" aria-label="관리자 메뉴"><a href="../admin.html#dashboard" title="대시보드"><i>📊</i><span>대시보드</span></a><a href="../admin.html#website" title="홈페이지"><i>🌐</i><span>홈페이지</span></a><a href="../admin.html#customers" title="고객"><i>👥</i><span>고객</span></a><a href="../admin.html#price" title="가격표"><i>💲</i><span>가격표</span></a><a href="../admin.html#approval" title="결재"><i>📝</i><span>결재</span></a><a href="../admin.html#hr" title="인사"><i>👤</i><span>인사</span></a><a href="../admin.html#accounting" title="회계"><i>💰</i><span>회계</span></a><a href="marketing.html" title="마케팅"><i>📈</i><span>마케팅</span></a><a href="bid.html" class=on title="입찰"><i>📑</i><span>입찰</span></a><a href="../admin.html#vendor" title="거래처·외주"><i>🏢</i><span>거래처·외주</span></a><a href="../admin.html#admin" title="관리자 관리"><i>🛡</i><span>관리자 관리</span></a></nav>
 <div class="wrap">
-<div class="title">📑 입찰 공고 — 진행 가능 여부</div>
+<div class="title">입찰</div>
 <details class="sub"><summary>수집·판정 기준</summary> 나라장터·제주 기관 게시판 공고를 매일 자동수집합니다. 판정은 공고 첨부(공고문·제안요청서·과업서)를 모두 읽은 결과 한 가지로 정리됩니다(수동 판독 → 자동 판독 → 앞 차수·사전규격 승계 → 지역제한 순 · 정정공고는 앞 차수 판정을 이어받음). 「참여」를 누른 공고만 제안 자료를 모읍니다(⭐ 진행 중). 맨 위 추천 TOP 3는 참가 판정·AI 적합도·제주 기관·금액·마감 여유로 매긴 100점 점수 순입니다. 판정 전 공고는 「판독 전」에 모이며, 코워크에 「입찰 판독」을 요청하면 반영됩니다. 마감 시각은 한국시간이고, 같은 공고의 재공고는 최신 차수 한 건만 보입니다.</details>
 <div id="gate" class="card hide" style="color:#b45309">로그인 또는 입찰 권한이 필요합니다. <a href="../admin.html">관리자 홈에서 로그인</a> 후 다시 열어주세요.</div>
 <div id="app" class="hide">

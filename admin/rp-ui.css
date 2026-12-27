@@ -41,4 +41,29 @@ body{font-family:var(--font-base)}
 .rpui [style*="background:#4A85F6"],.rpui [style*="background:#2B62C4"],.rpui [style*="background: rgb(74, 133, 246)"]{background:#1e3a5f!important}
 .rpui [style*="color:#2B62C4"]:not([style*="-color:#2B62C4"]){color:#1e3a5f!important}
 .rpui [style*="color:#7a869c"],.rpui [style*="color:#98a3b8"],.rpui [style*="color:#a6b0c2"]{color:#5a6478!important}
+.rpui #ss-nav .on,.rpui #ss-card .ss-tabs .on{background:#1e3a5f!important}
+/* v1.2 입찰 화면 — 관리자와 같은 윗줄·왼쪽 메뉴·글자·색 */
+.rp-bid{background:#f5f7fa;color:#1a2332}
+.rp-bid .top{position:sticky;top:0;z-index:50;height:60px;padding:0 24px;background:#fff;border-bottom:1px solid #d6dce5;color:#1e3a5f}
+.rp-bid .top b{font-size:16px;font-weight:800;color:#1e3a5f}.rp-bid .top .lg{width:36px;height:36px;border-radius:8px;background:#1e3a5f;color:#fff;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.rp-bid #who{color:#5a6478!important;font-size:13px!important}
+.rp-side{position:fixed;top:60px;left:0;bottom:0;width:220px;background:#fff;border-right:1px solid #d6dce5;padding:16px 8px;overflow-y:auto;z-index:30}
+.rp-side a{display:flex;gap:10px;align-items:center;padding:10px 14px;margin-bottom:2px;border-radius:6px;font-size:14px;font-weight:600;color:#5a6478;text-decoration:none}
+.rp-side a i{font-style:normal;width:18px;text-align:center;font-size:15px}
+.rp-side a:hover{background:#f0f4f9;color:#1e3a5f}.rp-side a.on{background:#e8f2fa;color:#1e3a5f}
+.rp-bid .wrap{max-width:none;margin:24px 24px 40px 244px;padding:0}
+.rp-bid .navw{top:60px;background:#f5f7fa}.rp-bid .sec{scroll-margin-top:130px}
+.rp-bid .title{font-size:22px;font-weight:800;color:#1e3a5f}
+.rp-bid :is(.sub,.status,.hint,.note,.empty,.tiles span,.sum .l,label,.f .t,.pager .pinfo,.steps small,.jd .src,.kv dt,.pk td.s){font-size:13px;color:#5a6478}
+.rp-bid :is(.sub summary,.why summary,.gd,.nav a small,.steps .run,.sch .pld a){color:#1e3a5f}
+.rp-bid :is(.pill,.dd,.sc2,.tag,.rt,.st,.ord,.eye,.nav a small,.sch th,.sch .dd,.draft,.vt .dt td){font-size:13px}
+.rp-bid :is(.sech h2,.sec summary h2,.pk-h h2){font-size:18px;color:#1e3a5f}
+.rp-bid .nm{font-size:16px}
+.rp-bid :is(.card,.nol,.sum button,.empty,.img,.mbox,.tiles div){border-radius:8px;border-color:#d6dce5}
+.rp-bid .tabs button{padding:8px 14px;border:1px solid #d6dce5;border-radius:6px;background:#fff;color:#1a2332}
+.rp-bid .tabs button.on,.rp-bid .btn,.rp-bid .chip.on,.rp-bid .nav a.on,.rp-bid .b.pri,.rp-bid .pager button.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+.rp-bid .nav a.on small{color:#d5e3f0}.rp-bid .pbar i{background:#1e3a5f}
+.rp-bid :is(.btn,.b,.pager button,.sub2 button){border-radius:6px}
+.rp-bid table{font-size:14px}.rp-bid th{font-size:13px;background:#eef2f7;color:#3d4a5f;border-bottom:1px solid #d6dce5}.rp-bid .sch td{font-size:14px}
+@media(max-width:820px){.rp-side{width:52px;padding:10px 4px}.rp-side a{padding:11px 6px;justify-content:center}.rp-side a span{display:none}.rp-bid .top{padding:0 14px}.rp-bid .wrap{margin:14px 12px 40px 64px}}
 @media(max-width:768px){.rpui .rp-kpis{grid-template-columns:1fr 1fr;gap:8px}.rpui .acc-kpi{min-width:0;padding:10px 12px}.rpui .acc-kpi .v{font-size:18px}}

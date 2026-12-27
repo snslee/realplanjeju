@@ -41,7 +41,7 @@ body{font-family:var(--font-base)}
 .rpui [style*="background:#4A85F6"],.rpui [style*="background:#2B62C4"],.rpui [style*="background: rgb(74, 133, 246)"]{background:#1e3a5f!important}
 .rpui [style*="color:#2B62C4"]:not([style*="-color:#2B62C4"]){color:#1e3a5f!important}
 .rpui [style*="color:#7a869c"],.rpui [style*="color:#98a3b8"],.rpui [style*="color:#a6b0c2"]{color:#5a6478!important}
-.rpui #ss-nav .on,.rpui #ss-card .ss-tabs .on{background:#1e3a5f!important}
+.rpui #ss-nav .on,.rpui #ss-card .ss-tab.on{background:#1e3a5f!important}
 /* v1.2 입찰 화면 — 관리자와 같은 윗줄·왼쪽 메뉴·글자·색 */
 .rp-bid{background:#f5f7fa;color:#1a2332}
 .rp-bid .top{position:sticky;top:0;z-index:50;height:60px;padding:0 24px;background:#fff;border-bottom:1px solid #d6dce5;color:#1e3a5f}

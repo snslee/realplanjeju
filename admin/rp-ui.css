@@ -1,0 +1,37 @@
+/* 리얼플랜제주 관리자 공통 모양 v1.0 (2026-12-27) — 글자 Noto Sans KR 하나 · 제목 22 / 구역 18 / 강조 16 / 본문·표 14 / 표머리·설명 13
+   화면에 class="rpui" 를 붙이면 적용된다. 색 = 남색 #1e3a5f · 글자 #1a2332 · 설명 #5a6478 · 선 #d6dce5 · 모서리 6·8 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+:root{--font-base:"Noto Sans KR","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,sans-serif}
+body{font-family:var(--font-base)}
+.rpui{font-size:14px;line-height:1.55;color:#1a2332}
+.rpui .page-title{font-size:22px;font-weight:800;color:#1e3a5f}
+.rpui .page-subtitle{font-size:13px;color:#5a6478}
+.rpui h3{font-size:18px}
+.rpui .rp-sec{font-size:18px;font-weight:700;color:#1e3a5f;margin:22px 0 8px}
+.rpui .rp-note{font-size:13px;color:#5a6478;margin:6px 0 0;line-height:1.6}
+.rpui .rp-src{font-size:13px;color:#5a6478;background:#fff;border:1px solid #d6dce5;border-radius:6px;padding:9px 13px;margin:0 0 14px}
+.rpui .rp-src b{color:#1a2332}.rpui .rp-late,.rpui .rp-src b.rp-late{color:#a93226;font-weight:700}
+.rpui .rp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 16px}
+.rpui .rp-card{background:#fff;border:1px solid #d6dce5;border-radius:8px;padding:14px;margin:0 0 16px}
+.rpui .acc-tab{padding:8px 14px;border:1px solid #d6dce5;border-radius:6px;background:#fff;color:#1a2332;font-size:14px;font-weight:600}
+.rpui .acc-tab.active{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+.rpui .acc-btn{padding:7px 13px;border:1px solid #1e3a5f;border-radius:6px;background:#1e3a5f;color:#fff;font-size:14px;font-weight:600}
+.rpui .acc-btn.ghost{background:#fff;color:#1e3a5f}
+.rpui .acc-kpi{border:1px solid #d6dce5;border-radius:8px;padding:12px 16px;min-width:170px}
+.rpui .acc-kpi .k{font-size:13px;color:#5a6478}.rpui .acc-kpi .v{font-size:22px;font-weight:800;color:#1e3a5f;line-height:1.4}
+.rpui .acc-kpi .v.neg{color:#a93226}.rpui .acc-kpi .v span{font-size:14px;font-weight:500}
+.rpui table.acc-table{border:1px solid #d6dce5;border-collapse:collapse;font-size:14px;background:#fff}
+.rpui .acc-table th{border:0;border-bottom:1px solid #d6dce5;background:#eef2f7;color:#3d4a5f;font-size:13px;font-weight:700;padding:9px 11px}
+.rpui .acc-table td{border:0;border-bottom:1px solid #eaeef3;padding:9px 11px}
+.rpui .acc-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.rpui input,.rpui select,.rpui textarea{font-family:inherit;font-size:14px}
+/* 화면 코드 안에 직접 적힌 작은 글자 → 표준 크기로 */
+.rpui [style*="font-size:10px"],.rpui [style*="font-size:10.5px"],.rpui [style*="font-size:11px"],.rpui [style*="font-size:11.5px"],.rpui [style*="font-size:12px"],.rpui [style*="font-size:12.5px"]{font-size:13px!important}
+.rpui [style*="font-size:13.5px"],.rpui [style*="font-size:14.5px"]{font-size:14px!important}
+.rpui [style*="font-size:15px"],.rpui [style*="font-size:17px"]{font-size:16px!important}
+.rpui [style*="font-size:19px"],.rpui [style*="font-size:20px"]{font-size:22px!important}
+.rpui [style*="border-radius:10px"],.rpui [style*="border-radius:12px"]{border-radius:8px!important}
+.rpui [style*="color:#94a3b8"]:not([style*="-color:#94a3b8"]),.rpui [style*="color:#64748b"]:not([style*="-color:#64748b"]){color:#5a6478!important}
+.rpui [style*="background:#185fa5"]{background:#1e3a5f!important}
+.rpui [style*="color:#185fa5"]:not([style*="-color:#185fa5"]){color:#1e3a5f!important}
+@media(max-width:768px){.rpui .rp-kpis{grid-template-columns:1fr 1fr;gap:8px}.rpui .acc-kpi{min-width:0;padding:10px 12px}.rpui .acc-kpi .v{font-size:18px}}

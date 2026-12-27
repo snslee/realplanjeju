@@ -539,7 +539,7 @@ table.qt-items td.narrow input{text-align:right}
 </div>
 </div><!-- /dash-legacy -->
 </section>
-<section id="view-customers" class="page" hidden>
+<section id="view-customers" class="page rpui" hidden>
 <div class="page-header">
 <div><div class="page-title">문의 목록</div><div class="page-subtitle">🆕 신규 미응답 → 🔴 지금 손봐야 → 🟡 진행 중(확인·상담중·견적발송 순) → 🟢 계약·매출 → ⬜ 종결</div></div>
 <div><button class="list-btn" id="btn-new-inquiry" type="button" style="background:#c0392b;color:#fff;border-color:#c0392b;margin-right:6px;">+ 신규 문의 접수</button><button class="list-btn" id="btn-quick-inquiry" type="button" title="전화·카톡으로 받은 문의를 5칸으로 바로 등록" style="background:#fff;color:#c0392b;border-color:#c0392b;margin-right:6px;">⚡ 빠른 접수(전화·카톡)</button><button class="list-btn" id="btn-more-toggle" type="button" title="관리자 메뉴" style="margin-right:6px;">⋯</button><button class="list-btn" id="btn-add-customer" type="button" hidden style="background:#185fa5;color:#fff;border-color:#185fa5;margin-right:6px;">+ 기존 고객 이관</button><button class="list-btn">엑셀 내보내기</button></div>
@@ -582,8 +582,8 @@ table.qt-items td.narrow input{text-align:right}
   <div id="ap-body"></div>
   </div>
 </section>
-<section id="view-vendor" class="page" hidden>
-  <div class="page-header"><div><div class="page-title">🏢 거래처·외주</div><div class="page-subtitle">매입 마스터·외주 거래처 (vd_vendors / sql/020 v2 + sql/021b 4사업부)</div></div></div>
+<section id="view-vendor" class="page rpui" hidden>
+  <div class="page-header"><div><div class="page-title">🏢 거래처·외주</div><div class="page-subtitle">물건·서비스를 사 오는 곳과 외주 업체 목록</div></div></div>
   <!-- v2.13.4-α1 (Phase 1): 사업부 다중 체크박스 + 거래처 분야 자유 입력 + datalist 추천 -->
   <div class="vendor-toolbar" style="display:flex;gap:8px;align-items:center;padding:12px 0;flex-wrap:wrap">
     <input type="text" id="vendor-search" placeholder="거래처명·대표자·전화·이메일·사업자번호 검색" style="flex:1;min-width:240px;padding:8px;border:1px solid #d1d5db;border-radius:6px">
@@ -609,7 +609,7 @@ table.qt-items td.narrow input{text-align:right}
   <div id="vendor-pagination" style="display:flex;justify-content:center;gap:8px;padding:16px"></div>
 </section>
 
-<section id="view-price" class="page" hidden>
+<section id="view-price" class="page rpui" hidden>
   <div class="page-header"><div><div class="page-title">💲 가격표</div><div class="page-subtitle">4개 사업부 가격 — 품목 단가 · 업체별 단가(여행) · 기준 견적(유형) · 공통 규칙 · 원가·마진은 대표 2명만</div></div></div>
   <div id="prp-body"></div>
 </section>
@@ -673,8 +673,8 @@ table.qt-items td.narrow input{text-align:right}
     </div>
   </div>
 </div>
-<section id="view-hr" class="page" hidden>
-  <div class="page-header"><div><div class="page-title">인사</div><div class="page-subtitle">휴가·출장·근태·급여·근로계약 (본인분 RLS) — 마스터 #8</div></div></div>
+<section id="view-hr" class="page rpui" hidden>
+  <div class="page-header"><div><div class="page-title">인사</div><div class="page-subtitle">직원 정보와 휴가·출장을 봅니다</div></div></div>
   <div id="hr-root">
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
   <button type="button" class="acc-tab active" data-hr-tab="staff">👥 직원</button>
@@ -702,7 +702,7 @@ table.qt-items td.narrow input{text-align:right}
 @media (max-width:768px){#acc-body,#ap-body,#hr-body{overflow-x:auto;-webkit-overflow-scrolling:touch}.acc-table th,.acc-table td{white-space:nowrap}}</style>
 </section>
 <!-- RP-WEB v1: 홈페이지 관리 (사이트 편집·방문자 통계) -->
-<section id="view-website" class="page" hidden>
+<section id="view-website" class="page rpui" hidden>
   <div class="page-title">🌐 홈페이지 관리</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 20px">
     <div style="background:#fff;border:1px solid #e3e9f4;border-radius:12px;padding:20px">
@@ -777,9 +777,9 @@ table.qt-items td.narrow input{text-align:right}
     <div style="font-size:12px;color:#98a3b8;margin-top:10px">우선순위: P3 여행 모듈 다음</div>
   </div>
 </section>
-<section id="view-admin" class="page" hidden>
+<section id="view-admin" class="page rpui" hidden>
 <div class="adm-wrap">
-<div class="page-header"><div><div class="page-title">🛡 관리자 관리</div><div class="page-subtitle">계정·영역별 권한 매트릭스·감사 로그 (sql/021 / owner 단독)</div></div></div>
+<div class="page-header"><div><div class="page-title">🛡 관리자 관리</div><div class="page-subtitle">관리자 계정과 메뉴별 권한, 사용 기록 · 대표 전용</div></div></div>
 <div class="adm-tabs">
 <button class="adm-tab active" data-adm-tab="users" type="button">사용자 목록</button>
 <button class="adm-tab" data-adm-tab="log" type="button">감사 로그</button>
@@ -9351,7 +9351,7 @@ document.addEventListener('DOMContentLoaded',init);
     ]).then(function(r){
       if(r[0].error||r[1].error){err(r[0].error||r[1].error);return;}
       var ms=(r[0].data||[]).filter(function(m){return m.구분!=='예정';}), ys=r[1].data||[];
-      var f=ms[0]||{}, bank=String(f.통장_기준일||''), card=String(f.카드_기준일||''), bill=String(f.계산서_기준일||'');
+      var f=ms[0]||{}, bank=S.bank=String(f.통장_기준일||''), card=String(f.카드_기준일||''), bill=String(f.계산서_기준일||'');
       function md(s){return s?Number(s.slice(5,7))+'/'+Number(s.slice(8,10)):'없음';}
       function has(m){return bank&&String(m.월).slice(0,7)<=bank.slice(0,7);}
       function late(s){return !s||(Date.now()-new Date(s+'T00:00:00+09:00').getTime())>40*864e5;}
@@ -9433,7 +9433,7 @@ document.addEventListener('DOMContentLoaded',init);
         else if(t.상태==='예정'&&t.구분==='지출')pl+=Number(t.금액);
       });
       var h=monNav()+'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">'
-        +kpi('들어온 돈(가수금 제외)',ti)+kpi('쓴 돈',to)+kpi('남은 돈',ti-to)
+        +(S.bank&&S.month.slice(0,7)>S.bank.slice(0,7)?kpi('쓴 돈(카드만)',to)+'<div class="rp-src" style="margin:0;align-self:center"><span class="rp-late">이 달은 통장 자료가 없습니다.</span> 들어온 돈과 남은 돈은 통장 파일을 올린 뒤 계산됩니다.</div>':kpi('들어온 돈(가수금 제외)',ti)+kpi('쓴 돈',to)+kpi('남은 돈',ti-to))
         +(pl?kpi('예정지출(자금계획)',pl):'')+'</div><div id="acc-tx-form"></div>'
         +'<table class="acc-table"><tr><th>거래일</th><th>구분</th><th>카테고리</th><th>사업부</th><th>금액</th><th>거래처</th><th>수단</th><th>상태</th><th>적요</th><th></th></tr>';
       rows.forEach(function(t){
@@ -13220,7 +13220,7 @@ setTimeout(tick,300);
 @media(max-width:820px){.d3 .t2.bids td:nth-child(2),.d3 .t2.bids td:last-child{max-width:none;width:auto;white-space:normal}.d3 .t2 .flag{white-space:normal}.d3 .seg button{padding:6px 12px;font-size:13px}}
 #view-dashboard #dash-legacy[hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="/admin/rp-ui.css?v=1.0">
+<link rel="stylesheet" href="/admin/rp-ui.css?v=1.1">
 <script id="rp-dash-v3">
 /* RP-DASH-V3 (2026-12-25 대표 승인 「대시보드 권장 진행해」) — 첫 화면: 회사 흐름 → 오늘 먼저 할 일 → 마감·받을 돈 → 채울 곳·키울 곳 → 자세히 · 자료 = rpc_dashboard_v3 */
 (function(){

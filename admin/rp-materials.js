@@ -3,9 +3,10 @@
    원천 = rpc_material_board(아직 초안이 없는 편성 글 × 실사례·사실·현장 사진) — 읽기만 · 기존 표는 고치지 않는다
    묶음별 찾는 낱말 = DB 함수 fn_material_rules
    롤백 = marketing.html 의 이 스크립트 한 줄 제거
-   v1.1 · 2026-12-28 P5-A (대표 「권장 진행해」 12:16) — 초안 보관소 목록에 승인 시험 결과(승인 가능 · 승인 막힘 N곳)와 새로 넣을 사진 표시 · 사진 기준을 세 블로그 모두 10장으로 */
+   v1.1 · 2026-12-28 P5-A (대표 「권장 진행해」 12:16) — 초안 보관소 목록에 승인 시험 결과(승인 가능 · 승인 막힘 N곳)와 새로 넣을 사진 표시 · 사진 기준을 세 블로그 모두 10장으로
+   v1.2 · 2026-12-30 SYS (대표 「권장 진행해」 17:02) — 초안 보관소 목록에 「📋 복사 날짜 · 🔍 발행 글 사진 대조」 배지(window._caBadge · rpc_draft_copy_flags · marketing.html v1.96.1 RP-COPYALL 3단계) */
 (function(){
-if(window.RP_MATERIALS)return;window.RP_MATERIALS='1.1';
+if(window.RP_MATERIALS)return;window.RP_MATERIALS='1.2';
 var B=null,BAT=0,BP=null,W='일월화수목금토';
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function N(v){return Number(v||0).toLocaleString('ko-KR');}
@@ -89,13 +90,13 @@ window.renderDrafts=function(){
       if(r.상태==='draft'&&g.가능!=null)s=g.가능?['승인 가능','g']:['승인 막힘 '+g.막힘수+'곳','r'];
       if(d!==last){last=d;o+='<tr class="g"><td colspan="'+cs+'">'+md(d)+' — '+L.filter(function(q){return day(q.발행일)===d;}).length+'편</td></tr>';}
       var ph=(x.ph?'사진 '+x.ph:'')+(x.ph&&x.co?' + ':'')+(x.co?'콜라주 '+x.co:'')||'0장',ai=m.ai==null?'—':m.ai+'장';
-      o+='<tr class="go" onclick="openDraftReader(\''+r.id+'\')"><td>'+P('b',E(r.채널||'-'))+'</td><td class="t"><b>'+E(r.제목||'-')+'</b><div class="m" style="margin:0">'+E(r.핵심키워드||'')+'</div><div class="mo">'+P(s[1],s[0])+(pn?' <span class="am">'+pn+'</span>':'')+'</div></td>'
+      o+='<tr class="go" onclick="openDraftReader(\''+r.id+'\')"><td>'+P('b',E(r.채널||'-'))+'</td><td class="t"><b>'+E(r.제목||'-')+'</b><div class="m" style="margin:0">'+E(r.핵심키워드||'')+'</div><div class="mo">'+P(s[1],s[0])+(pn?' <span class="am">'+pn+'</span>':'')+(window._caBadge?' '+window._caBadge(r.id):'')+'</div></td>'
        +(HASPF?'<td>'+(m.pf&&m.pf.length?E(m.pf[0].slice(0,22))+(m.pf.length>1?' 외 '+(m.pf.length-1):''):'<span class="m">—</span>')+'</td>':'')
        +'<td>'+(x.st?P(x.st==='short'?'r':x.st==='few'?'o':'g',ph):'<span class="nw">'+ph+'</span>')+'</td><td class="nw">'+ai+(x.st?' <span class="m">모두 '+x.tt+'장</span>':'')+'</td><td class="nw">'+(m.ck?(m.f?P('r','막힘 '+m.f):'막힘 0')+' · 참고 '+m.w:'검사 전')+'</td><td>'+P(s[1],s[0])+(pn?'<div class="am">'+pn+'</div>':'')+'</td></tr>';});
     bx.innerHTML='<div class="rpm" style="margin:0">'+tbl(['채널','제목'].concat(HASPF?['실사례']:[],['현장 사진','AI','검사','상태']),o)+'</div>';if(pg)pg.innerHTML='<span style="font-size:13px;color:#64748b">줄을 누르면 아래에 글이 열립니다</span>';
   }else{
     var per=20,n=Math.max(1,Math.ceil(L.length/per));if(DP>n)DP=1;
-    L.slice((DP-1)*per,DP*per).forEach(function(r){o+='<tr class="go" onclick="openDraftReader(\''+r.id+'\')"><td class="nw">'+E(day(r.발행일||r.생성일).slice(2))+'</td><td>'+P('b',E(r.채널||'-'))+'</td><td class="t"><b>'+E(r.제목||'-')+'</b><div class="m" style="margin:0">'+E(r.핵심키워드||'')+'</div></td><td>'+(DV==='rejected'?E(String(r.거절_사유||'').slice(0,60)):/^https?:/.test(r.발행_url||'')?'<a href="'+E(r.발행_url)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#1d4ed8;text-decoration:none">글 보기</a>':'<span class="m">주소 없음</span>')+'</td></tr>';});
+    L.slice((DP-1)*per,DP*per).forEach(function(r){o+='<tr class="go" onclick="openDraftReader(\''+r.id+'\')"><td class="nw">'+E(day(r.발행일||r.생성일).slice(2))+'</td><td>'+P('b',E(r.채널||'-'))+'</td><td class="t"><b>'+E(r.제목||'-')+'</b><div class="m" style="margin:0">'+E(r.핵심키워드||'')+(window._caBadge?' '+window._caBadge(r.id):'')+'</div></td><td>'+(DV==='rejected'?E(String(r.거절_사유||'').slice(0,60)):/^https?:/.test(r.발행_url||'')?'<a href="'+E(r.발행_url)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#1d4ed8;text-decoration:none">글 보기</a>':'<span class="m">주소 없음</span>')+'</td></tr>';});
     bx.innerHTML='<div class="rpm" style="margin:0">'+tbl(['발행일','채널','제목',DV==='rejected'?'반려 사유':'글'],o)+'</div>';if(pg)pg.innerHTML=pagerHTML(DP,n,L.length,'gotoDraftPage');
   }
 };

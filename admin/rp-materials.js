@@ -4,9 +4,9 @@
    묶음별 찾는 낱말 = DB 함수 fn_material_rules
    롤백 = marketing.html 의 이 스크립트 한 줄 제거
    v1.1 · 2026-12-28 P5-A (대표 「권장 진행해」 12:16) — 초안 보관소 목록에 승인 시험 결과(승인 가능 · 승인 막힘 N곳)와 새로 넣을 사진 표시 · 사진 기준을 세 블로그 모두 10장으로
-   v1.2 · 2026-12-30 SYS (대표 「권장 진행해」 17:02) — 초안 보관소 목록에 「📋 복사 날짜 · 🔍 발행 글 사진 대조」 배지(window._caBadge · rpc_draft_copy_flags · marketing.html v1.96.1 RP-COPYALL 3단계) */
+   v1.2 · 2026-12-30 SYS (대표 「권장 진행해」 17:02) — 초안 보관소 목록에 「📋 복사 날짜 · 🔍 발행 글 사진 대조」 배지(window._caBadge · rpc_draft_copy_flags · marketing.html v1.96.1 RP-COPYALL 3단계) · v1.3 같은 날 — 목록 적재 뒤 _caFlagsLoad 호출(배지 데이터) */
 (function(){
-if(window.RP_MATERIALS)return;window.RP_MATERIALS='1.2';
+if(window.RP_MATERIALS)return;window.RP_MATERIALS='1.3';
 var B=null,BAT=0,BP=null,W='일월화수목금토';
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function N(v){return Number(v||0).toLocaleString('ko-KR');}
@@ -40,7 +40,7 @@ window.loadDrafts=async function(){
     var L=await all(function(){return sb.from('mk_blog_drafts').select('id,채널,핵심키워드,제목,자가검증_점수,상태,생성일,발행일,발행_url,거절_사유,글자수_네이버,글자수_티스토리,슬롯유형,슬롯_id,리라이트_원본url').or('슬롯유형.is.null,슬롯유형.neq.리라이트').order('발행일',{ascending:false,nullsFirst:false}).order('id');});
     allDrafts=L;window.allDrafts=L;await meta(L.filter(isOpen));DERR=null;
   }catch(e){DERR=e;}
-  dKpi();window.filterDrafts(DV);window._draftFlagsLoad();
+  dKpi();window.filterDrafts(DV);window._draftFlagsLoad();if(window._caFlagsLoad)window._caFlagsLoad();/* v1.3 복사·대조 배지 */
   try{var m=await all(function(){return sb.from('mk_blog_drafts').select('id,슬롯_id').not('슬롯_id','is',null).order('수정일',{ascending:false}).order('id');}),mp={};m.forEach(function(d){if(!mp[d.슬롯_id])mp[d.슬롯_id]=d.id;});window._draftBySlot=mp;}catch(e){}
 };
 function isOpen(r){return r.상태==='draft'||r.상태==='approved';}

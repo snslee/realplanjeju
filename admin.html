@@ -549,7 +549,7 @@ table.qt-items td.narrow input{text-align:right}
 <input type="search" id="flt-search" class="list-search" placeholder="회사·이름·전화·접수번호·이메일 검색">
 <select id="flt-status" class="filter-select"><option value="">상태 (전체)</option><option value="신규문의">신규문의</option><option value="확인">확인</option><option value="상담중">상담중</option><option value="견적발송">견적발송</option><option value="계약대기">계약대기</option><option value="계약완료">계약완료</option><option value="진행중">진행중</option><option value="종료">종료</option><option value="이탈">이탈</option><option value="취소">취소</option></select>
 <select id="flt-source" class="filter-select"><option value="">출처 (전체)</option><option value="문의유입">문의유입</option><option value="수동등록">수동등록(기존)</option></select>
-<select id="flt-bu" class="filter-select"><option value="">사업부 (전체)</option><option value="국내여행">국내여행</option><option value="행사이벤트">행사이벤트</option><option value="온라인마케팅">온라인마케팅</option><option value="마케팅교육">마케팅교육</option></select>
+<select id="flt-bu" class="filter-select"><option value="">사업부 (전체)</option><option value="국내여행">국내여행</option><option value="행사이벤트">행사이벤트</option><option value="온라인마케팅">온라인마케팅</option><option value="마케팅교육">마케팅교육</option><option value="해외여행">해외여행</option></select>
 <select id="flt-owner" class="filter-select"><option value="">담당자 (전체)</option><option value="snslee82@gmail.com">이동환</option><option value="gomsook6805@gmail.com">김현숙</option><option value="__none__">미배정</option></select>
 <select id="flt-period" class="filter-select"><option value="">기간 (전체)</option><option value="today">오늘</option><option value="week">이번 주 (월~일)</option><option value="month">이번 달</option><option value="3m">3개월</option><option value="custom">커스텀…</option></select>
 <input type="date" id="flt-from" class="filter-date" hidden>
@@ -600,6 +600,7 @@ table.qt-items td.narrow input{text-align:right}
     <label style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:#fff;border:0.5px solid #d1d5db;border-radius:6px;cursor:pointer"><input type="checkbox" class="vendor-bu-chk" value="행사이벤트"> 🎤 행사이벤트</label>
     <label style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:#fff;border:0.5px solid #d1d5db;border-radius:6px;cursor:pointer"><input type="checkbox" class="vendor-bu-chk" value="온라인마케팅"> 📱 온라인마케팅</label>
     <label style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:#fff;border:0.5px solid #d1d5db;border-radius:6px;cursor:pointer"><input type="checkbox" class="vendor-bu-chk" value="마케팅교육"> 📚 마케팅교육</label>
+    <label style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:#fff;border:0.5px solid #d1d5db;border-radius:6px;cursor:pointer"><input type="checkbox" class="vendor-bu-chk" value="해외여행"> ✈️ 해외여행</label>
     <label style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:#fff;border:0.5px solid #d1d5db;border-radius:6px;cursor:pointer;color:#888780"><input type="checkbox" class="vendor-bu-chk" value="공통"> 공통</label>
   </div>
   <table class="adm-table" id="vendor-table">
@@ -860,7 +861,7 @@ table.qt-items td.narrow input{text-align:right}
 <div><a href="#quotation/new" class="btn-primary">+ 신규 견적</a></div>
 </div>
 <div id="quotation-list-filters" class="qt-filters" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-<select id="qf-bu"><option value="">전체 사업부</option><option value="국내여행">국내여행</option><option value="행사이벤트">행사이벤트</option><option value="온라인마케팅">온라인마케팅</option><option value="마케팅교육">마케팅교육</option></select>
+<select id="qf-bu"><option value="">전체 사업부</option><option value="국내여행">국내여행</option><option value="행사이벤트">행사이벤트</option><option value="온라인마케팅">온라인마케팅</option><option value="마케팅교육">마케팅교육</option><option value="해외여행">해외여행</option></select>
 <select id="qf-status"><option value="">전체 상태</option><option value="작성중">작성중</option><option value="발송완료">발송완료</option><option value="재발송">재발송</option><option value="무효화">무효화</option><option value="수락">수락</option><option value="거절">거절</option><option value="만료">만료</option></select>
 <select id="qf-period"><option value="">전체 기간</option><option value="7">최근 7일</option><option value="30">최근 30일</option><option value="90">최근 90일</option></select>
 </div>
@@ -973,7 +974,8 @@ const COMPANY_INFO = {
     국내여행: { 은행: 'NH농협', 계좌번호: '301-0345-1194-81', 예금주: '리얼플랜제주(주)', 사업부_라벨: '리얼플랜제주(주) 국내여행사업부' },
     행사이벤트: { 은행: 'NH농협', 계좌번호: '301-0384-9381-21', 예금주: '리얼플랜제주(주)', 사업부_라벨: '리얼플랜제주(주) 행사이벤트사업부' },
     온라인마케팅: { 은행: 'NH농협', 계좌번호: '301-0312-7698-71', 예금주: '리얼플랜제주(주)', 사업부_라벨: '리얼플랜제주(주) 온라인마케팅사업부' },
-    마케팅교육: { 은행: 'NH농협', 계좌번호: '301-0312-7698-71', 예금주: '리얼플랜제주(주)', 사업부_라벨: '리얼플랜제주(주) 마케팅교육·컨설팅사업부' }
+    마케팅교육: { 은행: 'NH농협', 계좌번호: '301-0312-7698-71', 예금주: '리얼플랜제주(주)', 사업부_라벨: '리얼플랜제주(주) 마케팅교육·컨설팅사업부' },
+    해외여행: { 은행: 'NH농협', 계좌번호: '301-0345-1194-81', 예금주: '리얼플랜제주(주)', 사업부_라벨: '리얼플랜제주(주) 해외여행사업부' }
   }
 };
 window.COMPANY_INFO = COMPANY_INFO; // v2.18-A: window 노출
@@ -995,10 +997,13 @@ const QT_DEFAULTS = {
     account:_ciAcc("마케팅교육")},
   "국내여행":{feeShow:true,vatShow:false,trim:"없음",salePrice:true,tourReg:true,
     payment:"계약금 50% (계약 시) / 잔금 50% (복귀 후 7일 내)",
-    account:_ciAcc("국내여행")}
+    account:_ciAcc("국내여행")},
+  "해외여행":{feeShow:true,vatShow:false,trim:"없음",salePrice:false,tourReg:false,
+    payment:"계약금 30% (계약 시) / 중도금 50% (항공 발권 기한 전) / 잔금 20% (귀국 후 7일 내)",
+    account:_ciAcc("해외여행")}
 };
 const QT_GOV_PAYMENT = "프로젝트 완료 후 7일 이내 전액 입금";
-const QT_PREFIX = {"행사이벤트":"EVENT","온라인마케팅":"MKT","마케팅교육":"EDU","국내여행":"TOUR"};
+const QT_PREFIX = {"행사이벤트":"EVENT","온라인마케팅":"MKT","마케팅교육":"EDU","국내여행":"TOUR","해외여행":"OVS"};
 /* v2.27(sql/060) — 견적 연도. KST 기준. 하드코딩 '2026' 전면 대체 */
 function QT_YEAR(){
   try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric'}).format(new Date()); }
@@ -1069,6 +1074,7 @@ const QT_NOTE_TEMPLATES = {
   "국내여행":"상기 일정은 현지사정·천재지변으로 인해 변경될 수 있습니다.\n※ 포함: 항공·숙박·식사·차량·가이드·보험\n※ 불포함: 음료·주류·개인경비\n※ 결제: 계약금 50% / 잔금 출발 7일 전 (또는 계약금 30% / 잔금 70% 협의)",
   "행사이벤트":"행사 진행 중 우천·재해 시 별도 협의.\n※ 포함: 기획·운영·인력·장비·식음료\n※ 불포함: 별도 명시 외 항목\n※ 결제: 계약금 50% / 잔금 행사 후 7일 내",
   "온라인마케팅":"광고비는 별도 청구 (실제 집행분).\n※ 포함: 기획·운영·콘텐츠·관리\n※ 광고비 정산: 월말 정산서 발송\n※ 계약 기간 중 해지 시 잔여기간 환불 협의",
+  "해외여행":"견적 환율 기준일 명시 · 환율 ±3% 초과 변동 시 정산.\n※ 포함: 항공·숙박·식사·차량·한국어 가이드·일정 내 입장\n※ 불포함: 개인 경비·여권/비자·선택 체험\n※ 결제: 계약금 30% / 중도금 50%(항공 발권 기한 전) / 잔금 20%(귀국 후 7일 내)\n※ 취소·변경: 국외여행 표준약관 및 특약(여행경보 2단계 이상 포함)에 따름",
   "마케팅교육":"강의 일정 변경은 7일 전 통보.\n※ 포함: 강의·교재·다과\n※ 불포함: 출장비·숙박 (지방 출강 시)\n※ 결제: 강의 종료 후 7일 내 일괄"
 };
 /* v2.11.5: 국내여행 필수 품목 마스터 (10종 / 자동 수량 공식 / B+ 묶음 6) */
@@ -1156,7 +1162,7 @@ const QT_BU_DEFAULT_ITINERARY = {
   '수수료': false,
   '기타': false
 };
-const QT_BU_LIST = ["국내여행","행사이벤트","온라인마케팅","마케팅교육"];
+const QT_BU_LIST = ["국내여행","해외여행","행사이벤트","온라인마케팅","마케팅교육"];
 const state={user:null,session:null,adminRole:null,permissions:{},/* v2.9-E */ready:false,currentCustomerId:null,currentCustomerInq:null,currentCustomerBU:null,timelineOffset:0,timelineTotal:0,timelineLoading:false,editMode:false,currentRow:null,lastUpdatedAt:null,
 // v1.9 — 검색·필터·페이지네이션
 filters:{search:'',status:'',bu:'',owner:'',period:'',from:null,to:null,source:'',band:''},
@@ -1684,7 +1690,7 @@ function openNewInquiryModal(pre){
     +(RE?('<label style="display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1px solid #e6b0aa;border-radius:9px;background:#fdedec;font-size:12.5px;line-height:1.55;color:#7b241c;cursor:pointer;">'
         +'<input type="checkbox" id="nim-agree" style="margin-top:2px;"><span><b>(필수)</b> 이번 건도 새 접수라 개인정보 수집·이용 동의가 따로 필요합니다. 고객에게 안내하고 동의를 받았습니다.</span></label>'):'')
     +R2(F('회사(단체)명','nim-co','text','예: 평택시 진위면',1),F('연락처','nim-tel','text','010-0000-0000',1))
-    +R2(S('접수 경로','nim-route',['전화','메일','카카오톡','블로그','SNS','지인소개'],1),S('사업부','nim-bu',['국내여행','행사이벤트','온라인마케팅','마케팅교육'],1))
+    +R2(S('접수 경로','nim-route',['전화','메일','카카오톡','블로그','SNS','지인소개'],1),S('사업부','nim-bu',['국내여행','해외여행','행사이벤트','온라인마케팅','마케팅교육'],1))
     +R2(KNOWSEL,'<div style="font-size:11.5px;line-height:1.55;color:#6b7a8c;align-self:end;padding-bottom:4px;">접수 경로 = 문의를 <b>받은 곳</b><br>알게 된 곳 = 우리를 <b>처음 본 곳</b><br>예) 블로그 보고 전화 → 「전화」 + 「네이버 블로그」</div>')
     +R2(S('구분','nim-gubun',['기업','단체','개인','학교']),F('담당자','nim-mgr','text','예: 홍길동'))
     +R2(F('이메일','nim-email','text','contact@company.com'),F('사업자번호','nim-biz','text','000-00-00000'))
@@ -1815,7 +1821,7 @@ function openQuickInquiryModal(){
     +'<div>'+L('연락처',1)+'<input id="qim-tel" type="tel" placeholder="010-0000-0000" style="'+IS+'"></div>'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;">'
     +'<div>'+L('경로',1)+'<select id="qim-route" style="'+IS+'background:#fff;"><option value="전화">전화</option><option value="카카오톡">카카오톡</option></select></div>'
-    +'<div>'+L('사업부')+'<select id="qim-bu" style="'+IS+'background:#fff;"><option value="미확인">모름 · 나중에</option><option value="국내여행">국내여행</option><option value="행사이벤트">행사이벤트</option><option value="온라인마케팅">온라인마케팅</option><option value="마케팅교육">마케팅교육</option></select></div>'
+    +'<div>'+L('사업부')+'<select id="qim-bu" style="'+IS+'background:#fff;"><option value="미확인">모름 · 나중에</option><option value="국내여행">국내여행</option><option value="행사이벤트">행사이벤트</option><option value="온라인마케팅">온라인마케팅</option><option value="마케팅교육">마케팅교육</option><option value="해외여행">해외여행</option></select></div>'
     +'</div>'
     +'<div>'+L('희망일')+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;"><input id="qim-hm" type="month" title="달만 알 때" style="'+IS+'"><input id="qim-hd" type="date" title="날짜가 정해졌을 때" style="'+IS+'"></div><div style="font-size:11.5px;color:#8a97a8;margin-top:4px;">모르면 비워 두세요 · 달만 알면 왼쪽 · 날짜가 정해졌으면 오른쪽</div></div>'
     +'<div>'+L('알게 된 곳')+'<select id="qim-know" style="'+IS+'background:#fff;"><option value="">모름 · 안 물어봄</option>'+[['블로그',['네이버 블로그','티스토리 블로그']],['검색',['네이버 검색','구글 검색','네이버 플레이스']],['AI 검색',['ChatGPT','Perplexity','Gemini','Claude','네이버 AI 브리핑','기타 AI']],['SNS·유튜브',['인스타그램','유튜브','쓰레드','틱톡','페이스북','카카오톡 채널']],['커뮤니티·기타',['네이버 카페','당근','지인 소개','기타']]].map(gp=>'<optgroup label="'+gp[0]+'">'+gp[1].map(o=>'<option value="'+o+'">'+o+'</option>').join('')+'</optgroup>').join('')+'</select></div>'
@@ -1895,7 +1901,7 @@ function openAddCustomerModal(){
     +'<button type="button" id="acm-x" style="border:none;background:none;font-size:20px;cursor:pointer;color:#8a97a8;">×</button></div>'
     +'<div style="padding:20px 22px;display:grid;gap:13px;">'
     +fld('회사(단체)명 *','acm-co','text','예: ㈜리얼플랜')
-    +row2(sel2('사업부','acm-bu',['국내여행','행사이벤트','온라인마케팅','마케팅교육']),sel2('구분','acm-gubun',['기업','단체','개인','학교']))
+    +row2(sel2('사업부','acm-bu',['국내여행','해외여행','행사이벤트','온라인마케팅','마케팅교육']),sel2('구분','acm-gubun',['기업','단체','개인','학교']))
     +row2(fld('담당자','acm-mgr','text','예: 홍길동'),fld('담당자 연락처','acm-tel','text','010-0000-0000'))
     +fld('이메일','acm-email','text','contact@company.com')
     +sel2('이관 시점 상태','acm-status',['종료','계약완료','취소','이탈'])
@@ -2282,7 +2288,7 @@ function bindStatusModal(){
 /* ===== Day 4-1B v1.7 · 편집 모드 ===== */
 const EDITABLE_FIELDS=['구분','사업부','회사명','담당자명','연락처','회사연락처','이메일','시작일','종료일','일정조율가능','희망지역','예산','유입경로','요청사항','동의_콘텐츠','동의_마케팅','내부담당자','태그','비고','계약금액','품목요약'];
 const LOCKED_FIELDS=['접수번호','신청일시','동의_개인정보','고객상태'];
-const BU_OPTIONS=['국내여행','행사이벤트','온라인마케팅','마케팅교육'];
+const BU_OPTIONS=['국내여행','해외여행','행사이벤트','온라인마케팅','마케팅교육'];
 const GUBUN_OPTIONS=['기업','단체','개인','학교'];
 const SOURCE_OPTIONS=['전화','메일','카카오톡','블로그','SNS','지인소개','현장방문','네이버검색','구글검색','지식인','유튜브','인스타그램','틱톡','페이스북','쓰레드','기타'];  /* 2026-09-16 앞 6개 = 직원 접수 경로 · 나머지는 과거 값 호환 */
 
@@ -3429,6 +3435,7 @@ async function loadVendors(offset){
       '행사이벤트':'background:#E1F5EE;color:#04342C',
       '온라인마케팅':'background:#EEEDFE;color:#26215C',
       '마케팅교육':'background:#FCEBEB;color:#791F1F',
+      '해외여행':'background:#E0F2FE;color:#0C4A6E',
       '공통':'background:#F1EFE8;color:#5F5E5A'
     };
     tbody.innerHTML = data.map(v => {
@@ -3522,6 +3529,7 @@ async function openVendorDetail(id){
       '행사이벤트':'#E1F5EE;color:#04342C',
       '온라인마케팅':'#EEEDFE;color:#26215C',
       '마케팅교육':'#FCEBEB;color:#791F1F',
+      '해외여행':'#E0F2FE;color:#0C4A6E',
       '공통':'#F1EFE8;color:#5F5E5A'
     };
     const buArr = Array.isArray(v.r_사업부분류_목록) ? v.r_사업부분류_목록 : [];
@@ -3543,9 +3551,9 @@ async function openVendorDetail(id){
     const buArrCsv = (Array.isArray(v.r_사업부분류_목록) ? v.r_사업부분류_목록 : []).join(',');
     const tagCsv = (Array.isArray(v.r_태그) ? v.r_태그 : []).join(', ');
     /* 사업부 4 체크박스 (편집 모드에서 toggle 가능) */
-    const buCheckHtml = ['국내여행','행사이벤트','온라인마케팅','마케팅교육','공통'].map(b => {
+    const buCheckHtml = ['국내여행','해외여행','행사이벤트','온라인마케팅','마케팅교육','공통'].map(b => {
       const checked = (Array.isArray(v.r_사업부분류_목록) && v.r_사업부분류_목록.indexOf(b) >= 0) ? 'checked' : '';
-      const emoji = {'국내여행':'🏝','행사이벤트':'🎤','온라인마케팅':'📱','마케팅교육':'📚','공통':''}[b]||'';
+      const emoji = {'국내여행':'🏝','행사이벤트':'🎤','온라인마케팅':'📱','마케팅교육':'📚','해외여행':'✈️','공통':''}[b]||'';
       return `<label style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:#fff;border:0.5px solid #d6dce5;border-radius:6px;font-size:11.5px;margin-right:4px"><input type="checkbox" class="vd-edit-bu-chk" value="${b}" ${checked} disabled> ${emoji} ${b}</label>`;
     }).join('');
     basic.innerHTML = `
@@ -3952,8 +3960,8 @@ function openVendorNew(){
   /* 빈 값 form 렌더링 (openVendorDetail의 inp 헬퍼 동일 구조) */
   const inp = (key, val, type, w) => `<input type="${type||'text'}" data-vfld="${key}" value="${(val==null?'':escapeHtml(String(val)))}" placeholder="${({거래처명:'예: ㈜제주음향',사업자번호:'예: 819-12-34567',대표자:'예: 김○○',업태:'예: 서비스',종목:'예: 음향·렌탈',전화:'064-000-0000',팩스:'-',이메일:'예: contact@vendor.co.kr',주소:'제주특별자치도 …',계좌_은행:'예: NH농협',계좌_번호:'301-0000-0000-00',계좌_예금주:'예: ㈜제주음향',세금계산서_이메일:'tax@vendor.co.kr',결제조건:'예: 월말 마감 / 익월 15일',태그:'쉼표(,) 구분 입력'})[key]||''}" style="width:${w||'100%'};padding:6px 8px;border:0.5px solid #378ADD;border-radius:4px;font-size:13px;background:#fff;color:#1a2332" />`;
   const lab = s => `<div style="font-size:11px;color:#5a6478;margin-bottom:3px">${s}</div>`;
-  const buCheckHtml = ['국내여행','행사이벤트','온라인마케팅','마케팅교육','공통'].map(b => {
-    const emoji = {'국내여행':'🏝','행사이벤트':'🎤','온라인마케팅':'📱','마케팅교육':'📚','공통':''}[b]||'';
+  const buCheckHtml = ['국내여행','해외여행','행사이벤트','온라인마케팅','마케팅교육','공통'].map(b => {
+    const emoji = {'국내여행':'🏝','행사이벤트':'🎤','온라인마케팅':'📱','마케팅교육':'📚','해외여행':'✈️','공통':''}[b]||'';
     return `<label style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:#fff;border:0.5px solid #d6dce5;border-radius:6px;font-size:11.5px;margin-right:4px"><input type="checkbox" class="vd-edit-bu-chk" value="${b}"> ${emoji} ${b}</label>`;
   }).join('');
   basic.innerHTML = `
@@ -4467,6 +4475,7 @@ function qtBuildCreateForm(){
 <div class="qt-bu-card" data-bu="행사이벤트" onclick="qtSelectBU('행사이벤트')"><div class="qt-bu-name">🎤 행사·이벤트</div><div class="qt-bu-prefix">EVENT</div></div>
 <div class="qt-bu-card" data-bu="온라인마케팅" onclick="qtSelectBU('온라인마케팅')"><div class="qt-bu-name">📱 온라인 마케팅</div><div class="qt-bu-prefix">MKT</div></div>
 <div class="qt-bu-card" data-bu="마케팅교육" onclick="qtSelectBU('마케팅교육')"><div class="qt-bu-name">📚 마케팅 교육</div><div class="qt-bu-prefix">EDU</div></div>
+<div class="qt-bu-card" data-bu="해외여행" onclick="qtSelectBU('해외여행')"><div class="qt-bu-name">✈️ 해외여행</div><div class="qt-bu-prefix">OVS</div></div>
 </div>
 </div>
 </div>
@@ -5393,7 +5402,7 @@ window.qtAddSubtotalRow = qtAddSubtotalRow;
 function qtRenderItems(){
   /* v2.13 Phase 6a + v2.13.3 Phase 2: 사업부별 컬럼 분기 (12열 국내여행 / 9열 그 외) */
   const tb = $('#qt-items-body'); if(!tb)return;
-  const isTour = (state.qt.bu === '국내여행');
+  const isTour = (state.qt.bu === '국내여행' || state.qt.bu === '해외여행');
   const isEvent = (state.qt.bu === '행사이벤트');
   const isMkt = (state.qt.bu === '온라인마케팅' || state.qt.bu === '마케팅교육');
   /* 사업부별 datalist 매핑 (행사 신규 / 마케팅 자유기입 X) */
@@ -6642,7 +6651,8 @@ async function qtGeneratePDF(silent, docType){
       '국내여행':'국내여행업',
       '행사이벤트':'행사기획 및 대행',
       '온라인마케팅':'온라인홍보 및 광고대행업',
-      '마케팅교육':'마케팅 대행/교육/컨설팅'
+      '마케팅교육':'마케팅 대행/교육/컨설팅',
+      '해외여행':'국내외여행업'
     };
 
     // ===== ① 회사 정보 헤더 (최상단) =====
@@ -8981,6 +8991,7 @@ document.addEventListener('DOMContentLoaded',init);
     if(s.indexOf('MKT')>=0)return '온라인마케팅';
     if(s.indexOf('TOUR')>=0)return '국내여행';
     if(s.indexOf('EDU')>=0)return '마케팅교육';
+    if(s.indexOf('OVS')>=0)return '해외여행';
     return null;
   }
   function pcResolveBu(ct, cu){
@@ -8993,7 +9004,8 @@ document.addEventListener('DOMContentLoaded',init);
     '행사이벤트':'행사대행 계약서',
     '온라인마케팅':'마케팅 대행업무 계약서',
     '국내여행':'국내여행 계약서',
-    '마케팅교육':'마케팅 교육·컨설팅 계약서'
+    '마케팅교육':'마케팅 교육·컨설팅 계약서',
+    '해외여행':'국외여행 계약서'
   };
   /* 03 국내여행 = 갑/을 → 여행자/여행업자 */
   function gapLabel(bu){return bu==='국내여행'?'여행자':'갑';}
@@ -9493,7 +9505,7 @@ document.addEventListener('DOMContentLoaded',init);
       +fld('거래일','<input type="date" id="af-date" value="'+S.month.slice(0,8)+pad(new Date().getDate())+'" style="'+inp()+'">')
       +fld('구분','<select id="af-gubun" style="'+inp()+'"><option>지출</option><option>수입</option></select>')
       +fld('카테고리','<select id="af-cat" style="'+inp()+'">'+catOpt+'</select>')
-      +fld('사업부','<select id="af-bu" style="'+inp()+'"><option>본사공통</option><option>국내여행</option><option>행사이벤트</option><option>온라인마케팅</option><option>마케팅교육</option></select>')
+      +fld('사업부','<select id="af-bu" style="'+inp()+'"><option>본사공통</option><option>국내여행</option><option>행사이벤트</option><option>온라인마케팅</option><option>마케팅교육</option><option>해외여행</option></select>')
       +fld('금액','<input type="number" id="af-amt" style="'+inp()+';width:120px">')
       +fld('거래처','<input id="af-pt" style="'+inp()+'">')
       +fld('결제수단','<select id="af-pay" style="'+inp()+'"><option>계좌이체</option><option>카드</option><option>현금</option><option>기타</option></select>')
@@ -9682,7 +9694,7 @@ document.addEventListener('DOMContentLoaded',init);
       h+='</table><div style="font-weight:700;margin:14px 0 6px">미매칭 최근 50건</div>'
         +'<div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:8px;background:#f8fafc;border:1px solid #e6ebf2;border-radius:8px;padding:10px">'
         +'<label style="font-size:11px;color:#64748b;display:flex;flex-direction:column;gap:3px">카테고리<select id="au-bulk-cat" style="padding:5px 8px;border:1px solid #d6dce5;border-radius:6px;font-size:12px">'+_catOpt+'</select></label>'
-        +'<label style="font-size:11px;color:#64748b;display:flex;flex-direction:column;gap:3px">사업부<select id="au-bulk-bu" style="padding:5px 8px;border:1px solid #d6dce5;border-radius:6px;font-size:12px"><option>본사공통</option><option>국내여행</option><option>행사이벤트</option><option>온라인마케팅</option><option>마케팅교육</option></select></label>'
+        +'<label style="font-size:11px;color:#64748b;display:flex;flex-direction:column;gap:3px">사업부<select id="au-bulk-bu" style="padding:5px 8px;border:1px solid #d6dce5;border-radius:6px;font-size:12px"><option>본사공통</option><option>국내여행</option><option>행사이벤트</option><option>온라인마케팅</option><option>마케팅교육</option><option>해외여행</option></select></label>'
         +'<button class="acc-btn" onclick="accStageToTx()">☑ 선택 → 원장 일괄 생성</button>'
         +'<label style="font-size:12px;display:flex;align-items:center;gap:4px"><input type="checkbox" onclick="document.querySelectorAll(\'.au-ck\').forEach(function(c){c.checked=event.target.checked;})">전체선택</label>'
         +'<span style="font-size:11px;color:#94a3b8">체크한 미매칭을 원장(월별 입출금)에 확정 생성하고 자동 연결합니다</span></div>'
@@ -9898,7 +9910,7 @@ document.addEventListener('DOMContentLoaded',init);
   }
 window.apDaysFmt=function(arr){if(!arr||!arr.length)return '';var ds=arr.slice().sort();function nx(x){var d=new Date(x+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10);}var g=[],s0=ds[0],p0=ds[0];for(var i=1;i<ds.length;i++){if(ds[i]===nx(p0)){p0=ds[i];}else{g.push([s0,p0]);s0=p0=ds[i];}}g.push([s0,p0]);var out=[],py=null;g.forEach(function(r){var a=r[0],b=r[1];var af=(py===a.slice(0,4))?a.slice(5):a;py=b.slice(0,4);out.push(af+(b===a?'':' ~ '+(b.slice(0,4)===a.slice(0,4)?b.slice(5):b)));});return out.join(', ');};/*v2.57 휴가 사용일*/
   function payBadge(s){var paid=s==='지급완료';return '<span style="background:'+(paid?'#dcfce7;color:#166534':'#f1f5f9;color:#64748b')+';padding:1px 8px;border-radius:99px;font-size:11px">'+(paid?'지급완료':'미지급')+'</span>';}
-  var DEPT_ACCT={'국내여행':'301-0345-1194-81','행사이벤트':'301-0384-9381-21','온라인마케팅':'301-0312-7698-71','마케팅교육':'301-0312-7698-71','본사공통':'301-0312-7698-71'};
+  var DEPT_ACCT={'국내여행':'301-0345-1194-81','행사이벤트':'301-0384-9381-21','온라인마케팅':'301-0312-7698-71','마케팅교육':'301-0312-7698-71','해외여행':'301-0345-1194-81','본사공통':'301-0312-7698-71'};
   function acctIdForDept(bu){
     var l=(P.master.accs||[]).filter(function(a){return a['결재사용']!==false&&(a['기본사업부']||[]).indexOf(bu)>=0;});
     if(l.length)return l[0].id;
@@ -9989,7 +10001,7 @@ window.apDaysFmt=function(arr){if(!arr||!arr.length)return '';var ds=arr.slice()
     if(cs){
       if(cu){
         var pfx=String(cu.접수번호||'').split('-')[0];
-        var PB={EVENT:'행사이벤트',TOUR:'국내여행',MKT:'온라인마케팅',EDU:'마케팅교육'};
+        var PB={EVENT:'행사이벤트',TOUR:'국내여행',MKT:'온라인마케팅',EDU:'마케팅교육',OVS:'해외여행'};
         var mis=(PB[pfx]&&cu.사업부&&PB[pfx]!==cu.사업부);
         var bits=[];
         if(cu.접수번호)bits.push('접수 '+esc(cu.접수번호));
@@ -10264,7 +10276,7 @@ window.apDaysFmt=function(arr){if(!arr||!arr.length)return '';var ds=arr.slice()
   window.apAddItem=function(){P.items.push({거래처_id:'',거래처명:'',입금은행:'',입금계좌번호:'',예금주:'',금액:'',비고:'',분야:'',거래처저장:false});renderItems();};
   window.apDelItem=function(i){P.items.splice(i,1);if(P.items.length===0)P.items.push({거래처_id:'',거래처명:'',입금은행:'',입금계좌번호:'',예금주:'',금액:'',비고:'',분야:'',거래처저장:false});renderItems();};
 
-  var BU_CAT={'행사이벤트':['행사비','인력비','외주용역비','숙박','교통버스'],'국내여행':['교통버스','숙박','체험','식대','항공'],'온라인마케팅':['광고선전','외주용역비','소프트웨어'],'마케팅교육':['인력비','외주용역비','식대'],'본사공통':['지급수수료','통신비','임대료','기타지출']};
+  var BU_CAT={'행사이벤트':['행사비','인력비','외주용역비','숙박','교통버스'],'국내여행':['교통버스','숙박','체험','식대','항공'],'온라인마케팅':['광고선전','외주용역비','소프트웨어'],'마케팅교육':['인력비','외주용역비','식대'],'해외여행':['항공','숙박','교통버스','식대','체험','외주용역비','보험'],'본사공통':['지급수수료','통신비','임대료','기타지출']};
   function apCatOpt(bu,sel){
     var pref=BU_CAT[bu]||[];
     var list=(P.master.cats||[]).filter(function(c){return c.유형!=='수입'&&c.유형!=='자산';});
@@ -10283,7 +10295,7 @@ window.apDaysFmt=function(arr){if(!arr||!arr.length)return '';var ds=arr.slice()
     var d=prefill||null;
     var catOpt=apCatOpt((d&&d.사업부)||'본사공통',(d&&d.카테고리_id)||'');
     var accOpt='<option value="">계좌 미지정</option>'+P.master.accs.filter(function(a){return a['결재사용']!==false||(d&&d.출금계좌_id===a.id);}).map(function(a){return '<option value="'+a.id+'"'+(d&&d.출금계좌_id===a.id?' selected':'')+'>'+eq(a.별칭)+(a['결재사용']===false?' (결재 미사용)':'')+'</option>';}).join('');
-    var buOpt=['본사공통','국내여행','행사이벤트','온라인마케팅','마케팅교육'].map(function(b){return '<option'+(d&&d.사업부===b?' selected':'')+'>'+b+'</option>';}).join('');
+    var buOpt=['본사공통','국내여행','해외여행','행사이벤트','온라인마케팅','마케팅교육'].map(function(b){return '<option'+(d&&d.사업부===b?' selected':'')+'>'+b+'</option>';}).join('');
     var typeOpt=['지출결의','경비정산','품의','인장사용','휴가','출장','세금계산서요청'].map(function(t){return '<option'+(d&&d.유형===t?' selected':'')+'>'+t+'</option>';}).join('');
     var payOpt=['계좌이체','카드','현금','기타'].map(function(x){return '<option'+(d&&d.결제수단===x?' selected':'')+'>'+x+'</option>';}).join('');
     P.items=(d&&d.__items)?d.__items.slice():[];
@@ -12405,9 +12417,9 @@ setTimeout(tick,300);
   function num(v){if(v==null)return null;var s=String(v).replace(/[^0-9.\-]/g,'');if(s==='')return null;var n=Number(s);return isNaN(n)?null:n;}
   function note(m,t){try{var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;right:18px;bottom:18px;z-index:10060;max-width:420px;padding:10px 14px;border-radius:8px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.2);color:#fff;background:'+(t==='success'?'#146c3a':(t==='warn'?'#b35c00':'#1e3a5f'));document.body.appendChild(d);setTimeout(function(){d.remove();},3500);}catch(e){console.log(m);}}
   function today(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}}
-  var BU=['국내여행','행사이벤트','온라인마케팅','마케팅교육'];
-  var BU_ICON={'국내여행':'🏝','행사이벤트':'🎤','온라인마케팅':'📱','마케팅교육':'📚'};
-  var CATS_BU={'국내여행':['숙박','식당','관광체험','차량','항공','인력','보험','기타'],'행사이벤트':['무대·음향','대관·식음','식음·케이터링','식당','MC·진행','인력','인쇄·제작','기념품','체험','기타'],'온라인마케팅':['콘텐츠 외주','광고','제작','기타'],'마케팅교육':['강사','교재·자료','대관','식음','기타']};
+  var BU=['국내여행','해외여행','행사이벤트','온라인마케팅','마케팅교육'];
+  var BU_ICON={'국내여행':'🏝','해외여행':'✈️','행사이벤트':'🎤','온라인마케팅':'📱','마케팅교육':'📚'};
+  var CATS_BU={'국내여행':['숙박','식당','관광체험','차량','항공','인력','보험','기타'],'행사이벤트':['무대·음향','대관·식음','식음·케이터링','식당','MC·진행','인력','인쇄·제작','기념품','체험','기타'],'온라인마케팅':['콘텐츠 외주','광고','제작','기타'],'마케팅교육':['강사','교재·자료','대관','식음','기타'],'해외여행':['항공','숙박','식당','차량','가이드','입장·체험','기관 섭외','인솔자','보험','기타']};
   var CATS=CATS_BU['국내여행'];
   function catsOf(bu){var b=(CATS_BU[bu]||['기타']).slice();(C.rates||[]).forEach(function(r){if(r.사업부===bu&&r.분류&&b.indexOf(r.분류)<0)b.push(r.분류);});return b;}
   var SEASONS=['연중','봄','여름','가을','겨울','성수기','준성수기','비수기'];
@@ -12757,7 +12769,7 @@ setTimeout(tick,300);
     return h+'</table></div>';
   }
   window.rpPriceEditRate=function(id){var r=(C.rates||[]).filter(function(x){return x.id===id;})[0];if(r)rateModal(r,{},rpPriceInit);};
-  function prefixOf(bu){return {'국내여행':'TR-','행사이벤트':'EV-','온라인마케팅':'MK-','마케팅교육':'ED-'}[bu];}
+  function prefixOf(bu){return {'국내여행':'TR-','해외여행':'OV-','행사이벤트':'EV-','온라인마케팅':'MK-','마케팅교육':'ED-'}[bu];}
   function renderProds(){
     var pf=prefixOf(PG.bu);
     var rows=(C.prods||[]).filter(function(p){return p.코드&&p.코드.indexOf(pf)===0&&p.is_active!==false&&matchQ([p.코드,p.품명,p.규격,p.근거].join(' '));});
@@ -12889,7 +12901,7 @@ setTimeout(tick,300);
     loadTypes().then(function(){
       var ts=(C.types||[]).filter(function(t){return t.사업부===s.bu;});
       var cur=ts.filter(function(t){return t.코드===QT.code;})[0];
-      var isTour=s.bu==='국내여행',isEdu=s.bu==='마케팅교육';
+      var isTour=(s.bu==='국내여행'||s.bu==='해외여행'),isEdu=s.bu==='마케팅교육';
       var h='<h3 style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><span><span class="qt-step-num">★</span>가견적 — 유형을 고르면 본문 항목이 바로 채워집니다</span><span style="font-size:11px;font-weight:400;color:#5a6478">채운 뒤 행 추가·삭제·수정은 아래 3번 표에서 자유롭게</span></h3>'
         +'<div class="prp-types">'+ts.map(function(t){return '<div class="prp-type'+(QT.code===t.코드?' on':'')+'" onclick="rpQtPick(\''+esc(t.코드)+'\')"><b>'+esc(t.유형)+'</b><span>'+esc(t.인원_구간||'')+(t.기본_인원?' · 기본 '+t.기본_인원+'명':'')+(t.기본_일수>1?' · '+t.기본_일수+'일':'')+'</span></div>';}).join('')+'</div>';
       if(cur){

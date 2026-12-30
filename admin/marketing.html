@@ -2314,7 +2314,9 @@ async function _photoWaitOk(id){
     const d=await sb.from('mk_blog_drafts').select('슬롯_id').eq('id',id).maybeSingle();
     if(d.error)throw d.error;
     /* ★2026-12-28 — 사진 묶음이 있는 글은 AI 그림까지 합쳐 남은 장수를 묻는다. */
-    const m=await sb.from('mk_draft_media').select('번호,제목,소제목번호').eq('초안_id',id).is('완료시각',null).order('번호');
+    const m=await sb.from('mk_draft_media').select('번호,제목,소제목번호,웹주소').eq('초안_id',id).is('완료시각',null).order('번호');
+    /* v1.96.6 「② 본문+사진 복사」로 사진이 같이 들어가는 글은 묻지 않는다 */
+    if(!m.error&&m.data&&m.data.length&&_dmAuto(m.data))return true;
     if(!m.error&&m.data&&m.data.length)return confirm('아직 삽입완료로 표시하지 않은 사진이 '+m.data.length+'장 있습니다.\n\n'+m.data.map(function(x){return _dmNm(x.번호)+' '+x.제목+(x.소제목번호?' (소제목 '+x.소제목번호+')':'');}).join('\n')+'\n\n그래도 승인할까요?\n(발행할 때 이 사진을 꼭 넣어 주세요)');
     if(!d.data||!d.data.슬롯_id)return true;
     const p=await sb.from('mk_photo_assets').select('배정_위치,자산종류').eq('배정_슬롯_id',d.data.슬롯_id).eq('사용여부','후보선정').not('배정_채널','is',null);
@@ -2965,10 +2967,11 @@ function mdRender(md,opt){
     if(hm){var hLv=(opt&&opt.levels)?Math.min(Math.max(hm[1].length,2),4):3;html+='<h'+hLv+' style="font-size:'+((opt&&opt.h19&&hm[1].length===2)?'19px':'1.05rem')+';font-weight:700;margin:18px 0 8px;color:#0f172a">'+inline(hm[2])+'</h'+hLv+'>';
       if(hm[1].length===2){h2n++;if(opt&&opt.afterH2){html+=opt.afterH2(h2n)||'';}}/* v1.96.0 소제목(##) 뒤에 사진 끼우기 */
       i++;continue;}
-    if(/^https?:\/\/\S+$/.test(ln.trim())){var u=ln.trim(),bx=(opt&&opt.box)?opt.box(u):'';html+=bx||('<p style="margin:0 0 14px"><a href="'+u+'" style="color:#2563eb;word-break:break-all">'+u+'</a></p>');i++;continue;}
+    if(/^https?:\/\/\S+$/.test(ln.trim())){var u=ln.trim(),bx=(opt&&opt.box)?opt.box(u):'';html+=bx||('<p style="margin:0 0 14px"><a href="'+u+'" style="color:#2563eb;word-break:break-all">'+u+'</a></p>'+((opt&&opt.gap)||''));i++;continue;}
     var para=[ln];i++;
     while(i<lines.length&&!/^\s*$/.test(lines[i])&&!isRow(lines[i])&&!/^#{1,6}\s/.test(lines[i])&&!/^https?:\/\/\S+$/.test(lines[i].trim())){para.push(lines[i]);i++;}
     html+='<p style="margin:0 0 14px;line-height:1.9">'+para.map(inline).join('<br>')+'</p>';
+    if(opt&&opt.gap){var j=i;while(j<lines.length&&/^\s*$/.test(lines[j]))j++;if(j<lines.length&&!isRow(lines[j])&&!(opt.box&&/^https?:\/\/\S+$/.test(lines[j].trim())))html+=opt.gap;}/* v1.96.6 네이버 문단 사이 빈 줄 */
   }
   return html;
 }
@@ -3072,7 +3075,7 @@ async function _dmLoad(id){
   if(r.error){console.error('draft media',r.error);showToast('⚠️ 사진 순서를 읽지 못했습니다 — 예전 목록으로 보여 드립니다');return [];}
   return r.data||[];
 }
-var _DM_CSS='<style>.dm{margin-top:22px;scroll-margin-top:72px;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;background:#fff}.dm-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;background:#eff6ff;border-bottom:1px solid #bae6fd}.dm-tt{flex:1 1 230px;min-width:0}.dm-tt b{display:block;font-size:17px;color:#0f172a}.dm-tt span{font-size:13px;color:#64748b}.dm .dm-big{border:0;border-radius:8px;color:#fff;font-weight:700;font-size:15px;padding:11px 16px;cursor:pointer;white-space:nowrap}.dm-big.f{background:#2563eb}.dm-big.d{background:#16a34a}.dm-big.u{background:#fff!important;color:#166534!important;border:1px solid #86efac!important}.dm-warn{padding:10px 16px;background:#fef2f2;color:#b91c1c;font-size:13px;font-weight:700;border-bottom:1px solid #fecaca}.dm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px}.dm-c{border:1px solid #dbe3ec;border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}.dm-c.ok{border-color:#86efac;background:#f0fdf4}.dm-im{position:relative;aspect-ratio:16/9;background:#e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:13px}.dm-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.dm-no{position:absolute;left:8px;top:8px;background:#0f172a;color:#fff;font-weight:700;font-size:19px;line-height:1.35;border-radius:7px;padding:1px 10px}.dm-no.lo{top:auto;bottom:8px}.dm-kd{position:absolute;right:8px;top:8px;font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;background:#fff;color:#0369a1}.dm-kd.ai{color:#5b21b6}.dm-ok{position:absolute;right:8px;bottom:8px;font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;background:#16a34a;color:#fff}.dm-bd{padding:9px 11px 11px;font-size:13px;line-height:1.45;display:flex;flex-direction:column;flex:1}.dm-bd b{font-size:14px;color:#1e293b}.dm-pos{color:#475569;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dm-bt{display:flex;gap:6px;margin-top:auto;padding-top:8px;flex-wrap:wrap}.dm .dm-b{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:6px;font-size:12px;padding:4px 10px;cursor:pointer;white-space:nowrap}.dm-ft{padding:0 16px 14px;font-size:12.5px;color:#64748b}.dm-top.nw{background:#fffbeb;border-bottom-color:#fde68a}.dm-no.nw{background:#b45309}.dm-at{color:#0f172a;margin-top:3px}.dm-old{border-top:1px solid #e2e8f0}.dm-old summary{padding:12px 16px;cursor:pointer;font-size:13.5px;font-weight:700;color:#334155}@media(min-width:1800px){.dm-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:1000px){.dm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.dm{margin-left:-20px;margin-right:-20px}.dm-grid{gap:9px;padding:10px}.dm-big{flex:1 1 100%}.dm-big.f,.dm-ft{display:none}.dm-no{font-size:16px;left:6px;top:6px;padding:1px 8px}.dm-no.lo{top:auto;bottom:6px}.dm-kd{right:6px;top:6px;font-size:11px;padding:2px 6px}.dm-ok{right:6px;bottom:6px;font-size:11px;padding:2px 6px}.dm-bd{padding:8px 9px 9px}.dm .dm-b{flex:1;padding:6px 4px}}</style>';
+var _DM_CSS='<style>.dm{margin-top:22px;scroll-margin-top:72px;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;background:#fff}.dm-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;background:#eff6ff;border-bottom:1px solid #bae6fd}.dm-tt{flex:1 1 230px;min-width:0}.dm-tt b{display:block;font-size:17px;color:#0f172a}.dm-tt span{font-size:13px;color:#64748b}.dm .dm-big{border:0;border-radius:8px;color:#fff;font-weight:700;font-size:15px;padding:11px 16px;cursor:pointer;white-space:nowrap}.dm-big.f{background:#2563eb}.dm-big.d{background:#16a34a}.dm-big.u{background:#fff!important;color:#166534!important;border:1px solid #86efac!important}.dm-warn{padding:10px 16px;background:#fef2f2;color:#b91c1c;font-size:13px;font-weight:700;border-bottom:1px solid #fecaca}.dm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px}.dm-c{border:1px solid #dbe3ec;border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}.dm-c.ok{border-color:#86efac;background:#f0fdf4}.dm-im{position:relative;aspect-ratio:16/9;background:#e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:13px}.dm-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.dm-no{position:absolute;left:8px;top:8px;background:#0f172a;color:#fff;font-weight:700;font-size:19px;line-height:1.35;border-radius:7px;padding:1px 10px}.dm-no.lo{top:auto;bottom:8px}.dm-kd{position:absolute;right:8px;top:8px;font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;background:#fff;color:#0369a1}.dm-kd.ai{color:#5b21b6}.dm-ok{position:absolute;right:8px;bottom:8px;font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;background:#16a34a;color:#fff}.dm-bd{padding:9px 11px 11px;font-size:13px;line-height:1.45;display:flex;flex-direction:column;flex:1}.dm-bd b{font-size:14px;color:#1e293b}.dm-pos{color:#475569;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dm-bt{display:flex;gap:6px;margin-top:auto;padding-top:8px;flex-wrap:wrap}.dm .dm-b{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:6px;font-size:12px;padding:4px 10px;cursor:pointer;white-space:nowrap}.dm-ft{padding:0 16px 14px;font-size:12.5px;color:#64748b}.dm-au{font-size:13.5px;font-weight:700;color:#1e40af}.dm-au.ok{color:#166534}.dm-ud{border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:7px;padding:6px 11px;font-size:12.5px;cursor:pointer}.dm-top.nw{background:#fffbeb;border-bottom-color:#fde68a}.dm-no.nw{background:#b45309}.dm-at{color:#0f172a;margin-top:3px}.dm-old{border-top:1px solid #e2e8f0}.dm-old summary{padding:12px 16px;cursor:pointer;font-size:13.5px;font-weight:700;color:#334155}@media(min-width:1800px){.dm-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:1000px){.dm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.dm{margin-left:-20px;margin-right:-20px}.dm-grid{gap:9px;padding:10px}.dm-big{flex:1 1 100%}.dm-big.f,.dm-ft{display:none}.dm-no{font-size:16px;left:6px;top:6px;padding:1px 8px}.dm-no.lo{top:auto;bottom:6px}.dm-kd{right:6px;top:6px;font-size:11px;padding:2px 6px}.dm-ok{right:6px;bottom:6px;font-size:11px;padding:2px 6px}.dm-bd{padding:8px 9px 9px}.dm .dm-b{flex:1;padding:6px 4px}}</style>';
 function _dmNm(n){return n>50?('추가 '+(n-50)):String(n).padStart(2,'0');}
 function _dmPanel(rows,id,data){
   window._dmRows=rows;window._dmId=id;window._dmMeta={ch:data.채널,dt:data.발행일,tot:data.__tot||0};
@@ -3096,7 +3099,7 @@ function _dmPanel(rows,id,data){
   return _DM_CSS+'<div class="dm" id="draft-photos-sec"><div class="dm-top"><div class="dm-tt"><b>'+(base.length?'사진 넣는 순서':'새로 넣은 사진')+' · '+where+'</b>'
     +'<span>모두 '+rows.length+'장 (AI 그림 '+ai+' · 현장 사진 '+(rows.length-ai)+')'+(left&&left<rows.length?' · 남은 사진 '+left+'장':'')+'</span></div>'
     +'<button class="dm-big f" onclick="_dmFolder()">이 글 사진 폴더 열기</button>'+(add.length&&la?'<button class="dm-big f" onclick="_dmFolder(1)">새 사진 폴더 열기</button>':'')
-    +(left?'<button class="dm-big d" onclick="_dmAll(false)">이 글 사진 모두 삽입완료</button>':(add.length?'<button class="dm-big u" onclick="_dmAll(true,1)">새 사진 '+add.length+'장 넣음 · 되돌리기</button>':'<button class="dm-big u" onclick="_dmAll(true)">모두 삽입완료됨 · 되돌리기</button>'))+'</div>'
+    +(left?(_dmAuto(rows)?'<span class="dm-au">「② 본문+사진 복사」를 누르면 「넣음」으로 자동 표시됩니다</span>':'<button class="dm-big d" onclick="_dmAll(false)">이 글 사진 모두 삽입완료</button>'):(add.length?'<button class="dm-big u" onclick="_dmAll(true,1)">새 사진 '+add.length+'장 넣음 · 되돌리기</button>':'<span class="dm-au ok">✅ 사진 '+rows.length+'장 넣음'+_dmWhen(rows)+'</span><button class="dm-ud" onclick="_dmAll(true)">되돌리기</button>'))+'</div>'
     +'<div id="dm-warn"></div><div class="dm-grid">'+all.map(card).join('')+'</div>'
     +'<div class="dm-ft">폴더 안 사진 이름의 번호가 넣는 순서입니다. 소제목과 캡션은 폴더 맨 끝 「99_넣는순서.txt」에도 적혀 있습니다.</div></div>';
 }
@@ -3104,6 +3107,15 @@ function _dmPanel(rows,id,data){
 function _dmNone(isDraft,nImg,nPh){
   if(!isDraft||!(nImg+nPh))return '';
   return '<div style="margin-top:20px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;border-radius:10px;padding:11px 14px;font-size:.86rem;font-weight:700">사진 묶음이 아직 준비되지 않았습니다 — AI 그림 '+nImg+'장, 현장 사진 '+nPh+'장이 번호 폴더에 없습니다.</div>';
+}
+/* v1.96.6 사진이 전부 서버 주소를 갖고 있으면 「② 본문+사진 복사」 한 번에 들어간다 → 넣음 자동 표시. 새 사진만 더 넣는 묶음(51번~)과 주소 없는 옛 글은 예전 버튼을 쓴다. */
+function _dmAuto(rows){return rows.some(function(r){return r.번호<=50;})&&rows.every(function(r){return !!r.웹주소;});}
+function _dmWhen(rows){var t=rows.map(function(r){return r.완료시각||'';}).sort().pop();if(!t)return '';var d=new Date(t),z=function(n){return String(n).padStart(2,'0');};return ' · '+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes());}
+async function _caAutoDone(id,rows){
+  if(!_dmAuto(rows)||!rows.some(function(r){return !r.완료시각;}))return;
+  var u=await sb.rpc('rpc_draft_media_done',{p_draft:id,p_no:null,p_undo:false});
+  if(u.error){console.warn('auto done',u.error);showToast('⚠️ 복사는 됐지만 사진 「넣음」 표시를 못 했습니다');return;}
+  if(window.__openDraftId===id){_dmSync(rows,true);_dmRefresh(id);}
 }
 function _dmRow(no){return (window._dmRows||[]).find(function(r){return r.번호===no;});}
 function _dmCopy(no){var r=_dmRow(no);if(!r)return;_imgCopyText(r.설명문||'',function(){showToast(_dmNm(no)+(no>50?' ':'번 ')+(r.종류==='AI'?'설명(alt)':'캡션')+' 복사됨');});}
@@ -3174,11 +3186,45 @@ var _LB={'013a5bb3-83c3-4e86-9da5-111ebc38baf8':{
   'https://realplanjeju.com/insight/corporate-tour/':{n:3,t:'국내관광 여행사 맡기는 범위 총정리와 견적·취소 기준',d:'항공·숙박·차량·식사·인솔을 한 계약으로',h:'realplanjeju.com'},
   'https://realplanjeju.com/':{n:4,t:'리얼플랜제주 — 행사 전문 여행사, 기획부터 운영까지',d:'워크숍·수학여행·단체여행·체육대회 토탈 대행',h:'realplanjeju.com'}
 }};
+/* 시험 2 (대표 12/30 22:01) — 네이버가 만드는 박스와 같은 450×383. 1 = 네이버 정식 박스 코드(크롬이 지우지 않는 복사 방식) · 2 = 그림 900×766을 450으로 · 3 = 그림 450×383 그대로 */
+var _LB2={'141b79a8-72df-4f2f-9c6d-5af1a3f6ea94':1},_LB2_IMG='https://iodfqlkeiwxyuojwcozv.supabase.co/storage/v1/object/public/web-assets/blogbox/141b79a8/';
+_LB['141b79a8-72df-4f2f-9c6d-5af1a3f6ea94']={
+  'https://blog.naver.com/realplan_travel/224253087905':{n:1,t:'초등학교 수학여행 제주 봉래초 실사례 여름 예약 전 필독',d:'봉래초 학생들이 실제로 다녀온 제주 수학여행 코스',h:'blog.naver.com'},
+  'https://blog.naver.com/realplan_travel/224471261097':{n:2,t:'초등학교 수학여행 일정, 제주도 2박3일 쉬는 시간부터 넣기',d:'초등학교 수학여행을 맡게 되면 선생님은 지난해 계획서부터 찾아보실 거예요.',h:'blog.naver.com'},
+  'https://realplanjeju.com/insight/school-trip/':{n:3,t:'제주 수학여행, 봄에 가려면 학교는 무엇부터 정해야 하나요?',d:'2027년 봄(4~6월)에 제주로 수학여행을 가는 학교는 출발 3개월 전 일정·예산',h:'realplanjeju.com'},
+  'https://realplanjeju.com/':{n:4,t:'리얼플랜제주 — 행사 전문 여행사, 기획부터 운영까지',d:'워크숍·수학여행·단체여행·기공식·체육대회·콘서트 토탈 대행',h:'realplanjeju.com'}
+};
+function _lb2Html(b,u,kind){
+  var U=_ie(u),T=_ie(b.t),S=function(f){return '<p style="margin:14px 0 6px"><a href="'+U+'" target="_blank"><img src="'+_LB2_IMG+'box'+b.n+f+'" alt="'+T+'" width="450" height="383" style="width:450px;height:383px"></a></p>';};
+  if(kind==='e')return S('_2x.jpg');
+  if(kind==='f')return S('_1x.jpg');
+  var I='SE-'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+b.n),G=_LB2_IMG+'thumb'+b.n+'.jpg',J=_ie(JSON.stringify({type:'v2_oglink',id:I,data:{link:u,isVideo:'false',thumbnail:G}}));
+  return '<div class="se-component se-oglink se-l-large_image __se-component" id="'+I+'"><div class="se-component-content"><div class="se-section se-section-oglink se-l-large_image se-section-align-left"><div class="se-module se-module-oglink">'
+    +'<a href="'+U+'" class="se-oglink-thumbnail __se_link" target="_blank"><img src="'+G+'" class="se-oglink-thumbnail-resource" alt=""></a>'
+    +'<a href="'+U+'" class="se-oglink-info __se_link" target="_blank"><div class="se-oglink-info-container"><strong class="se-oglink-title">'+T+'</strong><p class="se-oglink-summary">'+_ie(b.d)+'</p><p class="se-oglink-url">'+_ie(b.h)+'</p></div></a></div></div></div>'
+    +'<script type="text/data" class="__se_module_data" data-module="'+J+'" data-module-v2="'+J+'"><\/script></div>';
+}
+function _lbRaw(html,plain){
+  var ok=false,h=function(e){e.preventDefault();e.stopImmediatePropagation();e.clipboardData.setData('text/html',html);e.clipboardData.setData('text/plain',plain);ok=true;};
+  document.addEventListener('copy',h,true);try{document.execCommand('copy');}catch(e){}document.removeEventListener('copy',h,true);return ok;
+}
+function _lbCatch(e){
+  e.preventDefault();var d=e.clipboardData,o={at:new Date().toISOString(),types:{}};
+  Array.prototype.forEach.call(d.types,function(t){if(t!=='Files')o.types[t]=String(d.getData(t)).slice(0,200000);});
+  try{localStorage.setItem('rp_lb_catch',JSON.stringify(o));}catch(x){}
+  e.target.value='읽었습니다 ✓';showToast('✅ 네이버 박스 정보를 읽었습니다');
+}
+function _lb2Bar(id){
+  return '<span style="width:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px dashed #93c5fd;padding-top:9px;margin-top:2px;font-size:.8rem;color:#1e3a8a"><b>🧪 네이버 박스 크기 시험(이 글만)</b>'
+    +'<button class="ca-btn" style="background:#b45309" onclick="_lbCompare(\''+id+'\')">시험 1 · 박스 3가지 한 번에 복사</button>'
+    +'<label>② 복사에 쓸 박스 <select id="lb-kind" style="padding:5px 8px;border:1px solid #93c5fd;border-radius:6px"><option value="e">2번 · 그림 박스(선명)</option><option value="f">3번 · 그림 박스(450 그대로)</option><option value="d">1번 · 네이버 정식 박스</option></select></label>'
+    +'<input id="lb-catch" onpaste="_lbCatch(event)" placeholder="네이버가 만든 박스를 Ctrl+C → 여기에 Ctrl+V" style="width:290px;padding:6px 9px;border:1px solid #93c5fd;border-radius:6px"></span>';
+}
 function _lbHas(id){return !!_LB[id];}
 function _lbGet(id,u){var m=_LB[id];return m?(m[u]||m[String(u).split('?')[0]]||null):null;}
 function _lbKind(){var s=document.getElementById('lb-kind');return s?s.value:'a';}
 function _lbHtml(id,u,kind){
-  var b=_lbGet(id,u);if(!b)return '';
+  var b=_lbGet(id,u);if(!b)return '';if(_LB2[id])return _lb2Html(b,u,kind);
   var U=_ie(u),T=_ie(b.t),D=_ie(b.d),H=_ie(b.h),G=_LB_IMG+b.n+'.jpg';
   if(kind==='b')return '<div class="se-component se-oglink se-l-image"><div class="se-component-content"><div class="se-section se-section-oglink se-l-image se-section-align-left"><div class="se-module se-module-oglink">'
     +'<a href="'+U+'" class="se-oglink-thumbnail" target="_blank"><img src="'+G+'" class="se-oglink-thumbnail-resource" alt=""></a>'
@@ -3188,11 +3234,12 @@ function _lbHtml(id,u,kind){
 }
 function _lbView(id,u){
   var b=_lbGet(id,u);if(!b)return '';
-  return '<div style="margin:12px 0 18px;max-width:560px"><a href="'+_ie(u)+'" target="_blank" rel="noopener"><img src="'+_LB_IMG+b.n+'.jpg" alt="'+_ie(b.t)+'" style="width:100%;display:block;border-radius:4px"></a>'
+  return '<div style="margin:12px 0 18px;max-width:'+(_LB2[id]?450:560)+'px"><a href="'+_ie(u)+'" target="_blank" rel="noopener"><img src="'+(_LB2[id]?_LB2_IMG+'box'+b.n+'_2x':_LB_IMG+b.n)+'.jpg" alt="'+_ie(b.t)+'" style="width:100%;display:block;border-radius:4px"></a>'
     +'<button class="btn-sm btn-copy" style="margin-top:6px" data-u="'+_ie(u)+'" onclick="_lbUrl(this)" title="네이버 빈 줄에 붙이면 네이버가 직접 박스를 만듭니다">🔗 이 주소만 복사</button></div>';
 }
 function _lbUrl(btn){_imgCopyText(btn.getAttribute('data-u'),function(){showToast('🔗 주소 복사됨 — 네이버 빈 줄에 붙이고 잠깐 기다려 보세요');});}
 function _lbBar(id){
+  if(_LB2[id])return _lb2Bar(id);
   return '<span style="width:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px dashed #93c5fd;padding-top:9px;margin-top:2px;font-size:.8rem;color:#1e3a8a"><b>🧪 네이버 박스 시험(이 글만)</b>'
     +'<button class="ca-btn" style="background:#b45309" onclick="_lbCompare(\''+id+'\')">시험 1 · 박스 3가지 한 번에 복사</button>'
     +'<label>② 복사에 쓸 박스 <select id="lb-kind" style="padding:5px 8px;border:1px solid #93c5fd;border-radius:6px"><option value="a">가 · 그림 박스</option><option value="b">나 · 네이버 박스 코드</option><option value="c">다 · 표 박스</option></select></label></span>';
@@ -3200,6 +3247,8 @@ function _lbBar(id){
 async function _lbCompare(id){
   var u=Object.keys(_LB[id])[0],P=function(s){return '<p style="margin:14px 0 6px"><b>'+s+'</b></p>';};
   var html=P('가 · 그림 박스')+_lbHtml(id,u,'a')+P('나 · 네이버 박스 코드')+_lbHtml(id,u,'b')+P('다 · 표 박스')+_lbHtml(id,u,'c')+P('끝');
+  if(_LB2[id])html=P('1번 · 네이버 정식 박스')+_lbHtml(id,u,'d')+P('2번 · 그림 박스(선명)')+_lbHtml(id,u,'e')+P('3번 · 그림 박스(450 그대로)')+_lbHtml(id,u,'f')+P('끝');
+  if(_LB2[id]&&_lbRaw(html,u)){showToast('✅ 박스 3가지 복사됨 — 네이버 글쓰기 본문에 Ctrl+V');return;}
   var done=function(){showToast('✅ 박스 3가지 복사됨 — 네이버 글쓰기 본문에 Ctrl+V');};
   try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([u],{type:'text/plain'})})]);done();return;}}catch(e){console.warn('_lbCompare',e);}
   fallbackCopyHtml(html,done);
@@ -3207,7 +3256,9 @@ async function _lbCompare(id){
 function _caBlocked(miss){var w=document.getElementById('ca-warn');if(w)w.textContent='사진 '+miss+'장의 서버 주소가 없어 본문+사진 복사를 막았습니다 — 사진 묶음을 올린 방(P5A)에서 fn_draft_media_store_kick 로 올린 뒤 다시 여세요. 급하면 아래 「글만 복사」.';showToast('⛔ 사진 주소가 없는 장이 있어 막았습니다');}
 function copyTitle2(id){var t=(window.__dcMeta||{}).제목||'';if(!t){showToast('제목이 없습니다');return;}_imgCopyText(t,function(){_caMark(id,'t');showToast('📋 ① 제목 복사됨 — 블로그 제목 칸에 붙여넣으세요');_caLog(id,'제목',0);});}
 function _caLog(id,kind,n){try{sb.rpc('rpc_draft_copy_log',{p_draft:id,p_channel:(window.__dcMeta||{}).채널||'',p_kind:kind,p_photos:n||0}).then(function(){},function(){});}catch(e){}}
-function _caFig(r){var cap=r.설명문?'<p style="margin:0 0 16px;font-size:13px;color:#777">'+_ie(r.설명문)+'</p>':'';return '<p style="margin:14px 0 6px"><img src="'+_ie(r.웹주소)+'" alt="'+_ie(r.설명문||'')+'" style="max-width:100%"></p>'+cap;}
+/* v1.96.6 AI 그림은 검색용 설명(alt)을 본문에 보이지 않게 하고 고지 한 줄만 적는다 */
+var _CA_AI='AI로 제작한 참고용 그림',_CA_GAP='<p style="margin:0">&nbsp;</p>';
+function _caFig(r){var c=r.종류==='AI'?_CA_AI:(r.설명문||''),cap=c?'<p style="margin:0 0 16px;font-size:13px;color:#777">'+_ie(c)+'</p>':'';return '<p style="margin:14px 0 6px"><img src="'+_ie(r.웹주소)+'" alt="'+_ie(r.설명문||'')+'" style="max-width:100%"></p>'+cap;}
 async function copyDraftFull(k,btn){
   var id=window.__openDraftId,t=(window.__dc||{})[k]||'';if(!t){showToast('복사할 내용이 없습니다');return;}
   var rows=_caRows(),w=document.getElementById('ca-warn');if(w)w.textContent='';
@@ -3217,17 +3268,26 @@ async function copyDraftFull(k,btn){
   }
   var byS={};rows.forEach(function(r){(byS[r.소제목번호]=byS[r.소제목번호]||[]).push(r);});
   var nH2=(t.match(/^##\s+\S/mg)||[]).length;
-  var html=mdRender(t,{levels:k==='tis',h19:k==='nav',lead:(byS[0]||[]).map(_caFig).join(''),afterH2:function(n){return (byS[n]||[]).map(_caFig).join('');},box:(k==='nav'&&_lbHas(id))?function(u){return _lbHtml(id,u,_lbKind());}:null});
-  html+=rows.filter(function(r){return r.소제목번호>nH2;}).map(_caFig).join('');   /* 소제목 수보다 큰 번호는 끝에 */
+  var fig=k==='nav'?function(r){return _caFig(r)+_CA_GAP;}:_caFig;
+  var html=mdRender(t,{levels:k==='tis',h19:k==='nav',lead:(byS[0]||[]).map(fig).join(''),afterH2:function(n){return (byS[n]||[]).map(fig).join('');},gap:k==='nav'?_CA_GAP:'',box:(k==='nav'&&_lbHas(id))?function(u){return _lbHtml(id,u,_lbKind());}:null});
+  html+=rows.filter(function(r){return r.소제목번호>nH2;}).map(fig).join('');   /* 소제목 수보다 큰 번호는 끝에 */
   var plain=t+(rows.length?'\n\n'+rows.map(function(r){return '[사진 '+String(r.번호).padStart(2,'0')+'] '+(r.설명문||'');}).join('\n'):'');
   var done=function(){_caMark(id,'b');var o=btn?btn.innerHTML:'';if(btn){btn.innerHTML='✅ 복사됨!';setTimeout(function(){btn.innerHTML=o;_caPaint(id);},1600);}
-    showToast(rows.length?('✅ ② 복사 완료 · 글 '+t.length+'자 + 사진 '+rows.length+'장 — 붙여넣은 뒤 사진 '+rows.length+'장인지 세어 보세요'):('✅ ② 글만 복사 완료 ('+t.length+'자 · 사진 묶음 없음)'));if(k==='nav'&&_lbHas(id))showToast('✅ ② 복사 완료 · 사진 '+rows.length+'장 + 박스 4개 — 네이버 본문 칸에 Ctrl+V');_caLog(id,rows.length?'본문+사진':'본문',rows.length);};
+    showToast(rows.length?('✅ ② 복사 완료 · 글 '+t.length+'자 + 사진 '+rows.length+'장 — 붙여넣은 뒤 사진 '+rows.length+'장인지 세어 보세요'):('✅ ② 글만 복사 완료 ('+t.length+'자 · 사진 묶음 없음)'));if(k==='nav'&&_lbHas(id))showToast('✅ ② 복사 완료 · 사진 '+rows.length+'장 + 박스 4개 — 네이버 본문 칸에 Ctrl+V');_caAutoDone(id,rows);_caLog(id,rows.length?'본문+사진':'본문',rows.length);};
+  if(k==='nav'&&_LB2[id]&&_lbKind()==='d'&&_lbRaw(html,plain)){done();return;}
   try{
     if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
       await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);done();return;
     }
   }catch(e){console.warn('copyDraftFull',e);}
   fallbackCopyHtml(html,done);
+}
+/* v1.96.6 네이버 「AI 활용 설정」 스위치를 켤 사진 차례 */
+function _caAiLine(ch){
+  if(String(ch||'').indexOf('네이버')<0)return '';
+  var a=[],R=_caRows();if(!R.length)return '';
+  R.forEach(function(r,i){if(r.종류==='AI')a.push(i+1);});
+  return '\nAI 활용 설정: '+(a.length?'위에서 '+a.join('·')+'번째 사진(박스는 빼고 셈)을 눌러 오른쪽 아래 스위치 켜기 — '+a.length+'장':'켤 사진 없음(모두 현장 사진)');
 }
 async function copyPubCard(id){
   var m=window.__dcMeta||{},cat='',kw=m.핵심키워드||'';
@@ -3237,7 +3297,7 @@ async function copyPubCard(id){
   var tc=null;try{var q=await sb.rpc('fn_tistory_category_suggest',{p_draft:id});if(!q.error&&q.data&&q.data.ok)tc=q.data;}catch(e){}
   var catLine=(tc&&tc.카테고리)?(tc.카테고리+' ← 제안('+(tc.규칙||'')+')'+(((tc.후보||[]).filter(function(x){return x!==tc.카테고리;})).length?' · 다른 후보: '+(tc.후보||[]).filter(function(x){return x!==tc.카테고리;}).join(' / '):''))
     :(String(m.채널||'').indexOf('네이버')>=0?'네이버 블로그 카테고리에서 직접 선택 (슬롯: '+(cat||'-')+')':(cat||'(슬롯에 없음 · 채널 기본 카테고리)'));
-  var L=['[발행 설정] '+(m.채널||''),'제목: '+(m.제목||''),'태그: '+[kw].filter(Boolean).join(', ')+(kw?' (+ 소제목에서 2~3개)':'(핵심키워드 없음)'),'카테고리: '+catLine,'예약 발행: '+(d?d+' 09:00':'(발행일 미정)'),'대표 이미지: 01번(첫 사진 · 자동)','공개: 전체 공개 · 검색 허용 · 댓글 허용','확인: 붙여넣은 사진 수 = 사진 묶음 수 · 발행 뒤 발행 URL을 초안보관소에 적기'];
+  var L=['[발행 설정] '+(m.채널||''),'제목: '+(m.제목||''),'태그: '+[kw].filter(Boolean).join(', ')+(kw?' (+ 소제목에서 2~3개)':'(핵심키워드 없음)'),'카테고리: '+catLine,'예약 발행: '+(d?d+' 09:00':'(발행일 미정)'),'대표 이미지: 01번(첫 사진 · 자동)'+_caAiLine(m.채널),'공개: 전체 공개 · 검색 허용 · 댓글 허용','확인: 붙여넣은 사진 수 = 사진 묶음 수 · 발행 뒤 발행 URL을 초안보관소에 적기'];
   _imgCopyText(L.join('\n'),function(){_caMark(id,'p');showToast('📝 ③ 발행 설정 복사됨 — 태그·카테고리·예약 시각 참고');_caLog(id,'발행설정',0);});
 }
 /* v1.96.1 RP-COPYALL 3단계 — 발행 글 사진 대조 · 목록 배지(복사됨 · 대조 결과). 정본 = fn_draft_photo_compare · rpc_draft_copy_flags · 밤 22:47 fn_draft_copy_publish_audit */
@@ -5562,7 +5622,7 @@ document.addEventListener('change',function(e){
 'use strict';
 if(window.__rpMenuV2)return;
 window.__rpMenuV2='v1.35.1';
-var VER='v1.96.5'; /* v1.96.5 네이버 주소 박스 시험(RP-LINKBOX · 초안 013a5bb3 1편만 · 대표 지시 12/30) · v1.96.4 rp-materials.js v1.4(배지를 키워드 줄에) · v1.96.3 rp-materials.js v1.3(목록 적재 뒤 배지 데이터 호출) · v1.96.2 rp-materials.js v1.2(목록 배지는 이 파일이 그린다 · 옛 renderDrafts 배지는 예비) · v1.96.1 초안 보관소 발행 설정 카드에 티스토리 카테고리 제안(fn_tistory_category_suggest) · 목록 「복사됨·사진 대조」 배지 · 열람 「사진 대조」 버튼(RP-COPYALL 3단계 · 대표 「권장 진행」 12/30) · v1.96.0 초안 보관소 ① 제목 복사 → ② 본문+사진 한 번에 복사(사진은 Storage 주소 · 네이버·티스토리 붙여넣기 1회) → ③ 발행 설정 복사 · 복사 전 사진 검사 · 표 머리글 수리 · 복사 기록(RP-COPYALL · 회사 총괄 시스템 방 · 대표 「전부 승인」 12/30) · v1.95.1 초안 보관소 목록에 승인 시험 결과(rp-materials 1.1) · v1.95.0 초안 보관소 승인 시험(누르기 전에 막힌 글·이유·넣는 법 표시) + 새로 넣을 사진 따로 표시(대표 승인 12/28) · v1.94.9 초안 보관소 「사진 넣는 순서」(번호·미리보기·폴더 한 번에 열기·한 번에 삽입완료 · 대표 승인 12/28) · v1.94.2 고객소통 페이스북 회사 페이지 댓글 · v1.94.1 기준 화면 SNS 문안·조회 실제 대조 · v1.94.0 기준·알고리즘 화면 = 기준 × 우리 실제 — rp-standards.js · v1.93.0 퍼뜨리기 3화면(채널 소식·SNS·유튜브)을 「주제 이어 만들기」로 연결 — rp-spread.js · v1.92.0 만들기 4화면(초안 보관소·포트폴리오·사실관계DB·미디어 관리)을 「재료 준비표」로 연결 — rp-materials.js · v1.91.0 매출 키워드 = 단체여행·행사이벤트·온오프라인 마케팅 대행만 · 블A·블B·블C 모두 월·수·금(빈 블로그 이름 표시) · v1.90.1 빈 묶음은 석 달 안 성수기만 · SNS 자동 채움 전 주는 경고 안 함 · v1.90.0 편성 = 빈 곳 먼저·앞으로 4주·블로그 월·수·금(RP-SCH-V4 top4) · v1.89.0 트렌드·소재 = 우리 문의와 이어지는 소식 먼저·같은 소식 묶기·채택 뒤 사용 여부(RP-TREND-V2) · v1.88.1 키워드·기회 읽기 실패 표시·중복 호출 정리 · v1.88.0 키워드·기회 = 문의 많은 순·최근 4주·앞으로 편성·분류 안 된 문의(RP-KW-V3) · v1.87.0 유튜브 영상 목록 광고 구분(RP-YT-AD) · v1.86.0 피드백·보완 = 이번 주 할 일·4주 뒤 판정(blog.html RP-FB-V2) · v1.85.0 순위·클릭 진단 정리(RP-T5-V2) · v1.84.0 고객소통 댓글 답하기(RP-CS-V3) · v1.82.0 유튜브 운영 탭 5개 재편(yt-roadmap.js RP-YT5) · v1.81.0 유튜브 운영 「다음 편」 · v1.80.0 유튜브 운영 ③ 검증된 것 · v1.79.0 뒤쪽 불러오기에도 같은 수리 · v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
+var VER='v1.96.6'; /* v1.96.6 ② 복사 = 사진 넣음 자동 표시 · 큰 삽입완료 버튼 뺌 · AI 그림 설명 한 줄 · 네이버 문단 빈 줄 · 발행 설정에 AI 사진 번호 · 박스 크기 시험 2(초안 141b79a8 · 대표 「권장 진행해」 12/30 22:01) · v1.96.5 네이버 주소 박스 시험(RP-LINKBOX · 초안 013a5bb3 1편만 · 대표 지시 12/30) · v1.96.4 rp-materials.js v1.4(배지를 키워드 줄에) · v1.96.3 rp-materials.js v1.3(목록 적재 뒤 배지 데이터 호출) · v1.96.2 rp-materials.js v1.2(목록 배지는 이 파일이 그린다 · 옛 renderDrafts 배지는 예비) · v1.96.1 초안 보관소 발행 설정 카드에 티스토리 카테고리 제안(fn_tistory_category_suggest) · 목록 「복사됨·사진 대조」 배지 · 열람 「사진 대조」 버튼(RP-COPYALL 3단계 · 대표 「권장 진행」 12/30) · v1.96.0 초안 보관소 ① 제목 복사 → ② 본문+사진 한 번에 복사(사진은 Storage 주소 · 네이버·티스토리 붙여넣기 1회) → ③ 발행 설정 복사 · 복사 전 사진 검사 · 표 머리글 수리 · 복사 기록(RP-COPYALL · 회사 총괄 시스템 방 · 대표 「전부 승인」 12/30) · v1.95.1 초안 보관소 목록에 승인 시험 결과(rp-materials 1.1) · v1.95.0 초안 보관소 승인 시험(누르기 전에 막힌 글·이유·넣는 법 표시) + 새로 넣을 사진 따로 표시(대표 승인 12/28) · v1.94.9 초안 보관소 「사진 넣는 순서」(번호·미리보기·폴더 한 번에 열기·한 번에 삽입완료 · 대표 승인 12/28) · v1.94.2 고객소통 페이스북 회사 페이지 댓글 · v1.94.1 기준 화면 SNS 문안·조회 실제 대조 · v1.94.0 기준·알고리즘 화면 = 기준 × 우리 실제 — rp-standards.js · v1.93.0 퍼뜨리기 3화면(채널 소식·SNS·유튜브)을 「주제 이어 만들기」로 연결 — rp-spread.js · v1.92.0 만들기 4화면(초안 보관소·포트폴리오·사실관계DB·미디어 관리)을 「재료 준비표」로 연결 — rp-materials.js · v1.91.0 매출 키워드 = 단체여행·행사이벤트·온오프라인 마케팅 대행만 · 블A·블B·블C 모두 월·수·금(빈 블로그 이름 표시) · v1.90.1 빈 묶음은 석 달 안 성수기만 · SNS 자동 채움 전 주는 경고 안 함 · v1.90.0 편성 = 빈 곳 먼저·앞으로 4주·블로그 월·수·금(RP-SCH-V4 top4) · v1.89.0 트렌드·소재 = 우리 문의와 이어지는 소식 먼저·같은 소식 묶기·채택 뒤 사용 여부(RP-TREND-V2) · v1.88.1 키워드·기회 읽기 실패 표시·중복 호출 정리 · v1.88.0 키워드·기회 = 문의 많은 순·최근 4주·앞으로 편성·분류 안 된 문의(RP-KW-V3) · v1.87.0 유튜브 영상 목록 광고 구분(RP-YT-AD) · v1.86.0 피드백·보완 = 이번 주 할 일·4주 뒤 판정(blog.html RP-FB-V2) · v1.85.0 순위·클릭 진단 정리(RP-T5-V2) · v1.84.0 고객소통 댓글 답하기(RP-CS-V3) · v1.82.0 유튜브 운영 탭 5개 재편(yt-roadmap.js RP-YT5) · v1.81.0 유튜브 운영 「다음 편」 · v1.80.0 유튜브 운영 ③ 검증된 것 · v1.79.0 뒤쪽 불러오기에도 같은 수리 · v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
 function $(id){return document.getElementById(id);}
 function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function warn(tag,e){try{console.warn('[menu-v2]',tag,e&&e.message?e.message:e);}catch(_){}}

@@ -377,7 +377,7 @@ document.addEventListener('DOMContentLoaded',function(){add();try{var r=document
   <div class="form-card">
     <div class="frow" style="grid-template-columns:.6fr .8fr 1.2fr">
       <div class="fld"><label for="rpf-type">구분 *</label><select id="rpf-type"><option>학교</option><option>기업</option><option>단체</option><option>개인</option></select></div>
-      <div class="fld"><label for="rpf-dept">사업부 *</label><select id="rpf-dept"><option>국내여행</option><option>행사이벤트</option></select></div>
+      <div class="fld"><label for="rpf-dept">사업부 *</label><select id="rpf-dept"><option>국내여행</option><option value="해외여행">해외 단체·연수</option><option>행사이벤트</option></select></div>
       <div class="fld"><label for="rpf-org">회사/단체명 *</label><input id="rpf-org" placeholder="예: ○○초등학교 / ○○주식회사"></div>
     </div>
     <div class="frow">
@@ -478,6 +478,7 @@ document.addEventListener('DOMContentLoaded',function(){add();try{var r=document
         <div class="org-col">
           <div class="hd blue">여행사업부</div>
           <div class="it first">국내여행 총괄</div>
+          <div class="it">해외 단체·연수</div>
           <div class="it">수학여행 · 체험학습</div>
           <div class="it">기업 워크숍 · 연수</div>
           <div class="it">동호회 · 가족여행</div>

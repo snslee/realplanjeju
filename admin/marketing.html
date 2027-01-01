@@ -2980,13 +2980,13 @@ async function openDraftReader(id){
   box.innerHTML='<div class="loading" style="padding:20px;text-align:center">불러오는 중...</div>';
   const{data}=await sb.from('mk_blog_drafts').select('본문_네이버,본문_티스토리,제목,채널,핵심키워드,자가검증_점수,자가검증_결과,이미지프롬프트,발행_url,상태,생성일,슬롯유형,슬롯_id,리라이트_원본url,발행일').eq('id',id).maybeSingle();
   if(!data){box.innerHTML='';return;}
-  const nav=data.본문_네이버||'',tis=data.본문_티스토리||'';
-  await _lbLoad();/* v1.96.8 티스토리도 — 글 끝 광고판 */
+  let nav=data.본문_네이버||'',tis=data.본문_티스토리||'';
+  await _lbLoad();nav=_adMove(nav);tis=_adMove(tis);/* v1.96.9 홈 박스 = 📌 문의 아래 · 광고판 = 해시태그 아래 */
   let imgs=data.이미지프롬프트; if(typeof imgs==='string'){try{imgs=JSON.parse(imgs);}catch(e){imgs=null;}}
   const imgArr=Array.isArray(imgs)?imgs:[];
   window.__dc={nav:nav,tis:tis,pub_url:data.발행_url||'',img:imgArr.map((p,i)=>'이미지 '+(i+1)+' — '+(typeof p==='string'?p:(p.prompt||p.설명||JSON.stringify(p)))).join('\n\n')};
   var _imgSec=_imgCards(imgArr,id);
-  const navLen=nav.replace(/\s/g,'').length,tisLen=tis.replace(/\s/g,'').length;
+  const navLen=(data.본문_네이버||'').replace(/\s/g,'').length,tisLen=(data.본문_티스토리||'').replace(/\s/g,'').length;
   const isDraft=data.상태==='draft';
   window.__openDraftId=id;
   var _slot=data.슬롯_id||null,_pub=data.발행_url||'';
@@ -3183,18 +3183,27 @@ function _caBar(id,data,nav,tis,dm){
    정본 = mk_link_box(url = 물음표 뒤를 뺀 주소 · 그림 900×766을 450으로 표시). 박스가 없는 주소는 주소 그대로 나가고 띠에 알린다. */
 var _LBX={};
 async function _lbLoad(){try{var r=await sb.from('mk_link_box').select('url,제목,그림,폭,높이');if(r.error)throw r.error;_LBX={};(r.data||[]).forEach(function(x){_LBX[x.url]=x;});}catch(e){console.warn('link box',e);}}
-function _lbGet(u){u=String(u).trim();return _LBX[u]||_LBX[u.split('?')[0]]||null;}
+function _lbGet(u){u=String(u).trim();var a=_adGet(u);if(a)return a;var b=_LBX[u];return (b&&!b.폭?b:null)||_LBX[u.split('?')[0]]||null;}
 function _lbUrls(t){return (String(t||'').match(/^[ \t]*https?:\/\/\S+[ \t]*$/mg)||[]).map(function(x){return x.trim();});}
 function _lbN(t){return _lbUrls(t).filter(_lbGet).length;}
 function _lbHtml(u){var b=_lbGet(u);return b?'<p style="margin:14px 0 6px"><a href="'+_ie(u)+'" target="_blank"><img src="'+_ie(b.그림)+'" alt="'+_ie(b.제목)+'" width="'+(b.폭||450)+'" height="'+(b.높이||383)+'" style="width:'+(b.폭||450)+'px;height:'+(b.높이||383)+'px"></a></p>':'';}
 /* ★2026-12-31 v1.96.8 RP-ADPANEL — 글마다 새로 만든 회사 광고판(1080×1350 → 450×563)을 글 끝 홈페이지 주소 자리에 넣는다(대표 12/31 15:23 · 홍보마케팅 제작 방).
    정본 = mk_blog_ad_panel · mk_link_box(url = 꼬리표까지 붙은 그 글의 홈페이지 주소 · 폭 450 · 높이 563). 사진 수에는 넣지 않는다.
-   네이버 = 주소 줄 자리에 광고판(그림에 주소가 걸린다) · 티스토리 = 광고판 + 주소 줄 그대로(티스토리는 붙일 때 그림에 건 주소를 지운다 · 12/31 시험) */
-function _adGet(u){u=String(u||'').trim();var b=_LBX[u];return b&&b.폭&&u.indexOf('utm_content=')>0?b:null;}
+   네이버 = 홈 박스 + 광고판(그림에 주소가 걸린다) · 티스토리 = 홈 주소 줄(박스로 바꿀 자리) + 광고판 그림(붙인 뒤 주소를 다시 건다) · 자리는 아래 RP-HOMEBOX */
+function _adGet(u){u=String(u||'').trim();if(u.indexOf('&utm_campaign=ad_panel')<0)return null;var b=_LBX[u.replace('&utm_campaign=ad_panel','')];return b&&b.폭?b:null;}
+/* ★2027-01-01 v1.96.9 RP-HOMEBOX — 광고판이 있는 글은 홈페이지 주소 줄이 원고 어디에 있든 「📌 문의 → 홈페이지 박스 → 회사 소개 → 해시태그 → 광고판」으로 보여 주고 복사한다(대표 1/1 20:39 「홈페이지 박스는 원래 위치로」 · 20:41 「권장 진행해」 · 홍보마케팅 제작 방). 원고는 고치지 않는다. */
+function _adMove(t){t=String(t||'');var L=t.split(/\r?\n/),x=-1,i,p=-1,h=-1,c=-1;
+  for(i=0;i<L.length;i++){var b=_LBX[L[i].trim()];if(b&&b.폭&&L[i].indexOf('utm_content=')>0){x=i;break;}}
+  if(x<0)return t;var u=L[x].trim();L.splice(x,1);
+  for(i=0;i<L.length;i++){if(/^\s*📌/.test(L[i]))p=i;if(/^\s*#[^#\s]/.test(L[i]))h=i;if(c<0&&/^\s*리얼플랜제주 주식회사/.test(L[i]))c=i;}
+  L.splice(h>=0?h+1:L.length,0,'',u.replace(/(#|$)/,'&utm_campaign=ad_panel$1'));
+  if(p>=0){while(p+1<L.length&&L[p+1].trim())p++;p++;}else p=c>=0?c:(h>=0?h:L.length-2);
+  L.splice(p,0,'',u,'');return L.join('\n').replace(/\n{3,}/g,'\n\n');}
+function _adOff(t){return String(t||'').replace(/^[ \t]*https?:\/\/\S*&utm_campaign=ad_panel\S*[ \t]*$/mg,'').replace(/\n{3,}/g,'\n\n');}
 function _adN(t){return _lbUrls(t).filter(_adGet).length;}
-function _adTis(u){var b=_adGet(u);return b?'<p style="margin:14px 0 6px;text-align:center"><img src="'+_ie(b.그림)+'" alt="'+_ie(b.제목)+'" width="'+b.폭+'" height="'+b.높이+'"></p><p style="margin:0 0 14px"><a href="'+_ie(u)+'" style="color:#2563eb;word-break:break-all">'+_ie(u)+'</a></p>':'';}
-function _adTisView(u){var b=_adGet(u);return b?_lbView(u)+'<p style="margin:0 0 14px"><a href="'+_ie(u)+'" style="color:#2563eb;word-break:break-all">'+_ie(u)+'</a></p>':'';}
-function _adNote(t,data){if(!t)return '';if(_adN(t))return '<span class="ca-note">📣 회사 광고판 1장이 글 끝에 같이 들어갑니다(사진 수에는 넣지 않습니다)</span>';
+function _adTis(u){var b=_adGet(u);return b?'<p style="margin:14px 0 6px;text-align:center"><img src="'+_ie(b.그림)+'" alt="'+_ie(b.제목)+'" width="'+b.폭+'" height="'+b.높이+'"></p>':'';}
+function _adTisView(u){var b=_adGet(u);return b?_lbView(u):'';}
+function _adNote(t,data){if(!t)return '';if(_adN(t))return '<span class="ca-note">📣 회사 광고판 1장은 해시태그 아래, 홈페이지 박스는 📌 문의 아래에 들어갑니다(사진 수에는 넣지 않습니다)</span>';
   return String((data||{}).생성일||'')>'2026-12-31T06:23'&&(data||{}).상태!=='published'?'<span class="ca-warn">📣 회사 광고판이 아직 없습니다 — 홍보마케팅 제작 방에 이 글 광고판을 만들어 달라고 해 주세요</span>':'';}
 function _lbView(u){var b=_lbGet(u);return b?'<div style="margin:12px 0 18px;max-width:450px"><a href="'+_ie(u)+'" target="_blank" rel="noopener"><img src="'+_ie(b.그림)+'" alt="'+_ie(b.제목)+'" style="width:100%;display:block"></a></div>':'';}
 function _lbNote(t){var a=_lbUrls(t),n=_lbN(t);if(!a.length)return '';return n===a.length?'<span class="ca-note">🔗 본문 주소 '+(n-_adN(t))+'개가 네이버 박스 모양으로 같이 들어갑니다</span>':'<span class="ca-warn">🔗 박스가 없는 주소가 '+(a.length-n)+'개 있습니다 — 그 주소는 글자 그대로 들어갑니다(홍보마케팅 제작 방에 박스를 만들어 달라고 해 주세요)</span>';}
@@ -3216,7 +3225,7 @@ async function copyDraftFull(k,btn){
   var fig=k==='nav'?function(r){return _caFig(r)+_CA_GAP;}:_caFig;
   var html=mdRender(t,{levels:k==='tis',h19:k==='nav',lead:(byS[0]||[]).map(fig).join(''),afterH2:function(n){return (byS[n]||[]).map(fig).join('');},gap:k==='nav'?_CA_GAP:'',box:k==='nav'?_lbHtml:_adTis});
   html+=rows.filter(function(r){return r.소제목번호>nH2;}).map(fig).join('');   /* 소제목 수보다 큰 번호는 끝에 */
-  var plain=t+(rows.length?'\n\n'+rows.map(function(r){return '[사진 '+String(r.번호).padStart(2,'0')+'] '+(r.설명문||'');}).join('\n'):'');
+  var plain=_adOff(t)+(rows.length?'\n\n'+rows.map(function(r){return '[사진 '+String(r.번호).padStart(2,'0')+'] '+(r.설명문||'');}).join('\n'):'');
   var done=function(){_caMark(id,'b');var o=btn?btn.innerHTML:'';if(btn){btn.innerHTML='✅ 복사됨!';setTimeout(function(){btn.innerHTML=o;_caPaint(id);},1600);}
     showToast(rows.length?('✅ ② 복사 완료 · 글 '+t.length+'자 + 사진 '+rows.length+'장 — 붙여넣은 뒤 사진 '+rows.length+'장인지 세어 보세요'):('✅ ② 글만 복사 완료 ('+t.length+'자 · 사진 묶음 없음)'));if(k==='nav'&&_lbN(t))showToast('✅ ② 복사 완료 · 사진 '+rows.length+'장 + 박스 '+(_lbN(t)-_adN(t))+'개'+(_adN(t)?' + 광고판 1장':'')+' — 네이버 본문 칸에 Ctrl+V');if(k==='tis'&&_adN(t))showToast('✅ ② 복사 완료 · 사진 '+rows.length+'장 + 광고판 1장 — 티스토리 본문 칸에 Ctrl+V');_caAutoDone(id,rows);_caLog(id,rows.length?'본문+사진':'본문',rows.length);};
   try{
@@ -3328,7 +3337,7 @@ function _imgDoneClear(){
   _imgProg();showToast('복사 표시를 지웠습니다');
 }
 async function copyDraftPart(k,btn){
-  const t=(window.__dc||{})[k]||'';
+  const t=_adOff((window.__dc||{})[k]||'');
   if(!t){showToast('복사할 내용이 없습니다');return;}
   const done=()=>{const o=btn?btn.textContent:'';if(btn){btn.textContent='✅ 복사됨!';setTimeout(()=>btn.textContent=o,1500);}showToast('복사 완료 ('+t.length+'자)');};
   if(k==='img'){ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>fallbackCopy(t,done));} else fallbackCopy(t,done); return; }
@@ -5566,7 +5575,7 @@ document.addEventListener('change',function(e){
 'use strict';
 if(window.__rpMenuV2)return;
 window.__rpMenuV2='v1.35.1';
-var VER='v1.96.8'; /* v1.96.8 글마다 새로 만든 회사 광고판을 글 끝에(RP-ADPANEL · mk_blog_ad_panel · 대표 12/31 15:23) · v1.96.7 네이버 글 전부 주소 박스(450×383 · mk_link_box) · 시험 단추 뺌(대표 12/30 22:16) · v1.96.6 ② 복사 = 사진 넣음 자동 표시 · 큰 삽입완료 버튼 뺌 · AI 그림 설명 한 줄 · 네이버 문단 빈 줄 · 발행 설정에 AI 사진 번호 · 박스 크기 시험 2(초안 141b79a8 · 대표 「권장 진행해」 12/30 22:01) · v1.96.5 네이버 주소 박스 시험(RP-LINKBOX · 초안 013a5bb3 1편만 · 대표 지시 12/30) · v1.96.4 rp-materials.js v1.4(배지를 키워드 줄에) · v1.96.3 rp-materials.js v1.3(목록 적재 뒤 배지 데이터 호출) · v1.96.2 rp-materials.js v1.2(목록 배지는 이 파일이 그린다 · 옛 renderDrafts 배지는 예비) · v1.96.1 초안 보관소 발행 설정 카드에 티스토리 카테고리 제안(fn_tistory_category_suggest) · 목록 「복사됨·사진 대조」 배지 · 열람 「사진 대조」 버튼(RP-COPYALL 3단계 · 대표 「권장 진행」 12/30) · v1.96.0 초안 보관소 ① 제목 복사 → ② 본문+사진 한 번에 복사(사진은 Storage 주소 · 네이버·티스토리 붙여넣기 1회) → ③ 발행 설정 복사 · 복사 전 사진 검사 · 표 머리글 수리 · 복사 기록(RP-COPYALL · 회사 총괄 시스템 방 · 대표 「전부 승인」 12/30) · v1.95.1 초안 보관소 목록에 승인 시험 결과(rp-materials 1.1) · v1.95.0 초안 보관소 승인 시험(누르기 전에 막힌 글·이유·넣는 법 표시) + 새로 넣을 사진 따로 표시(대표 승인 12/28) · v1.94.9 초안 보관소 「사진 넣는 순서」(번호·미리보기·폴더 한 번에 열기·한 번에 삽입완료 · 대표 승인 12/28) · v1.94.2 고객소통 페이스북 회사 페이지 댓글 · v1.94.1 기준 화면 SNS 문안·조회 실제 대조 · v1.94.0 기준·알고리즘 화면 = 기준 × 우리 실제 — rp-standards.js · v1.93.0 퍼뜨리기 3화면(채널 소식·SNS·유튜브)을 「주제 이어 만들기」로 연결 — rp-spread.js · v1.92.0 만들기 4화면(초안 보관소·포트폴리오·사실관계DB·미디어 관리)을 「재료 준비표」로 연결 — rp-materials.js · v1.91.0 매출 키워드 = 단체여행·행사이벤트·온오프라인 마케팅 대행만 · 블A·블B·블C 모두 월·수·금(빈 블로그 이름 표시) · v1.90.1 빈 묶음은 석 달 안 성수기만 · SNS 자동 채움 전 주는 경고 안 함 · v1.90.0 편성 = 빈 곳 먼저·앞으로 4주·블로그 월·수·금(RP-SCH-V4 top4) · v1.89.0 트렌드·소재 = 우리 문의와 이어지는 소식 먼저·같은 소식 묶기·채택 뒤 사용 여부(RP-TREND-V2) · v1.88.1 키워드·기회 읽기 실패 표시·중복 호출 정리 · v1.88.0 키워드·기회 = 문의 많은 순·최근 4주·앞으로 편성·분류 안 된 문의(RP-KW-V3) · v1.87.0 유튜브 영상 목록 광고 구분(RP-YT-AD) · v1.86.0 피드백·보완 = 이번 주 할 일·4주 뒤 판정(blog.html RP-FB-V2) · v1.85.0 순위·클릭 진단 정리(RP-T5-V2) · v1.84.0 고객소통 댓글 답하기(RP-CS-V3) · v1.82.0 유튜브 운영 탭 5개 재편(yt-roadmap.js RP-YT5) · v1.81.0 유튜브 운영 「다음 편」 · v1.80.0 유튜브 운영 ③ 검증된 것 · v1.79.0 뒤쪽 불러오기에도 같은 수리 · v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
+var VER='v1.96.9'; /* v1.96.9 홈페이지 박스를 📌 문의 아래로 되돌림 · 광고판은 해시태그 아래(RP-HOMEBOX · 대표 1/1 20:39) · v1.96.8 글마다 새로 만든 회사 광고판을 글 끝에(RP-ADPANEL · mk_blog_ad_panel · 대표 12/31 15:23) · v1.96.7 네이버 글 전부 주소 박스(450×383 · mk_link_box) · 시험 단추 뺌(대표 12/30 22:16) · v1.96.6 ② 복사 = 사진 넣음 자동 표시 · 큰 삽입완료 버튼 뺌 · AI 그림 설명 한 줄 · 네이버 문단 빈 줄 · 발행 설정에 AI 사진 번호 · 박스 크기 시험 2(초안 141b79a8 · 대표 「권장 진행해」 12/30 22:01) · v1.96.5 네이버 주소 박스 시험(RP-LINKBOX · 초안 013a5bb3 1편만 · 대표 지시 12/30) · v1.96.4 rp-materials.js v1.4(배지를 키워드 줄에) · v1.96.3 rp-materials.js v1.3(목록 적재 뒤 배지 데이터 호출) · v1.96.2 rp-materials.js v1.2(목록 배지는 이 파일이 그린다 · 옛 renderDrafts 배지는 예비) · v1.96.1 초안 보관소 발행 설정 카드에 티스토리 카테고리 제안(fn_tistory_category_suggest) · 목록 「복사됨·사진 대조」 배지 · 열람 「사진 대조」 버튼(RP-COPYALL 3단계 · 대표 「권장 진행」 12/30) · v1.96.0 초안 보관소 ① 제목 복사 → ② 본문+사진 한 번에 복사(사진은 Storage 주소 · 네이버·티스토리 붙여넣기 1회) → ③ 발행 설정 복사 · 복사 전 사진 검사 · 표 머리글 수리 · 복사 기록(RP-COPYALL · 회사 총괄 시스템 방 · 대표 「전부 승인」 12/30) · v1.95.1 초안 보관소 목록에 승인 시험 결과(rp-materials 1.1) · v1.95.0 초안 보관소 승인 시험(누르기 전에 막힌 글·이유·넣는 법 표시) + 새로 넣을 사진 따로 표시(대표 승인 12/28) · v1.94.9 초안 보관소 「사진 넣는 순서」(번호·미리보기·폴더 한 번에 열기·한 번에 삽입완료 · 대표 승인 12/28) · v1.94.2 고객소통 페이스북 회사 페이지 댓글 · v1.94.1 기준 화면 SNS 문안·조회 실제 대조 · v1.94.0 기준·알고리즘 화면 = 기준 × 우리 실제 — rp-standards.js · v1.93.0 퍼뜨리기 3화면(채널 소식·SNS·유튜브)을 「주제 이어 만들기」로 연결 — rp-spread.js · v1.92.0 만들기 4화면(초안 보관소·포트폴리오·사실관계DB·미디어 관리)을 「재료 준비표」로 연결 — rp-materials.js · v1.91.0 매출 키워드 = 단체여행·행사이벤트·온오프라인 마케팅 대행만 · 블A·블B·블C 모두 월·수·금(빈 블로그 이름 표시) · v1.90.1 빈 묶음은 석 달 안 성수기만 · SNS 자동 채움 전 주는 경고 안 함 · v1.90.0 편성 = 빈 곳 먼저·앞으로 4주·블로그 월·수·금(RP-SCH-V4 top4) · v1.89.0 트렌드·소재 = 우리 문의와 이어지는 소식 먼저·같은 소식 묶기·채택 뒤 사용 여부(RP-TREND-V2) · v1.88.1 키워드·기회 읽기 실패 표시·중복 호출 정리 · v1.88.0 키워드·기회 = 문의 많은 순·최근 4주·앞으로 편성·분류 안 된 문의(RP-KW-V3) · v1.87.0 유튜브 영상 목록 광고 구분(RP-YT-AD) · v1.86.0 피드백·보완 = 이번 주 할 일·4주 뒤 판정(blog.html RP-FB-V2) · v1.85.0 순위·클릭 진단 정리(RP-T5-V2) · v1.84.0 고객소통 댓글 답하기(RP-CS-V3) · v1.82.0 유튜브 운영 탭 5개 재편(yt-roadmap.js RP-YT5) · v1.81.0 유튜브 운영 「다음 편」 · v1.80.0 유튜브 운영 ③ 검증된 것 · v1.79.0 뒤쪽 불러오기에도 같은 수리 · v1.78.0 · 2026-12-23 유튜브 운영 ③④: 측정값 1,000줄 제한 수리(끝까지 읽기) · ④ L1→L2 조건을 로드맵과 같은 셈(롱폼 기준) · v1.77.0 · 2026-12-23 유튜브 운영: 편성 띠를 회색 한 줄로(목록·경고색은 편성 화면에만) · 로드맵 표 수리(yt-roadmap.js v1.3.0) · v1.76.0 · 2026-12-23 매출 키워드 연결(rp-blog-stats.js v1.2 · 매출 키워드 층별 표 · 성과 진단 최근 28일 분리 · 「첫 문장·요약 보강」 명칭) · v1.75.0 · 2026-12-23 통계 대시보드 정리(rp-blog-stats.js v1.1 · 옛 안내 띠·평균순위 그래프·순위 현황 표·퍼널 띠를 새 칸으로 대체 · 지식인 띠는 고객소통 탭 · 숨긴 옛 칸 불러오기 중단) · v1.74.0 · 2026-12-23 통계 대시보드 「블로그 통계」 칸(rp-blog-stats.js v1.0 · rpc_blog_stats_dashboard · 옛 기준일 띠·KPI 6칸은 새 칸으로 대체) · v1.73.0 · 2026-12-22 유튜브 4칸 판정 v2(자연 조회 × 만족 · v_youtube_judge_v2) · ③ 편 카드 「다음 편에 반영할 것」 · rp-yt-ops.js v1.2 · v1.72.1 · 2026-12-22 유튜브 판정 자동 확정 표시(fn_yt_auto_judge · 크론 562 · rp-yt-ops.js v1.1 · 대표 「데이터로 직접 운영」) · v1.72.0 · 2026-12-22 유튜브 운영 › 리얼플랜여행 ④ 성과·판정에 「데이터 판정」 칸(rp-yt-ops.js · 판정 대기·교체 판단·진단 카드·교체 대장 · SYS · 대표 「권장 승인」) · v1.71.0 · v1.70.1 · 2026-10-21 번호 정리 ⑤ 성장판 → ⑥ 운영 규칙 · v1.70.0 · 2026-10-21 SNS 운영 ⑤ 성장판(팔로워 추이·게시물 순위·접속 시간·다음 주 근거 · rpc_sns_growth_board · P5-B · 대표 승인 11:27) · 이전: v1.69.0 · 2026-10-20 유튜브 운영 › 리얼플랜여행 ①기준판 채널 컨셉·시리즈 칸 + ④성과·판정 수익창출·판정 4단계·시청시간·구독 전환 (회사 총괄 시스템 방 · 대표 승인 22:35) */
 function $(id){return document.getElementById(id);}
 function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function warn(tag,e){try{console.warn('[menu-v2]',tag,e&&e.message?e.message:e);}catch(_){}}
